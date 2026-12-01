@@ -43,7 +43,7 @@ h2{font-size:15px;margin:0}
 .hide{display:none}
 .item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,.55fr) minmax(0,.95fr) minmax(0,.95fr) minmax(0,1.05fr) 32px;gap:8px;margin-bottom:6px}
 .tot{text-align:right;margin-top:10px}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px}
+#modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px}
 #modal.show{display:flex}
 .inv{background:#fff;width:760px;max-width:100%;padding:36px;border-radius:12px}
 .inv h3{font-size:28px;margin:0;letter-spacing:2px}
@@ -2394,7 +2394,9 @@ function migrateTopups() {
 const toMin = t => { const [h, m] = (t || '0:0').split(':').map(Number); return h * 60 + m; };
 const wday = d => new Date(d + 'T00:00').toLocaleDateString('en-GB', { weekday: 'short' });
 /* ===== 预约详情：多服务 / 手动折扣 / 快速操作 / 付款政策 / 活动记录 / 重复预约 ===== */
-let drPrice = null, drPEdit = false;   // 预约时自订价格（null = 用服务目录价）
+// 预约对应的订单：自己的发票；若是套餐预约（pkgId），则读取该套餐购买时的同一张发票 —— 同一套餐的所有预约共用一个订单、同一笔未付余款
+const apInv = a => { let i = a.invId && S.invoices.find(v => v.id === a.invId && !v.void); if (!i && a.pkgId) { const k = S.packages.find(x => x.id === a.pkgId); i = k && k.invId && S.invoices.find(v => v.id === k.invId && !v.void); } return i || null; };
+let drPrice = null, drPEdit = false, drNoAuto = false;   // 预约时自订价格（null = 用服务目录价）
 const discAmt = (list, d) => !d || !(+d.v > 0) ? 0 : Math.min(list, d.t === 'pct' ? list * d.v / 100 : +d.v);
 function apLines(a) {
   const ex = a.extras || [], p = prod(a.prodId), exDur = ex.reduce((s, x) => s + (x.dur || 0), 0);
@@ -2413,7 +2415,7 @@ const apCust = id => S.customers.find(c => c.id === id) || { name: '?' };
 function apCustChange(keepPkg) {                      // 选客户后：刷新可抵扣的配套，并显示该客户的 A/R 与钱包
   const cid = $('ap-cust').value, cur = $('ap-pkg').value || keepPkg || '';
   const L = S.packages.filter(k => k.custId === cid && (pkgStat(k).st === 'Active' || k.id === keepPkg));
-  $('ap-pkg').innerHTML = '<option value="">No package (single service)</option>' + L.map(k => `<option value="${k.id}">${esc(k.name)} (${pkgStat(k).rem} left)</option>`).join('');
+  $('ap-pkg').innerHTML = '<option value="">No package (single service)</option>' + L.map(k => { const st = pkgStat(k); return `<option value="${k.id}">${esc(k.name)} — session ${Math.min(st.used + 1, k.total)} of ${k.total} (${st.rem} left)</option>`; }).join('');
   $('ap-pkg').value = L.some(k => k.id === cur) ? cur : '';
   const c = S.customers.find(x => x.id === cid);
   $('ap-info').textContent = c ? `${c.name} — A/R outstanding: ${fmt(custStat(c).out)} · Wallet: ${fmt(walletBal(cid))} · Phone: ${c.phone || 'not saved'}` : '';
@@ -2421,7 +2423,7 @@ function apCustChange(keepPkg) {                      // 选客户后：刷新�
 $('ap-cust').onchange = () => apCustChange();
 $('ap-prod').onchange = () => { const p = prod($('ap-prod').value); if (p) { $('ap-svc').value = p.name; if (p.dur) $('ap-dur').value = p.dur; } };
 $('ap-pkg').onchange = () => { const k = S.packages.find(x => x.id === $('ap-pkg').value); if (k) { if (!$('ap-svc').value) $('ap-svc').value = k.name; const p = prod(k.prodId); if (p && p.dur) $('ap-dur').value = p.dur; } };
-function resetApForm() { drPrice = null; drPEdit = false; editingAppt = null; ['svc', 'staff', 'notes'].forEach(k => $('ap-' + k).value = ''); $('ap-prod').value = ''; $('ap-dur').value = 60; $('ap-title').textContent = 'New Appointment'; $('ap-save').textContent = 'Book Appointment'; $('ap-cancel').classList.add('hide'); apCustChange(); }
+function resetApForm() { drPrice = null; drPEdit = false; drNoAuto = false; window.drPkgFrom = null; editingAppt = null; ['svc', 'staff', 'notes'].forEach(k => $('ap-' + k).value = ''); $('ap-prod').value = ''; $('ap-dur').value = 60; $('ap-title').textContent = 'New Appointment'; $('ap-save').textContent = 'Book Appointment'; $('ap-cancel').classList.add('hide'); apCustChange(); }
 $('ap-cancel').onclick = () => { resetApForm(); apPopClose(); };
 $('ap-save').onclick = () => {
   const o = { custId: $('ap-cust').value, date: $('ap-date').value, time: $('ap-time').value, dur: parseInt($('ap-dur').value) || 60, pkgId: $('ap-pkg').value, prodId: $('ap-prod').value, price: drPrice == null ? undefined : drPrice, service: $('ap-svc').value.trim(), staff: $('ap-staff').value.trim(), notes: $('ap-notes').value.trim() };
@@ -2440,13 +2442,23 @@ window.apEdit = id => { const a = S.appts.find(x => x.id === id); if (!a) return
   editingAppt = id; drPrice = a.price != null ? a.price : null; drPEdit = false; $('ap-cust').value = a.custId; $('ap-date').value = a.date; $('ap-time').value = a.time; $('ap-dur').value = a.dur; $('ap-prod').value = a.prodId || ''; $('ap-svc').value = a.service; $('ap-staff').value = a.staff || ''; $('ap-notes').value = a.notes || '';
   apCustChange(a.pkgId); $('ap-pkg').value = a.pkgId || ''; $('ap-title').textContent = 'Edit Appointment'; $('ap-save').textContent = 'Save Changes'; $('ap-cancel').classList.remove('hide'); $('ap-title').scrollIntoView({ behavior: 'smooth' }); };
 window.apNewFor = id => { switchTab('schedule'); resetApForm(); $('ap-cust').value = id; apCustChange(); window.drPreCust = id; apPopOpen(); };
+function apAutoPkg(a) {                                  // 预约的服务是“套餐”：第一次完成时，自动把这次算作套餐的一次服务
+  if (a.pkgId) return; const p = prod(a.prodId); if (!p || p.type !== 'package') return;
+  const act = k => k.custId === a.custId && k.prodId === p.id && pkgStat(k).rem > 0;
+  let inv = a.invId && S.invoices.find(i => i.id === a.invId && !i.void), k = inv && S.packages.find(x => x.invId === inv.id && act(x));
+  if (!k && !inv) k = S.packages.filter(act).sort((x, y) => (x.expiry || '9999').localeCompare(y.expiry || '9999') || x.date.localeCompare(y.date))[0];
+  if (!k && !inv && confirm('“' + p.name + '” is a package, but it has not been billed yet.\nCreate the invoice now so this first session can be counted (1 of ' + (p.sessions || 0) + ')?')) { inv = apInvoice(a); k = S.packages.find(x => x.invId === inv.id && act(x)); }
+  if (k) { a.pkgId = k.id; a.pkgAuto = true; apLog(a, 'Package session counted: ' + k.name); }
+}
 window.apStatus = (id, st) => {
   const a = S.appts.find(x => x.id === id); if (!a || a.status === st) return;
-  if (st === 'Completed') {                           // 完成：写入服务记录；若用了配套则扣减一次
+  if (st === 'Completed') {
+    apAutoPkg(a);                           // 完成：写入服务记录；若用了配套则扣减一次
     const k = S.packages.find(x => x.id === a.pkgId);
     if (k && pkgStat(k).rem <= 0) { alert('This package has no sessions left.'); return renderSchedule(); }
     S.visits.push({ id: uid(), apptId: a.id, custId: a.custId, pkgId: k ? k.id : null, date: a.date, service: a.service, staff: a.staff || '', notes: a.notes || '' });
   }
+  if (a.status === 'Completed' && a.pkgAuto) { delete a.pkgId; delete a.pkgAuto; }
   if (a.status === 'Completed') S.visits = S.visits.filter(v => v.apptId !== a.id);    // 取消“完成”：撤销服务记录并返还次数
   apLog(a, 'Status changed from ' + a.status + ' to ' + st); a.status = st; save(); renderAll();
 };
@@ -2662,7 +2674,7 @@ const evHd = { Booked: ['#2f7cf0', '#fff'], Confirmed: ['#2f7cf0', '#fff'], Comp
 const durTxt = m => m >= 60 ? Math.floor(m / 60) + ' hr' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min';
 window.calApptPop = (el, id) => {
   const a = S.appts.find(x => x.id === id); if (!a) return; hidePop(); el.classList.add('ev-sel');
-  const c = apCust(a.custId), s = toMin(a.time), e = s + (a.dur || 60), p = prod(a.prodId), inv = a.invId && S.invoices.find(i => i.id === a.invId && !i.void);
+  const c = apCust(a.custId), s = toMin(a.time), e = s + (a.dur || 60), p = prod(a.prodId), inv = apInv(a);
   const Ls = apLines(a), list = apSum(Ls, 'list'), act = inv ? inv.total : apSum(Ls, 'net'), hd = evHd[a.status] || evHd.Booked, first = !c.walkin && !S.appts.some(x => x.id !== a.id && x.custId === a.custId && !['Cancelled', 'No-show'].includes(x.status) && (x.date + x.time) < (a.date + a.time)) && !S.invoices.some(v => v.custId === a.custId && !v.void), hasTag = (c.tags && c.tags.length) || c.notes;
   const sale = inv ? (() => { const st = invStat(inv); return `<div class="ev-sale"><b>Sales</b><small>${esc(inv.no)} · ${fmt(inv.total)} ${st.out <= 0 ? 'paid in full' : st.paid > 0 ? 'partly paid · ' + fmt(st.out) + ' due' : 'unpaid'}</small></div>`; })() : '';
   const d = document.createElement('div'); d.className = 'ev-pop';
@@ -2706,6 +2718,25 @@ function drRender() {
   if (drPick) drLeftPick();
   drRight();
 }
+function drAutoPkg() {                                  // 选了“套餐”服务：自动读取该顾客已有套餐的剩余次数并抵扣
+  const cid = $('ap-cust').value, p = prod($('ap-prod').value); if (!cid || !p || p.type !== 'package' || drNoAuto || $('ap-pkg').value) return;
+  const k = S.packages.filter(x => x.custId === cid && x.prodId === p.id && pkgStat(x).st === 'Active').sort((a, b) => (a.expiry || '9999').localeCompare(b.expiry || '9999') || a.date.localeCompare(b.date))[0]; if (!k) return;
+  apCustChange(k.id); $('ap-pkg').value = k.id; $('ap-prod').value = ''; $('ap-svc').value = k.name; drPrice = null; drPEdit = false; if (p.dur) $('ap-dur').value = p.dur; window.drPkgFrom = p.id;
+}
+window.drSellNew = pid => { const p = prod(pid); if (!p) return; drNoAuto = true; $('ap-pkg').value = ''; $('ap-prod').value = p.id; $('ap-svc').value = p.name; drRight(); };
+function drPkgInfo(p) {
+  const cid = $('ap-cust').value, kid = $('ap-pkg').value, k = kid && S.packages.find(x => x.id === kid);
+  const box = (h, c = '#6d4cff', bg = '#efeefe') => `<div style="margin:10px 0 0;padding:10px 14px;border-radius:12px;background:${bg};color:${c};font-size:14px">${h}</div>`;
+  if (k) {
+    const st = pkgStat(k), other = S.appts.filter(x => x.pkgId === k.id && x.id !== editingAppt && ['Booked', 'Confirmed'].includes(x.status)).length, bk = window.drPkgFrom;
+    const warn = other >= st.rem ? `<div style="color:#b45309;margin-top:4px">⚠ ${other} other upcoming appointment${other === 1 ? '' : 's'} already use the remaining ${st.rem} session${st.rem === 1 ? '' : 's'}.</div>` : '';
+    return box(`<b>${esc(k.name)}</b> — session <b>${Math.min(st.used + 1, k.total)} of ${k.total}</b> · ${st.rem} left${k.expiry ? ' · expires ' + dmy(k.expiry) : ''}${other ? ' · ' + other + ' other booked' : ''}${bk ? ` <a onclick="drSellNew('${bk}')" style="margin-left:6px">Sell as new package instead</a>` : ''}${warn}`);
+  }
+  if (p && p.type === 'package') return box(`<b>${p.sessions || 0} sessions</b>${p.dur ? ' · ' + durTxt(p.dur) + ' each' : ''}${p.validDays ? ' · valid ' + p.validDays + ' days' : ''}<br><small>${cid ? 'The package is created for this customer when the appointment is billed.' : 'Select a customer to use their existing package sessions.'}</small>`);
+  if (!cid) return box('Select a customer to use their package sessions.', 'var(--mut)', 'var(--hov)');
+  const n = S.packages.filter(x => x.custId === cid && pkgStat(x).st === 'Active').length;
+  return n ? box(`This customer has <b>${n}</b> active package${n === 1 ? '' : 's'} — choose one under <b>Package</b> to deduct a session.`) : '';
+}
 const drEff = p => drPrice != null ? drPrice : (p ? p.price : null);
 function drPriceHtml(p) {
   const eff = drEff(p), cat = p ? p.price : null, custom = drPrice != null && drPrice !== cat;
@@ -2720,7 +2751,7 @@ function drRight() {
   const p = prod($('ap-prod').value), dur = parseInt($('ap-dur').value) || 60, pk = [...$('ap-pkg').options].map(o => `<option value="${o.value}" ${o.value === $('ap-pkg').value ? 'selected' : ''}>${o.textContent}</option>`).join('');
   const set = (k, id) => `onchange="$('${id}').value=this.value;drRight()"`;
   r.innerHTML = `<div class="dr-sc"><h2>${editingAppt ? 'Edit appointment' : 'Appointment details'}</h2>
-  <div class="dr-sv"><div><b>${esc($('ap-svc').value || 'Choose a service')}</b><small style="display:block;color:var(--mut)">${durTxt(dur)}</small><a onclick="drSet('svc')">Change service</a></div>${drPriceHtml(p)}</div>
+  <div class="dr-sv"><div><b>${esc($('ap-svc').value || 'Choose a service')}</b><small style="display:block;color:var(--mut)">${durTxt(dur)}</small><a onclick="drSet('svc')">Change service</a></div>${drPriceHtml(p)}</div>${drPkgInfo(p)}
   <div class="dr-fg"><div><label>Date</label><input type="date" value="${$('ap-date').value}" ${set('', 'ap-date')}></div><div><label>Time</label><input type="time" value="${$('ap-time').value}" ${set('', 'ap-time')}></div>
   <div><label>Duration (min)</label><input type="number" min="5" step="5" value="${dur}" ${set('', 'ap-dur')}></div><div><label>Staff</label><input list="dr-staff" value="${esc($('ap-staff').value)}" ${set('', 'ap-staff')}><datalist id="dr-staff">${calStaff().map(x => `<option value="${esc(x)}">`).join('')}</datalist></div>
   <div style="grid-column:1/-1"><label>Package</label><select onchange="$('ap-pkg').value=this.value;$('ap-pkg').onchange();drRight()">${pk}</select></div>
@@ -2745,14 +2776,14 @@ function drSList() {
   h += grp('Products', S.products.filter(p => p.type === 'product' && mq(p)).map(p => `<button type="button" class="dr-it" style="border-left-color:#fcd34d" onclick="drPickSvc('${p.id}')"><span><b>${esc(p.name)}</b><small>${p.code ? esc(p.code) : 'Product'}</small></span><span>${fmt(p.price)}</span></button>`));
   $('dr-sl').innerHTML = h || '<div style="color:var(--mut)">No services found. Add services under Service Menu.</div>';
 }
-window.drPickSvc = id => { const p = prod(id); if (!p) return; drPrice = null; drPEdit = false; $('ap-prod').value = id; $('ap-svc').value = p.name; $('ap-dur').value = p.dur || 60; $('ap-pkg').value = ''; drView = 'form'; drRight(); };
-window.drPickPkg = id => { const k = S.packages.find(x => x.id === id); if (!k) return; const ch = drCust !== k.custId; if (ch) { drCust = k.custId; $('ap-cust').value = k.custId; apCustChange(); } $('ap-pkg').value = id; $('ap-pkg').onchange(); drView = 'form'; if (ch) drRender(); else drRight(); };
+window.drPickSvc = id => { const p = prod(id); if (!p) return; drPrice = null; drPEdit = false; $('ap-prod').value = id; $('ap-svc').value = p.name; $('ap-dur').value = p.dur || 60; $('ap-pkg').value = ''; drNoAuto = false; window.drPkgFrom = null; drAutoPkg(); drView = 'form'; drRight(); };
+window.drPickPkg = id => { const k = S.packages.find(x => x.id === id); if (!k) return; window.drPkgFrom = null; const ch = drCust !== k.custId; if (ch) { drCust = k.custId; $('ap-cust').value = k.custId; apCustChange(); } $('ap-pkg').value = id; $('ap-pkg').onchange(); drView = 'form'; if (ch) drRender(); else drRight(); };
 function drCList() {
   const q = drCQ.trim().toLowerCase(), L = S.customers.filter(c => !c.walkin && (!q || (c.name || '').toLowerCase().includes(q) || (c.phone || '').replace(/\D/g, '').includes(q.replace(/\D/g, '') || '\u0000'))).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
   $('dr-cl').innerHTML = `<button type="button" class="dr-cu" onclick="drNew=true;drLeftPick()"><div class="dr-ic">${drIc.plus}</div><b>Add new customer</b></button><button type="button" class="dr-cu" onclick="drPickCust('')"><div class="dr-ic">${drIc.walk}</div><b>Walk-in customer</b></button><hr class="dr-hr">` +
     L.map(c => `<button type="button" class="dr-cu" onclick="drPickCust('${c.id}')"><div class="dr-ic">${esc((c.name || '?')[0].toUpperCase())}</div><span><b>${esc(c.name)}${c.blocked ? ' <small>(blocked)</small>' : ''}</b><small>${esc(drFmtPh(c))}</small></span></button>`).join('');
 }
-window.drPickCust = id => { drCust = id; $('ap-cust').value = id; apCustChange(); drPick = false; drNew = false; drRender(); };
+window.drPickCust = id => { drCust = id; $('ap-cust').value = id; apCustChange(); drAutoPkg(); drPick = false; drNew = false; drRender(); };
 window.drSaveNew = () => {
   const name = $('dn-name').value.trim(); if (!name) return alert('Customer name is required.');
   if (S.customers.some(c => c.name.toLowerCase() === name.toLowerCase())) return alert('A customer with this name already exists.');
@@ -2808,9 +2839,13 @@ window.calDetOpen = id => {
 };
 function detRender() {
   const a = S.appts.find(x => x.id === detId), d = $('ap-det'); if (!a) return detClose();
-  const c = apCust(a.custId), s = toMin(a.time), e = s + (a.dur || 60), p = prod(a.prodId), inv = a.invId && S.invoices.find(i => i.id === a.invId && !i.void), st = inv ? invStat(inv) : null;
+  const c = apCust(a.custId), s = toMin(a.time), e = s + (a.dur || 60), p = prod(a.prodId), inv = apInv(a), st = inv ? invStat(inv) : null;
   const Ls = apLines(a), list = apSum(Ls, 'list'), act = inv ? inv.total : apSum(Ls, 'net'), hd = evHd[a.status] || evHd.Booked, pol = a.payPol;
-  const svcHtml = Ls.map(l => `<div class="det-sv"><div><b>${esc(l.name)}</b><small>${t12ap(l.start)} &nbsp;•&nbsp; ${durTxt(l.dur)}${l.staff ? ' &nbsp;•&nbsp; ' + esc(l.staff) : ''}</small>${l.custom ? '<span class="det-tg" style="background:#e8f5ee;color:#15803d;margin-right:6px">Custom price</span>' : ''}${l.disc && l.da ? '<span class="det-tg">Manual discount</span>' : ''}<div><button type="button" class="det-lk" onclick="detPrice('${l.key}')">Edit price</button><button type="button" class="det-lk" onclick="detDisc('${l.key}')">${l.disc && l.da ? 'Edit discount' : 'Add discount'}</button>${l.key !== 'main' ? `<button type="button" class="det-lk" onclick="detRmSvc('${l.key}')">Remove</button>` : ''}</div></div>${l.list ? `<div class="pr">${fmt(l.net)}${l.net < l.ref ? `<s>${fmt(l.ref)}</s>` : ''}</div>` : ''}</div>`).join('');
+  const pk = a.pkgId && S.packages.find(x => x.id === a.pkgId); let pkgTag = '';
+  if (pk) { const st = pkgStat(pk), vs = S.visits.filter(v => v.pkgId === pk.id), ix = a.status === 'Completed' ? vs.findIndex(v => v.apptId === a.id) + 1 : st.used + 1; pkgTag = `<span class="det-tg" style="background:#e8f5ee;color:#15803d;margin-right:6px">Package session ${Math.min(ix || st.used + 1, pk.total)} of ${pk.total} · ${st.rem} left</span>`; }
+  const orderBox = inv ? (() => { const sh = S.appts.filter(x => x.id !== a.id && x.status !== 'Cancelled' && apInv(x) && apInv(x).id === inv.id).sort((x, y) => (x.date + x.time).localeCompare(y.date + y.time)), s2 = invStat(inv), pays = S.payments.filter(x => x.invId === inv.id).sort((x, y) => x.date.localeCompare(y.date));
+    return `<h3 style="margin-top:26px">Order</h3><div class="det-pol"><b>${esc(inv.no)}</b> · Total ${fmt(inv.total)} · Paid ${fmt(s2.paid)} · <b style="color:${s2.out > 0 ? '#b45309' : '#15803d'}">${s2.out > 0 ? fmt(s2.out) + ' unpaid' : 'Paid in full'}</b>${pays.length ? `<small>Payments: ${pays.map(x => dmy(x.date) + ' ' + fmt(x.amount) + ' (' + esc(x.method) + ')').join(' · ')}</small>` : ''}${sh.length ? `<small>Shared with: ${sh.map(x => dmy(x.date) + ' ' + t12ap(toMin(x.time))).join(', ')}</small>` : ''}<button type="button" class="det-lk" onclick="showInvoice('${inv.id}')">View invoice</button></div>`; })() : '';
+  const svcHtml = Ls.map(l => `<div class="det-sv"><div><b>${esc(l.name)}</b><small>${t12ap(l.start)} &nbsp;•&nbsp; ${durTxt(l.dur)}${l.staff ? ' &nbsp;•&nbsp; ' + esc(l.staff) : ''}</small>${l.key === 'main' ? pkgTag : ''}${l.custom ? '<span class="det-tg" style="background:#e8f5ee;color:#15803d;margin-right:6px">Custom price</span>' : ''}${l.disc && l.da ? '<span class="det-tg">Manual discount</span>' : ''}<div><button type="button" class="det-lk" onclick="detPrice('${l.key}')">Edit price</button><button type="button" class="det-lk" onclick="detDisc('${l.key}')">${l.disc && l.da ? 'Edit discount' : 'Add discount'}</button>${l.key !== 'main' ? `<button type="button" class="det-lk" onclick="detRmSvc('${l.key}')">Remove</button>` : ''}</div></div>${l.list ? `<div class="pr">${fmt(l.net)}${l.net < l.ref ? `<s>${fmt(l.ref)}</s>` : ''}</div>` : ''}</div>`).join('');
   const info = [c.dob ? `<div><span>🎂</span><span>Birthday ${dmy(c.dob)}</span></div>` : '', c.notes ? `<div><span>📝</span><span>${esc(c.notes)}</span></div>` : '', c.created ? `<div><span>👤</span><span>Created on ${dmy(c.created)}</span></div>` : ''].join('');
   const payLbl = !inv ? 'Not billed yet' : st.out <= 0 ? 'Paid in full' : st.paid > 0 ? 'Partly paid' : 'Pending payment';
   d.innerHTML = `<button type="button" class="dr-x" onclick="detClose()" aria-label="Close">✕</button>
@@ -2820,7 +2855,7 @@ function detRender() {
       <select onchange="apStatus('${a.id}',this.value);detRender()">${AP_ST.map(x => `<option ${x === a.status ? 'selected' : ''}>${x}</option>`).join('')}</select></div><div class="sub">${t12ap(s)} – ${t12ap(e)} &nbsp;•&nbsp; ${durTxt(a.dur || 60)}</div></div>
     <div class="det-b"><h3>Services</h3>${svcHtml}
       <div class="det-svs"><button type="button" class="det-pill" onclick="detAddSvc()">＋ Add service</button><button type="button" class="det-pill" onclick="detClose();apEdit('${a.id}')">✎ Edit appointment</button><button type="button" class="det-pill" onclick="apRemind('${a.id}')" title="${a.remindedAt ? 'Reminder already sent' : 'Send a WhatsApp reminder'}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c.3 2.5 2.7 4.8 5.2 5.2l1.3-1.3-2-1-.8.8c-.9-.4-1.8-1.3-2.2-2.2l.8-.8-1-2z"/></svg>WhatsApp reminder${a.remindedAt ? ' ✓' : ''}</button></div>
-      ${a.notes ? `<h3 style="margin-top:26px">Notes</h3><div style="color:var(--mut);white-space:pre-wrap">${esc(a.notes)}</div>` : ''}${pol ? `<h3 style="margin-top:26px">Payment policy</h3><div class="det-pol"><b>${pol.dep > 0 ? 'Deposit ' + fmt(pol.dep) + ' required' : 'No deposit'}</b>${pol.text ? `<small>${esc(pol.text)}</small>` : ''}<button type="button" class="det-lk" onclick="detQ('policy')">Edit</button></div>` : ''}</div>
+      ${orderBox}${a.notes ? `<h3 style="margin-top:26px">Notes</h3><div style="color:var(--mut);white-space:pre-wrap">${esc(a.notes)}</div>` : ''}${pol ? `<h3 style="margin-top:26px">Payment policy</h3><div class="det-pol"><b>${pol.dep > 0 ? 'Deposit ' + fmt(pol.dep) + ' required' : 'No deposit'}</b>${pol.text ? `<small>${esc(pol.text)}</small>` : ''}<button type="button" class="det-lk" onclick="detQ('policy')">Edit</button></div>` : ''}</div>
     <div class="det-ft"><div class="l1"><span>Total</span><span>${act ? fmt(act) : ''}</span></div><div class="l2"><span>${payLbl}</span><span>${act ? fmt(st ? st.out : act) : ''}</span></div>
       <div class="det-row"><button type="button" class="det-more" onclick="detMenu(event,'more')">⋮</button><button type="button" class="det-pay" ${st && st.out <= 0 ? 'disabled' : ''} onclick="detPay()">${st && st.out <= 0 ? 'Paid' : 'Pay'}</button></div></div></div>`;
 }
@@ -2888,7 +2923,7 @@ window.detQ = k => {
 /* ---- 添加服务 / 手动折扣 ---- */
 window.detAddSvc = () => {
   const a = S.appts.find(x => x.id === detId); if (!a) return;
-  if (a.invId && S.invoices.some(i => i.id === a.invId && !i.void)) return alert('This appointment is already billed. Void the invoice first to change its services.');
+  if (apInv(a)) return alert('This appointment is already billed. Void the invoice first to change its services.');
   const svc = S.products.filter(p => p.type === 'service'); if (!svc.length) return alert('No services yet. Add services under Service Menu.');
   calModal('Add service', `<label>Service</label><select id="as-p">${svc.map(p => `<option value="${p.id}">${esc(p.name)} · ${durTxt(p.dur || 30)} · ${fmt(p.price)}</option>`).join('')}</select><div style="margin-top:10px"><label>Staff (optional, defaults to appointment staff)</label><input id="as-s" value="${esc(a.staff || '')}"></div>`, (m, g) => {
     const p = prod(g('as-p').value); if (!p) return false; const d = p.dur || 30;
@@ -2899,13 +2934,13 @@ window.detAddSvc = () => {
 };
 window.detRmSvc = key => {
   const a = S.appts.find(x => x.id === detId); if (!a || !(a.extras || []).length) return; const x = a.extras.find(e => e.id === key); if (!x) return;
-  if (a.invId && S.invoices.some(i => i.id === a.invId && !i.void)) return alert('This appointment is already billed. Void the invoice first to change its services.');
+  if (apInv(a)) return alert('This appointment is already billed. Void the invoice first to change its services.');
   if (!confirm('Remove ' + x.name + ' from this appointment?')) return;
   a.extras = a.extras.filter(e => e.id !== key); a.dur = Math.max(15, (a.dur || 60) - (x.dur || 0)); apLog(a, 'Service removed: ' + x.name); apDone();
 };
 window.detPrice = key => {
   const a = S.appts.find(x => x.id === detId); if (!a) return;
-  if (a.invId && S.invoices.some(i => i.id === a.invId && !i.void)) return alert('This appointment is already billed. Void the invoice first to change prices.');
+  if (apInv(a)) return alert('This appointment is already billed. Void the invoice first to change prices.');
   const main = key === 'main', tgt = main ? a : (a.extras || []).find(e => e.id === key); if (!tgt) return; const L = apLines(a).find(l => l.key === key), cat = prod(main ? a.prodId : tgt.prodId), cur = L ? L.list : 0;
   calModal('Edit price', `<label>Price (RM)${cat ? ' — list price ' + fmt(cat.price) : ''}</label><input type="number" id="ep-v" min="0" step="0.01" value="${cur}"><small style="color:var(--mut);display:block;margin-top:6px">Leave empty to go back to the list price. Discounts are applied on top of this price.</small>`, (m, g) => {
     const raw = g('ep-v').value.trim(), n = parseFloat(raw); if (raw && (isNaN(n) || n < 0)) { alert('Enter a valid price.'); return false; }
@@ -2916,7 +2951,7 @@ window.detPrice = key => {
 };
 window.detDisc = key => {
   const a = S.appts.find(x => x.id === detId); if (!a) return;
-  if (a.invId && S.invoices.some(i => i.id === a.invId && !i.void)) return alert('This appointment is already billed. Void the invoice first to change prices.');
+  if (apInv(a)) return alert('This appointment is already billed. Void the invoice first to change prices.');
   const tgt = key === 'main' ? a : (a.extras || []).find(e => e.id === key); if (!tgt) return; const d = tgt.disc || { t: 'pct', v: '' };
   calModal('Manual discount', `<div class="grid"><div><label>Type</label><select id="md-t"><option value="pct" ${d.t === 'pct' ? 'selected' : ''}>Percentage (%)</option><option value="amt" ${d.t === 'amt' ? 'selected' : ''}>Amount (RM)</option></select></div><div><label>Value</label><input type="number" id="md-v" min="0" step="0.01" value="${d.v || ''}"></div></div><small style="color:var(--mut)">Leave empty or 0 to remove the discount.</small>`, (m, g) => {
     const v = parseFloat(g('md-v').value) || 0, t = g('md-t').value; if (t === 'pct' && v > 100) { alert('Percentage cannot exceed 100.'); return false; }
@@ -2933,14 +2968,14 @@ const CK_M = [['Cash', 'cash'], ['Card', 'card'], ['EWallet / QR', 'qr'], ['Bank
 const CK_IC = { cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>', card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>', qr: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 19h2v2h-2z"/>', bank: '<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>', wallet: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h5v3h-5z"/>', split: '<path d="M12 3v6M12 9l-6 6v6M12 9l6 6v6"/>', other: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.8 2.5 1.8-1 1.5-2.5 1.9-2.5.8-2.5 1.8 1 1.8 2.5 1.8 2.5-.5 2.5-1.5"/>' };
 const ckIc = k => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${CK_IC[k]}</svg>`;
 const apItems = a => apLines(a).map(l => { const p = prod(l.prodId); return { item: p ? p.name : l.name, desc: p ? (p.desc || '') : '', qty: 1, price: l.list || 0, discount: r2(l.da || 0), prodId: p ? p.id : '' }; });
-function apInvoice(a) {                                   // 没有发票就按预约自动开单（含额外服务与折扣）
-  let inv = a.invId && S.invoices.find(i => i.id === a.invId && !i.void); if (inv) return inv;
-  const c = apCust(a.custId), rate = parseFloat(S.co.taxRate) || 0, items = apItems(a), t = totals(items, rate), date = today();
+function apInvoice(a, dt) {                                   // 没有发票就按预约自动开单（含额外服务与折扣）
+  let inv = apInv(a); if (inv) return inv;
+  const c = apCust(a.custId), rate = parseFloat(S.co.taxRate) || 0, items = apItems(a), t = totals(items, rate), date = dt && dt <= today() ? dt : today();
   inv = { id: uid(), no: nextInvNo(date), custId: a.custId, cust: c.name, addr: c.address || '', attn: '', date, due: date, rate, items, ...t, status: 'Unpaid' };
   S.invoices.push(inv); makePkgs(inv); postInvoice(inv); a.invId = inv.id; apLog(a, 'Invoice ' + inv.no + ' created'); return inv;
 }
 function ckInfo(a) {
-  const inv = a.invId && S.invoices.find(i => i.id === a.invId && !i.void), rate = inv ? inv.rate : (parseFloat(S.co.taxRate) || 0), items = inv ? inv.items : apItems(a), Ls = apLines(a);
+  const inv = apInv(a), rate = inv ? inv.rate : (parseFloat(S.co.taxRate) || 0), items = inv ? inv.items : apItems(a), Ls = apLines(a);
   const t = inv ? inv : totals(items, rate), paid = inv ? invStat(inv).paid : 0;
   return { inv, Ls, tax: t.tax || 0, total: t.total, paid, out: r2(t.total - paid), lines: items.map((i, n) => ({ name: i.item || i.desc, list: Math.max(r2(i.qty * i.price), prod(i.prodId) ? r2(i.qty * prod(i.prodId).price) : 0), net: lineTotal(i), disc: (i.discount || 0) > 0, sub: Ls.length === items.length ? Ls[n] : null })) };
 }
@@ -2966,7 +3001,7 @@ window.ckGo = () => {
   if (!parts.length || parts.some(x => !(x.amt > 0))) return alert('Enter an amount greater than 0.');
   const sum = r2(parts.reduce((s, x) => s + x.amt, 0)); if (sum > I.out) return alert('Amount exceeds the outstanding balance (' + fmt(I.out) + ').');
   const wal = r2(parts.filter(x => x.m === 'Member Wallet').reduce((s, x) => s + x.amt, 0)); if (wal > walletBal(a.custId)) return alert('Wallet balance is only ' + fmt(walletBal(a.custId)) + '.');
-  const inv = apInvoice(a); let last = null;
+  const inv = apInvoice(a, date); let last = null;
   parts.forEach(x => { const p = { id: uid(), no: x.m === 'Member Wallet' ? nextKO(date) : nextOR(date), invId: inv.id, date, amount: x.amt, method: x.m }; S.payments.push(p); post(date, inv.id, p.no + ' (' + inv.no + ')', [[payAcct(p.method), x.amt, 0], [custAcct(inv.custId), 0, x.amt]], p.id); last = p; });
   apLog(a, 'Payment received ' + fmt(sum) + ' (' + parts.map(x => x.m).join(' + ') + ')');
   const full = r2(I.out - sum) <= 0, mk = $('ck-done') && $('ck-done').checked; save();
@@ -2994,7 +3029,7 @@ function ckRender() {
   const lines = I.lines.map(l => `<div class="det-sv" style="margin-bottom:12px"><div><b>${esc(l.name)}</b><small>${l.sub ? durTxt(l.sub.dur) + (l.sub.staff ? ' &nbsp;•&nbsp; ' + esc(l.sub.staff) : '') : ''}</small>${l.disc ? '<span class="det-tg">Manual discount</span>' : ''}</div>${l.list ? `<div class="pr">${fmt(l.net)}${l.net < l.list ? `<s>${fmt(l.list)}</s>` : ''}</div>` : ''}</div>`).join('');
   d.innerHTML = `<div class="ck-l"><button type="button" class="ck-x" onclick="ckClose()" aria-label="Close">✕</button>${left}</div>
   <div class="ck-r"><div class="ck-cu"><div><b>${esc(c.name)}</b><small>${esc(drFmtPh(c) || 'No phone saved')}</small><button type="button" class="det-pill" style="margin-top:10px" onclick="ckClose();switchTab('customers');cuSub('list');openCustomer('${c.id}')">View profile</button></div><div class="ck-av">${esc((c.name || '?')[0].toUpperCase())}</div></div>
-    <div class="ck-ls">${lines}${I.inv ? '' : '<button type="button" class="det-pill" onclick="detAddSvc()">🛒 Add to cart</button>'}</div>
+    <div class="ck-ls">${I.inv ? `<div class="ck-m" style="margin-bottom:10px">Order ${esc(I.inv.no)}${(() => { const n = S.appts.filter(x => x.status !== 'Cancelled' && apInv(x) && apInv(x).id === I.inv.id).length; return n > 1 ? ' · shared by ' + n + ' appointments' : ''; })()}</div>` : ''}${lines}${I.inv ? '' : '<button type="button" class="det-pill" onclick="detAddSvc()">🛒 Add to cart</button>'}</div>
     <div class="ck-ft"><div class="ck-row ck-m"><span>Total</span><span>${fmt(I.total)}</span></div>${I.tax ? `<div class="ck-row ck-m"><span>Includes ${esc(S.co.taxName || 'tax')}</span><span>${fmt(I.tax)}</span></div>` : ''}${I.paid ? `<div class="ck-row ck-m"><span>Paid so far</span><span>${fmt(I.paid)}</span></div>` : ''}<div class="ck-row" style="font-weight:700;font-size:16px;margin-top:2px"><span>Pending payment</span><span>${fmt(I.out)}</span></div>
       <div class="ck-bt"><button type="button" class="ck-dots" onclick="ckMenu(event)" aria-label="More">⋮</button><button type="button" class="btn" style="background:var(--card);color:var(--tx);border:1px solid var(--bd)" onclick="ckUnpaid()">Save as unpaid</button></div></div></div>`;
   if (ckM && ckM !== 'Split payment') ckChg(); if (ckM === 'Split payment') ckSpTot();
@@ -3156,7 +3191,7 @@ function renderSchedule() {
   renderTimeline(); renderBlocks(); renderReminders();
   $('sc-daytxt').textContent = wday(scDate) + ' ' + dmy(scDate);
   const L = S.appts.filter(a => a.date === scDate).sort((a, b) => a.time.localeCompare(b.time));
-  $('sc-body').innerHTML = L.map(a => { const c = apCust(a.custId), k = c.id ? custStat(c) : { out: 0, od: 0 }, v = a.invId && S.invoices.find(i => i.id === a.invId);
+  $('sc-body').innerHTML = L.map(a => { const c = apCust(a.custId), k = c.id ? custStat(c) : { out: 0, od: 0 }, v = (a.invId && S.invoices.find(i => i.id === a.invId)) || apInv(a);
     const ar = v ? `${v.no} <span class="badge ${bcls(invStat(v).label)}">${invStat(v).label}</span>` : (k.out > 0 ? `<span class="${k.od ? 'neg' : ''}">A/R ${fmt(k.out)}${k.od ? ' (overdue)' : ''}</span>` : '-');
     const pk = S.packages.find(x => x.id === a.pkgId), cancelled = ['Cancelled', 'No-show'].includes(a.status);
     return `<tr${cancelled ? ' style="opacity:.55"' : ''}><td><b>${a.time}</b><br><small style="color:#6b7280">${a.dur} min</small></td><td>${esc(c.name)}</td><td>${esc(a.service)}${pk ? `<br><small style="color:#6b7280">package: ${pkgStat(pk).rem} left</small>` : ''}</td><td>${esc(a.staff || '')}</td>
@@ -3338,7 +3373,7 @@ function apptCard(c) {
       <div class="ap-top"><b>Appointment</b><span class="badge ${apBadge[a.status]}">${a.status}</span></div>
       <small class="ap-sub">${wday(a.date)} ${dmy(a.date)} · ${esc(a.time)}</small>
       <div class="ap-svc"><b>${esc(a.service)}</b><small>${esc(a.time)} · ${apDur(a.dur)}${a.staff ? ' · ' + esc(a.staff) : ''}</small></div>
-      <div class="ap-btns">${a.invId && S.invoices.some(v => v.id === a.invId) ? `<button class="sm" onclick="showInvoice('${a.invId}')">View sale</button>` : (dead ? '' : `<button class="sm" onclick="closeCust();apBill('${a.id}')">Create invoice</button>`)}
+      <div class="ap-btns">${apInv(a) ? `<button class="sm" onclick="showInvoice('${apInv(a).id}')">View sale</button>` : (dead ? '' : `<button class="sm" onclick="closeCust();apBill('${a.id}')">Create invoice</button>`)}
         <button class="sm" onclick="closeCust();apRebook('${a.id}')">Rebook</button>${dead ? '' : `<button class="sm" onclick="apComplete('${a.id}')">${done ? 'Service details' : 'Mark completed'}</button>`}</div></div></div>`;
   });
   return `<div id="pf-appt" class="ap-wrap"><div class="ap-head"><h2 class="pf-t" style="margin:0">Appointments</h2><button class="btn cl-add" type="button" onclick="closeCust();apNewFor('${c.id}')">Book</button></div>
