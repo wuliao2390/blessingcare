@@ -129,9 +129,6 @@ html[data-theme="dark"] .tl-ev{border-color:rgba(255,255,255,.18)}html[data-them
 
 .rpt-paper{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:22px;max-width:820px;margin:0 auto}.rpt-paper table{font-size:13px}
 @media print{body.pr-rpt *{visibility:hidden}body.pr-rpt #rpt-doc,body.pr-rpt #rpt-doc *{visibility:visible}body.pr-rpt #rpt-doc{position:absolute;left:0;top:0;width:100%;max-width:none;border:0;border-radius:0;padding:0}body.pr-rpt #rpt-doc td,body.pr-rpt #rpt-doc th{white-space:normal}}
-.qa{display:flex;flex-wrap:wrap;gap:16px 22px;margin-top:12px}.qa-g{min-width:0}.qa-gt{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}.qa-row{display:flex;flex-wrap:wrap;gap:8px}
-.qa-tile{width:104px;height:88px;border:0;border-radius:8px;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:8px 9px;font-size:12px;font-weight:600;line-height:1.25;text-align:left;box-shadow:0 2px 6px #0002;transition:transform .12s,filter .12s}.qa-tile:hover{filter:brightness(1.08);transform:translateY(-2px)}.qa-tile:active{transform:none}.qa-ic{font-size:28px;align-self:center;line-height:1}
-@media(max-width:600px){.qa-tile{width:calc((100vw - 64px)/3);min-width:92px}}
 
 /* ===== 仪表盘新外观：深色侧边栏 + 圆角卡片（参考 Panze 风格） ===== */
 body{background:var(--bg)}
@@ -174,6 +171,15 @@ body{padding-left:250px}main{max-width:1340px;padding:10px 30px 34px}
 .db-sel{width:auto;min-width:150px;padding:7px 12px;border-radius:10px;font-size:13px;font-weight:600;background:var(--soft);border:1px solid var(--bd)}
 .exp-btn{width:28px;height:28px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;cursor:pointer;font-size:16px;line-height:1;padding:0}.exp-btn:hover{background:var(--hov)}
 .inv-det td{background:var(--soft);padding:12px 16px;white-space:normal}.inv-det .dd{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:8px}.inv-det .dd small{display:block;color:var(--mut)}.inv-det ul{margin:6px 0 10px;padding-left:18px}
+.fx-big{font-size:26px;font-weight:800;margin:6px 0 2px}.fx-sub{font-size:12px;color:var(--mut);line-height:1.6;min-height:38px}.fx-scroll{max-height:330px;overflow:auto;margin-top:8px}.fx-row{display:flex;gap:12px;padding:12px 4px;border-bottom:1px solid var(--bd);cursor:pointer}.fx-row:last-child{border-bottom:0}.fx-row:hover{background:var(--soft)}.fx-date{min-width:38px;text-align:center;line-height:1.15}.fx-date b{display:block;font-size:16px}.fx-date small{font-size:11px;color:var(--mut)}.fx-meta{font-size:12px;color:var(--mut)}.fx-svc{font-weight:700;margin:2px 0}.fx-cust{font-size:12px;color:var(--mut)}.fx-empty{text-align:center;padding:44px 10px 30px;color:var(--mut)}.fx-empty svg{width:54px;height:54px;stroke:var(--tx);fill:none;stroke-width:1.6;margin-bottom:10px}.fx-empty b{display:block;color:var(--tx);font-size:15px;margin-bottom:4px}.fx-empty a{color:#6c47ff;cursor:pointer;font-weight:600}
+.dw-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}.dw-grid .db-row,.dw-grid .dash-grid{display:contents}.dw-grid [data-w]{grid-column:span 6;min-width:0}.dw-grid [data-w=kpi],.dw-grid [data-w=rev],.dw-grid [data-w=recent]{grid-column:span 12}.dw-grid [data-w=inv]{grid-column:span 8}.dw-grid [data-w=actsum]{grid-column:span 4}
+.dw-cols{display:grid;grid-template-columns:3fr 2fr;gap:22px;margin-top:10px}.dw-it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}.dw-it label,.dw-tl{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}.dw-tl{padding:6px 0}.dw-it input,.dw-tl input{width:auto}.dw-it .sm{padding:2px 8px}
+@media(max-width:900px){.dw-grid [data-w]{grid-column:span 12!important}.dw-cols{grid-template-columns:1fr}}
+.apl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}.apl-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft);padding:10px;border-radius:14px}.apl-bar input,.apl-bar select{width:auto;min-width:130px;margin:0}.apl-bar #apl-q{flex:1 1 220px}.apl-sum{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;font-size:12px}.apl-sum span{background:var(--soft);border-radius:10px;padding:5px 12px}.apl-sum b{margin-left:4px}.apl-body tr,#apl-body tr{cursor:pointer}#apl-body tr:hover{background:var(--soft)}#apl-body td{white-space:nowrap}.apl-ref{color:#6c47ff;font-weight:600}.apl-foot{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px}
+.sb-grp{color:#c4c8e0;font-size:14px;font-weight:500;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;border-radius:14px;flex:0 0 auto}.sb-grp::before{content:attr(data-ic);font-size:16px;width:22px;text-align:center;filter:saturate(.85)}.sb-grp:hover{background:#1b1b3a;color:#fff}.sb-grp::after{content:"▾";font-size:13px;margin-left:auto;transition:transform .18s}.sb-grp.closed::after{transform:rotate(-90deg)}.sb-grp.hide{display:none}.tabs button.sb-fold{display:none!important}.tabs button.sb-sub{padding-left:26px}.dss-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dss-nav input{width:auto;margin:0}.dss-nav .sm{padding:6px 12px}#dss-body tr.tot td,#dss-pay tr.tot td{font-weight:700}
+.st-head{margin:2px 0 16px}.st-head h2{font-size:22px;margin:0}.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}.st-tile{background:var(--card,#fff);border:1px solid var(--bd);border-radius:18px;padding:20px;min-height:130px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;color:var(--tx);font:inherit;transition:box-shadow .15s,transform .15s}.st-tile:hover{box-shadow:0 6px 20px #0001;transform:translateY(-1px)}.st-ic{font-size:22px;margin-bottom:8px}.st-tile b{font-size:15px}.st-tile span.d{font-size:13px;color:var(--mut);line-height:1.45}#st-back{margin-bottom:4px}
+.tm-av{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;flex:0 0 auto}.tm-nm{display:flex;align-items:center;gap:10px;font-weight:600}.ro-tbl{width:100%;border-collapse:separate;border-spacing:0 6px}.ro-tbl th{font-size:12px;text-align:center;font-weight:600;padding:6px 4px}.ro-tbl th small{display:block;font-weight:400;color:var(--mut)}.ro-tbl td{padding:4px;vertical-align:middle}.ro-tbl td.rm{min-width:190px}.ro-c{border-radius:8px;padding:9px 6px;text-align:center;font-size:12px;cursor:pointer;white-space:nowrap}.ro-on{background:#ede9fe;color:#4c1d95}.ro-off{background:var(--soft);color:var(--mut)}.ro-ov{box-shadow:inset 0 0 0 1.5px #6c47ff}.ro-note{margin-top:12px;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--mut)}.ro-wr{display:flex;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}.ro-wr b{width:90px}.ro-wr input[type=time]{width:auto;margin:0}.ro-wr input[type=checkbox]{width:auto;margin:0}
+.rp-sub{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.rp-sub button{border-radius:999px;padding:8px 18px;background:var(--soft);color:var(--tx);border:1px solid var(--bd);font-weight:600;cursor:pointer}.rp-sub button.on{background:#111827;color:#fff;border-color:#111827}
 @media(max-width:1100px){.db-row.r21{grid-template-columns:1fr}}@media(max-width:760px){.db-row.r11{grid-template-columns:1fr}}
 @media(max-width:900px){.db-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.db-card,.dash-panel{padding:15px;border-radius:16px}.db-card canvas{height:230px}.db-stat b{font-size:22px}}
 @media(max-width:420px){.db-kpis{grid-template-columns:1fr}}
@@ -426,7 +432,7 @@ html[data-theme="dark"] .cal-add{background:#e5e7eb;color:#111}
 <div id="sb-back"></div>
 <header><div style="display:flex;align-items:center;gap:12px"><button class="sm" id="nav-btn" type="button" aria-label="Menu">☰</button><h1 id="page-title">Dashboard Overview</h1></div><div style="display:flex;gap:12px;align-items:center"><span id="hdr-user" class="hide" style="align-items:center;gap:6px"><small style="color:#6b7280">👤 <b id="hdr-name"></b></small><button class="sm" id="hdr-pw" type="button" style="margin:0">Password</button><button class="sm" id="hdr-out" type="button" style="margin:0">Logout</button></span><small style="color:#6b7280">Currency: MYR (RM)</small><button class="sm" id="theme-btn" type="button" title="Switch dark / light mode" style="margin:0">🌙 Dark</button></div></header>
 <main>
-  <div class="tabs" id="sidebar"><div class="sb-brand"><h1 id="brand">📒 Micro Bookkeeping</h1></div><button data-tab="dashboard" data-ic="🏠" class="on">Dashboard</button><button data-tab="ledger" data-ic="📖">Ledger</button><button data-tab="jv" data-ic="📝">Journal Entry</button><button data-tab="invoices" data-ic="🧾">Invoices</button><button data-tab="schedule" data-ic="📅">Schedule</button><button data-tab="customers" data-ic="👥">Customers</button><button data-tab="inventory" data-ic="💆">Service Menu</button><button data-tab="ar" data-ic="⏳">Receivables (A/R)</button><button data-tab="pl" data-ic="📈">Profit &amp; Loss</button><button data-tab="bs" data-ic="⚖️">Balance Sheet</button><button data-tab="rpt" data-ic="📊">Reports</button><button data-tab="accounts" data-ic="🧮">Accounts &amp; Tax</button><button data-tab="coa" data-ic="🗂️">Account Maintenance</button><button data-tab="settings" data-ic="⚙️">Settings</button><button data-tab="users" data-ic="🔑">User Maintenance</button></div>
+  <div class="tabs" id="sidebar"><div class="sb-brand"><h1 id="brand">📒 Micro Bookkeeping</h1></div><button data-tab="dashboard" data-ic="🏠" class="on">Dashboard</button><button data-tab="ledger" data-ic="📖">Ledger</button><button data-tab="jv" data-ic="📝">Journal Entry</button><div class="sb-grp" data-g="sales" data-ic="🛒" role="button" tabindex="0" title="Show / hide Sales menu">Sales</div><button data-tab="dss" data-ic="💹" data-g="sales" class="sb-sub">Daily Sales Summary</button><button data-tab="appts" data-ic="🗓️" data-g="sales" class="sb-sub">Appointments</button><button data-tab="invoices" data-ic="🧾" data-g="sales" class="sb-sub">Invoices</button><button data-tab="payments" data-ic="💳" data-g="sales" class="sb-sub">Payments</button><button data-tab="schedule" data-ic="📅">Schedule</button><button data-tab="customers" data-ic="👥">Customers</button><div class="sb-grp" data-g="team" data-ic="🧑‍💼" role="button" tabindex="0" title="Show / hide Team menu">Team Management</div><button data-tab="team" data-g="team" data-ic="🪪" class="sb-sub">Team Members</button><button data-tab="roster" data-g="team" data-ic="⏰" class="sb-sub">Team Roster</button><button data-tab="inventory" data-ic="💆">Service Menu</button><button data-tab="ar" data-ic="⏳">Receivables (A/R)</button><button data-tab="rpt" data-ic="📊">Reports</button><button data-tab="coa" data-ic="🗂️">Account Maintenance</button><button data-tab="settings" data-ic="⚙️">Settings</button><button data-tab="users" data-ic="🔑">User Maintenance</button></div>
 
   <!-- TAB: Dashboard -->
   <section id="t-dashboard">
@@ -437,34 +443,37 @@ html[data-theme="dark"] .cal-add{background:#e5e7eb;color:#111}
           <div><label>Reporting period</label><select id="dash-range"><option value="month">This Month</option><option value="lastmonth">Last Month</option><option value="quarter">This Quarter</option><option value="year">This Year</option><option value="last12">Last 12 Months</option><option value="all">All Time</option><option value="custom">Custom Range</option></select></div>
           <div id="dash-from-wrap" class="hide"><label>From</label><input type="date" id="dash-from"></div>
           <div id="dash-to-wrap" class="hide"><label>To</label><input type="date" id="dash-to"></div>
-          <div><button class="sm" id="dash-refresh" type="button">↻ Refresh</button></div>
+          <div><button class="sm" id="dash-refresh" type="button">↻ Refresh</button> <button class="sm" id="dash-cust-btn" type="button">⚙ Customize</button></div>
         </div>
       </div>
-      <div class="db-card"><div class="db-kpis" id="dash-kpis"></div><div class="db-kpis sm" id="dash-kpis2"></div></div>
-      <div class="db-card"><div class="db-h"><h2>Revenue &amp; Expenses</h2><select id="dash-grp" class="db-sel" aria-label="Chart grouping"><option value="month">Monthly</option><option value="quarter">Quarterly</option><option value="half">Half Yearly</option><option value="year">Yearly</option></select></div><canvas id="dash-revenue-chart" aria-label="Revenue and expenses chart"></canvas><div class="dash-legend" style="justify-content:center"><span><i class="dash-dot" style="background:#06b6d4"></i>Revenue</span><span><i class="dash-dot" style="background:#ef4444"></i>Expenses</span></div></div>
+      <div class="db-card hide" id="dash-cust"></div>
+      <div class="dw-grid" id="dash-widgets">
+      <div data-w="kpi" class="db-card"><div class="db-kpis" id="dash-kpis"></div><div class="db-kpis sm" id="dash-kpis2"></div></div>
       <div class="db-row r11">
-        <div class="db-card"><div class="db-h"><h2>Revenue Breakdown</h2><span class="db-chip">By revenue account</span></div><canvas id="dash-donut-rev" aria-label="Revenue breakdown chart"></canvas><div class="dash-legend" id="dash-donut-rev-legend" style="justify-content:center"></div></div>
-        <div class="db-card"><div class="db-h"><h2>Expense Breakdown</h2><span class="db-chip">By account</span></div><canvas id="dash-donut" aria-label="Expense breakdown chart"></canvas><div class="dash-legend" id="dash-donut-legend" style="justify-content:center"></div></div>
+        <div data-w="sales" class="db-card"><div class="db-h"><div><h2>Recent Sales</h2><div class="dash-muted">Last 7 days</div></div></div><div class="fx-big" id="fx-sales-total"></div><div class="fx-sub" id="fx-sales-sub"></div><canvas id="fx-sales-chart" style="height:230px"></canvas><div class="dash-legend"><span><i class="dash-dot" style="background:#6c47ff"></i>Sales invoiced</span><span><i class="dash-dot" style="background:#10b981"></i>Payments received</span></div></div>
+        <div data-w="appt" class="db-card"><div class="db-h"><div><h2>Upcoming Appointments</h2><div class="dash-muted">Next 7 days</div></div></div><div class="fx-big" id="fx-appt-total"></div><div class="fx-sub" id="fx-appt-sub"></div><canvas id="fx-appt-chart" style="height:230px"></canvas><div class="dash-legend"><span><i class="dash-dot" style="background:#10b981"></i>Confirmed / done</span><span><i class="dash-dot" style="background:#6c47ff"></i>Booked</span><span><i class="dash-dot" style="background:#e11d48"></i>Cancelled / no-show</span></div></div>
+      </div>
+      <div class="db-row r11">
+        <div data-w="act" class="db-card"><div class="db-h"><div><h2>Appointment Activity</h2><div class="dash-muted">Past 7 days &amp; next 14 days</div></div></div><div id="fx-act" class="fx-scroll"></div></div>
+        <div data-w="today" class="db-card"><div class="db-h"><div><h2>Today&rsquo;s Remaining Appointments</h2><div class="dash-muted" id="fx-today-date"></div></div></div><div id="fx-today" class="fx-scroll"></div></div>
+      </div>
+      <div data-w="rev" class="db-card"><div class="db-h"><h2>Revenue &amp; Expenses</h2><select id="dash-grp" class="db-sel" aria-label="Chart grouping"><option value="month">Monthly</option><option value="quarter">Quarterly</option><option value="half">Half Yearly</option><option value="year">Yearly</option></select></div><canvas id="dash-revenue-chart" aria-label="Revenue and expenses chart"></canvas><div class="dash-legend" style="justify-content:center"><span><i class="dash-dot" style="background:#06b6d4"></i>Revenue</span><span><i class="dash-dot" style="background:#ef4444"></i>Expenses</span></div></div>
+      <div class="db-row r11">
+        <div data-w="revb" class="db-card"><div class="db-h"><h2>Revenue Breakdown</h2><span class="db-chip">By revenue account</span></div><canvas id="dash-donut-rev" aria-label="Revenue breakdown chart"></canvas><div class="dash-legend" id="dash-donut-rev-legend" style="justify-content:center"></div></div>
+        <div data-w="expb" class="db-card"><div class="db-h"><h2>Expense Breakdown</h2><span class="db-chip">By account</span></div><canvas id="dash-donut" aria-label="Expense breakdown chart"></canvas><div class="dash-legend" id="dash-donut-legend" style="justify-content:center"></div></div>
       </div>
       <div class="db-row r21">
-        <div class="db-card"><div class="db-h"><h2>Recent Invoices</h2><select id="dash-inv-filter" class="db-sel" aria-label="Filter invoices"><option value="all">All Invoices</option><option value="open">Unpaid / Partial</option><option value="overdue">Overdue</option><option value="paid">Paid</option></select></div><div class="tw"><table class="db-table"><thead><tr><th style="width:44px"></th><th>Invoice ID</th><th>Customer</th><th>Date</th><th class="r">Amount</th><th class="r">Paid</th><th>Status</th></tr></thead><tbody id="dash-inv-body"></tbody></table></div></div>
-        <div class="db-card"><div class="db-h"><h2>Activity Summary</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><select id="dash-act" class="db-sel" aria-label="Activity summary period"><option value="period">Reporting period</option><option value="week">Weekly</option><option value="month">Monthly</option></select><span class="db-chip" id="dash-vs-chip">vs previous period</span></div></div><div id="dash-activity-kpis" class="db-stats"></div></div>
+        <div data-w="inv" class="db-card"><div class="db-h"><h2>Recent Invoices</h2><select id="dash-inv-filter" class="db-sel" aria-label="Filter invoices"><option value="all">All Invoices</option><option value="open">Unpaid / Partial</option><option value="overdue">Overdue</option><option value="paid">Paid</option></select></div><div class="tw"><table class="db-table"><thead><tr><th style="width:44px"></th><th>Invoice ID</th><th>Customer</th><th>Date</th><th class="r">Amount</th><th class="r">Paid</th><th>Status</th></tr></thead><tbody id="dash-inv-body"></tbody></table></div></div>
+        <div data-w="actsum" class="db-card"><div class="db-h"><h2>Activity Summary</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><select id="dash-act" class="db-sel" aria-label="Activity summary period"><option value="period">Reporting period</option><option value="week">Weekly</option><option value="month">Monthly</option></select><span class="db-chip" id="dash-vs-chip">vs previous period</span></div></div><div id="dash-activity-kpis" class="db-stats"></div></div>
       </div>
       <div class="dash-grid">
-        <div class="dash-panel"><h2>Cash Flow</h2><div class="dash-muted">Cash and bank movements by month</div><canvas id="dash-cash-chart" aria-label="Cash flow chart"></canvas><div class="dash-legend"><span><i class="dash-dot" style="background:#8b5cf6"></i>Net movement</span><span><i class="dash-dot" style="background:#94a3b8"></i>Zero line</span></div></div>
-        <div class="dash-panel"><h2>Accounts Receivable</h2><div class="dash-muted">Outstanding balances as at period end</div><div id="dash-ar-summary"></div><div class="dash-bars" id="dash-aging"></div></div>
-        <div class="dash-panel"><h2>Sales Performance</h2><div class="dash-muted">Top products / services by invoiced value</div><div id="dash-products" class="dash-bars"></div></div>
-        <div class="dash-panel"><h2>Customer Insights</h2><div class="dash-muted">Customer base and top customers</div><div id="dash-customer-summary"></div><div id="dash-top-customers" class="dash-bars"></div></div>
-        <div class="dash-panel dash-wide"><div class="dash-head"><div><h2>Recent Activity</h2><div class="dash-muted">Latest invoices, receipts, expenses and bookings</div></div></div><div id="dash-recent" class="dash-activity"></div></div>
+        <div data-w="cash" class="dash-panel"><h2>Cash Flow</h2><div class="dash-muted">Cash and bank movements by month</div><canvas id="dash-cash-chart" aria-label="Cash flow chart"></canvas><div class="dash-legend"><span><i class="dash-dot" style="background:#8b5cf6"></i>Net movement</span><span><i class="dash-dot" style="background:#94a3b8"></i>Zero line</span></div></div>
+        <div data-w="ar" class="dash-panel"><h2>Accounts Receivable</h2><div class="dash-muted">Outstanding balances as at period end</div><div id="dash-ar-summary"></div><div class="dash-bars" id="dash-aging"></div></div>
+        <div data-w="prod" class="dash-panel"><h2>Sales Performance</h2><div class="dash-muted">Top products / services by invoiced value</div><div id="dash-products" class="dash-bars"></div></div>
+        <div data-w="cust" class="dash-panel"><h2>Customer Insights</h2><div class="dash-muted">Customer base and top customers</div><div id="dash-customer-summary"></div><div id="dash-top-customers" class="dash-bars"></div></div>
+        <div data-w="recent" class="dash-panel dash-wide"><div class="dash-head"><div><h2>Recent Activity</h2><div class="dash-muted">Latest invoices, receipts, expenses and bookings</div></div></div><div id="dash-recent" class="dash-activity"></div></div>
       </div>
-      <div class="dash-panel" style="--pc:#f7941d"><div class="dash-head"><div><h2>Quick Access</h2><div class="dash-muted">Tap a tile to open that page</div></div></div>
-        <div class="qa">
-          <div class="qa-g"><div class="qa-gt">Accounting</div><div class="qa-row"><button type="button" class="qa-tile" style="background:#f7941d" data-go="coa"><span>Account Maintenance</span><span class="qa-ic">🗂️</span></button><button type="button" class="qa-tile" style="background:#f7941d" data-go="ledger"><span>Cash Book / Ledger</span><span class="qa-ic">📖</span></button><button type="button" class="qa-tile" style="background:#f7941d" data-go="jv"><span>Journal Entry</span><span class="qa-ic">📝</span></button><button type="button" class="qa-tile" style="background:#f7941d" data-go="coa" data-scroll="ob-card"><span>Opening Balance</span><span class="qa-ic">🏁</span></button><button type="button" class="qa-tile" style="background:#f7941d" data-go="accounts"><span>Accounts &amp; Tax</span><span class="qa-ic">🧮</span></button></div></div>
-          <div class="qa-g"><div class="qa-gt">Sales &amp; Customers</div><div class="qa-row"><button type="button" class="qa-tile" style="background:#1e73be" data-go="customers"><span>Customers</span><span class="qa-ic">👥</span></button><button type="button" class="qa-tile" style="background:#1e73be" data-go="invoices"><span>Invoices</span><span class="qa-ic">🧾</span></button><button type="button" class="qa-tile" style="background:#1e73be" data-go="ar" data-scroll="ar-pay-card"><span>Receive Payment</span><span class="qa-ic">💵</span></button><button type="button" class="qa-tile" style="background:#1e73be" data-go="ar"><span>Receivables (A/R)</span><span class="qa-ic">⏳</span></button><button type="button" class="qa-tile" style="background:#1e73be" data-go="schedule"><span>Schedule</span><span class="qa-ic">📅</span></button></div></div>
-          <div class="qa-g"><div class="qa-gt">Service Menu</div><div class="qa-row"><button type="button" class="qa-tile" style="background:#7b3fa0" data-go="inventory"><span>Service Menu</span><span class="qa-ic">📦</span></button></div></div>
-          <div class="qa-g"><div class="qa-gt">Reports</div><div class="qa-row"><button type="button" class="qa-tile" style="background:#d71920" data-go="pl"><span>Profit &amp; Loss</span><span class="qa-ic">📈</span></button><button type="button" class="qa-tile" style="background:#d71920" data-go="bs"><span>Balance Sheet</span><span class="qa-ic">⚖️</span></button><button type="button" class="qa-tile" style="background:#d71920" data-go="rpt"><span>Reports</span><span class="qa-ic">📊</span></button></div></div>
-          <div class="qa-g"><div class="qa-gt">System</div><div class="qa-row"><button type="button" class="qa-tile" style="background:#475569" data-go="settings"><span>Settings</span><span class="qa-ic">⚙️</span></button><button type="button" class="qa-tile" style="background:#475569" data-go="settings" data-scroll="ph-url"><span>Photo Storage</span><span class="qa-ic">🖼️</span></button><button type="button" class="qa-tile" style="background:#475569" data-go="settings" data-scroll="bk-exp"><span>Backup</span><span class="qa-ic">💾</span></button></div></div>
-        </div></div>
+      </div>
       <div class="dash-muted">Dashboard figures are calculated from your existing journal, invoices, payments, customers and appointments. Amounts are in MYR (RM).</div>
     </div>
   </section>
@@ -536,28 +545,12 @@ html[data-theme="dark"] .cal-add{background:#e5e7eb;color:#111}
   </section>
 
   <!-- TAB 3: Accounts & Tax -->
-  <section id="t-accounts" class="hide">
-    <div class="card"><h2 style="margin-bottom:10px">Account Balances</h2>
-      <div class="tw"><table><thead><tr><th>Account</th><th class="r">Debit</th><th class="r">Credit</th><th class="r">Balance (Dr − Cr)</th></tr></thead><tbody id="a-body"></tbody></table></div></div>
-    <div class="card"><h2 style="margin-bottom:10px">Tax Summary</h2>
-      <div class="tw"><table><thead><tr><th>Invoice</th><th>Customer</th><th class="r">Taxable Sales</th><th class="r">Tax</th><th>Status</th></tr></thead><tbody id="x-body"></tbody></table></div></div>
-    <div class="card"><h2 style="margin-bottom:10px">Journal</h2>
-      <div class="tw"><table><thead><tr><th>Date</th><th>Ref</th><th>Account</th><th class="r">Debit</th><th class="r">Credit</th></tr></thead><tbody id="j-body"></tbody></table></div></div>
-  </section>
 
   <!-- TAB: Receivables -->
   <section id="t-ar" class="hide">
     <div class="card"><div style="max-width:300px"><label>Customer</label><select id="ar-cust"></select></div></div>
     <div class="cards" id="ar-kpis"></div>
-    <div class="card" id="ar-pay-card"><h2 style="margin-bottom:10px">Receive Payment</h2><div class="grid">
-      <div style="grid-column:span 2"><label>Invoice</label><select id="p-inv"></select></div>
-      <div><label>Date</label><input type="date" id="p-date"></div>
-      <div><label>Amount (MYR)</label><input type="number" id="p-amt" min="0" step="0.01"></div>
-      <div><label>Method</label><select id="p-method"><option>Bank Transfer</option><option>Cash</option><option>Cheque</option><option>EWallet / QR</option><option>Member Wallet</option></select></div>
-      <div><button class="btn" id="p-add">Record Payment</button></div></div>
-      <small id="p-wal" style="color:#6b7280;display:block;margin-top:8px"></small></div>
     <div class="card"><h2 style="margin-bottom:10px">Outstanding Invoices</h2><div class="tw"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Due</th><th class="r">Total</th><th class="r">Paid</th><th class="r">Outstanding</th><th class="r">Days overdue</th><th>Status</th></tr></thead><tbody id="ar-body"></tbody></table></div></div>
-    <div class="card"><h2 style="margin-bottom:10px">Payment History</h2><div class="tw"><table><thead><tr><th>Date</th><th>Receipt / Record No.</th><th>Invoice</th><th>Customer</th><th>Method</th><th class="r">Amount</th><th></th></tr></thead><tbody id="pay-body"></tbody></table></div></div>
   </section>
   <!-- TAB: Customers -->
   <section id="t-customers" class="hide">
@@ -588,6 +581,74 @@ html[data-theme="dark"] .cal-add{background:#e5e7eb;color:#111}
     </div>
   </section>
   <!-- TAB: Schedule -->
+  <section id="t-dss" class="hide">
+    <div class="card">
+      <div class="apl-top"><div><h2 style="margin:0">Daily Sales Summary</h2><div class="dash-muted">View and export the day&rsquo;s transactions and cash movements.</div></div><div style="display:flex;gap:8px"><button class="sm" id="dss-exp" type="button">⬇ Export CSV</button><button class="btn" id="dss-new" type="button">+ New sale</button></div></div>
+      <div class="dss-nav"><button class="sm" id="dss-prev" type="button">‹</button><button class="sm" id="dss-today" type="button">Today</button><input type="date" id="dss-date"><button class="sm" id="dss-next" type="button">›</button><span id="dss-lbl" class="dash-muted"></span></div>
+    </div>
+    <div class="db-row r11" style="margin-top:14px">
+      <div class="card"><h2 style="margin-bottom:10px">Transaction Summary</h2><div class="tw"><table><thead><tr><th>Item type</th><th class="r">Sales qty</th><th class="r">Voided qty</th><th class="r">Total</th></tr></thead><tbody id="dss-body"></tbody></table></div></div>
+      <div class="card"><h2 style="margin-bottom:10px">Cash Movement Summary</h2><div class="tw"><table><thead><tr><th>Payment type</th><th class="r">Payments</th><th class="r">Collected</th></tr></thead><tbody id="dss-pay"></tbody></table></div></div>
+    </div>
+  </section>
+
+  <section id="t-payments" class="hide">
+    <div class="card" id="ar-pay-card"><h2 style="margin-bottom:10px">Receive Payment</h2><div class="grid">
+      <div style="grid-column:span 2"><label>Invoice</label><select id="p-inv"></select></div>
+      <div><label>Date</label><input type="date" id="p-date"></div>
+      <div><label>Amount (MYR)</label><input type="number" id="p-amt" min="0" step="0.01"></div>
+      <div><label>Method</label><select id="p-method"><option>Bank Transfer</option><option>Cash</option><option>Cheque</option><option>EWallet / QR</option><option>Member Wallet</option></select></div>
+      <div><button class="btn" id="p-add">Record Payment</button></div></div>
+      <small id="p-wal" style="color:#6b7280;display:block;margin-top:8px"></small></div>
+    <div class="card"><h2 style="margin-bottom:10px">Payment History</h2><div class="tw"><table><thead><tr><th>Date</th><th>Receipt / Record No.</th><th>Invoice</th><th>Customer</th><th>Method</th><th class="r">Amount</th><th></th></tr></thead><tbody id="pay-body"></tbody></table></div></div>
+  </section>
+
+  <section id="t-team" class="hide">
+    <div class="card hide" id="tm-form"><h2 id="tm-ftitle" style="margin-bottom:10px">Add Team Member</h2><div class="grid">
+      <div><label>Name</label><input id="tm-name"></div><div><label>Role / title</label><input id="tm-role" list="tm-roles" placeholder="e.g. Therapist"><datalist id="tm-roles"><option>Workspace owner</option><option>Manager</option><option>Senior therapist</option><option>Therapist</option><option>Receptionist</option><option>Assistant</option></datalist></div>
+      <div><label>Email</label><input id="tm-email" type="email"></div><div><label>Phone</label><input id="tm-phone"></div>
+      <div><label>Colour</label><input id="tm-color" type="color" value="#6c47ff" style="padding:2px;height:38px"></div><div><label>Status</label><select id="tm-act"><option value="1">Active (bookable)</option><option value="0">Inactive</option></select></div></div>
+      <div style="margin-top:12px;display:flex;gap:8px"><button class="btn" id="tm-save" type="button">Save</button><button class="sm" id="tm-cancel" type="button">Cancel</button></div></div>
+    <div class="card">
+      <div class="apl-top"><div><h2 style="margin:0">Team Members <span class="cl-n" id="tm-n">0</span></h2><div class="dash-muted">Manage the people who provide services and take appointments.</div></div><button class="btn" id="tm-add" type="button">+ Add</button></div>
+      <div class="apl-bar"><input id="tm-q" type="search" placeholder="Search team members" autocomplete="off"><select id="tm-sort"><option value="ord">Custom order</option><option value="az">Name (A–Z)</option><option value="za">Name (Z–A)</option></select></div>
+      <div class="tw" style="margin-top:10px"><table><thead><tr><th>Name</th><th>Contact</th><th>Role</th><th>Status</th><th class="r">Appts (30 days)</th><th></th></tr></thead><tbody id="tm-body"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="t-roster" class="hide">
+    <div class="card">
+      <div class="apl-top"><div><h2 style="margin:0">Team Roster</h2><div class="dash-muted">Weekly working hours for each team member. Click a day to change it.</div></div>
+        <div class="dss-nav"><button class="sm" id="ro-today" type="button">This week</button><button class="sm" id="ro-prev" type="button">‹</button><b id="ro-lbl"></b><button class="sm" id="ro-next" type="button">›</button></div></div>
+      <div class="tw"><table class="ro-tbl" id="ro-tbl"></table></div>
+      <div class="ro-note">💡 The roster shows each person&rsquo;s bookable hours only. It is separate from your business&rsquo;s standard opening hours.</div>
+    </div>
+    <div class="card hide" id="ro-edit"><h2 id="ro-etitle" style="margin-bottom:10px"></h2><div class="grid">
+      <div><label>Start</label><input type="time" id="ro-s" value="10:00"></div><div><label>End</label><input type="time" id="ro-e" value="19:00"></div>
+      <div><label>Day off</label><select id="ro-off"><option value="0">Working</option><option value="1">Not working</option></select></div>
+      <div><label>Apply to</label><select id="ro-scope"><option value="date">This date only</option><option value="wk">Every same weekday</option></select></div></div>
+      <div style="margin-top:12px;display:flex;gap:8px"><button class="btn" id="ro-save" type="button">Save</button><button class="sm" id="ro-reset" type="button">Reset to weekly default</button><button class="sm" id="ro-cancel" type="button">Cancel</button></div></div>
+    <div class="card hide" id="ro-wk"><h2 id="ro-wtitle" style="margin-bottom:10px"></h2><div id="ro-wrows"></div>
+      <div style="margin-top:12px;display:flex;gap:8px"><button class="btn" id="ro-wsave" type="button">Save weekly hours</button><button class="sm" id="ro-wcancel" type="button">Cancel</button></div></div>
+  </section>
+
+  <section id="t-appts" class="hide">
+    <div class="card apl">
+      <div class="apl-top"><div><h2 style="margin:0">Appointments</h2><div class="dash-muted">View, filter and export customer appointments.</div></div><button class="sm" id="apl-exp" type="button">⬇ Export CSV</button></div>
+      <div class="apl-bar">
+        <input id="apl-q" type="search" placeholder="Search ref no., customer, service or team" autocomplete="off">
+        <select id="apl-range"><option value="mtd">This month to date</option><option value="today">Today</option><option value="last7">Last 7 days</option><option value="next7">Next 7 days</option><option value="month">This month</option><option value="lastmonth">Last month</option><option value="year">This year</option><option value="all">All time</option><option value="custom">Custom range</option></select>
+        <span id="apl-cust" class="hide"><input type="date" id="apl-from"> – <input type="date" id="apl-to"></span>
+        <select id="apl-st"><option value="">All statuses</option><option>Booked</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option><option>No-show</option></select>
+        <select id="apl-staff"></select>
+        <select id="apl-sort"><option value="new">Scheduled (newest first)</option><option value="old">Scheduled (oldest first)</option><option value="crnew">Created (newest first)</option><option value="hi">Price (high → low)</option><option value="lo">Price (low → high)</option></select>
+      </div>
+      <div id="apl-sum" class="apl-sum"></div>
+      <div class="tw"><table><thead><tr><th>Ref no.</th><th>Customer</th><th>Service</th><th>Created</th><th>Scheduled</th><th>Duration</th><th>Team</th><th class="r">Price</th><th>Status</th></tr></thead><tbody id="apl-body"></tbody></table></div>
+      <div class="apl-foot"><button class="sm" id="apl-prev" type="button">‹ Prev</button><span id="apl-info" class="dash-muted"></span><button class="sm" id="apl-next" type="button">Next ›</button></div>
+    </div>
+  </section>
+
   <section id="t-schedule" class="hide">
     <div class="card cal-card"><div class="cal-bar">
         <div class="cal-l"><button class="cal-pill" id="sc-today" type="button">Today</button>
@@ -602,7 +663,7 @@ html[data-theme="dark"] .cal-add{background:#e5e7eb;color:#111}
     <div class="card" id="ap-card"><div class="row" style="margin-bottom:10px"><h2 id="ap-title" style="margin:0">New Appointment</h2><button class="sm" id="ap-x" type="button" style="margin:0">✕</button></div><div class="grid">
       <div><label>Customer</label><select id="ap-cust"></select></div><div><label>Date</label><input type="date" id="ap-date"></div><div><label>Time</label><input type="time" id="ap-time" value="10:00"></div><div><label>Duration (min)</label><input type="number" id="ap-dur" value="60" min="5" step="5"></div>
       <div><label>Service (from Service Menu)</label><select id="ap-prod"></select></div><div><label>Service name</label><input id="ap-svc"></div>
-      <div><label>Use package</label><select id="ap-pkg"></select></div><div><label>Staff</label><input id="ap-staff"></div>
+      <div><label>Use package</label><select id="ap-pkg"></select></div><div><label>Staff</label><input id="ap-staff" list="team-dl" autocomplete="off"><datalist id="team-dl"></datalist></div>
       <div style="grid-column:span 2"><label>Notes</label><input id="ap-notes"></div>
       <div><button class="btn" id="ap-save">Book Appointment</button> <button class="sm hide" id="ap-cancel" style="padding:9px 14px">Cancel edit</button></div></div>
       <small id="ap-info" style="color:#6b7280;display:block;margin-top:8px"></small></div>
@@ -650,14 +711,10 @@ html[data-theme="dark"] .cal-add{background:#e5e7eb;color:#111}
     <div id="sm-pop" class="hide"></div>
   </section>
   <!-- TAB: Profit & Loss -->
-  <section id="t-pl" class="hide"><div class="card"><div class="row"><h2>Profit &amp; Loss Statement (MYR)</h2>
-    <div style="display:flex;gap:8px"><div><label>From</label><input type="date" id="pl-from"></div><div><label>To</label><input type="date" id="pl-to"></div><div><label>Level</label><select id="pl-lvl"><option value="12">Level 1 + 2</option><option value="1">Level 1 – Category</option><option value="2">Level 2 – Account</option></select></div></div></div>
-    <table><tbody id="pl-body"></tbody></table></div></section>
-  <!-- TAB: Balance Sheet -->
-  <section id="t-bs" class="hide"><div class="card"><div class="row"><h2>Balance Sheet (MYR)</h2><div style="display:flex;gap:8px"><div><label>As of</label><input type="date" id="bs-date"></div><div><label>Level</label><select id="bs-lvl"><option value="12">Level 1 + 2</option><option value="1">Level 1 – Category</option><option value="2">Level 2 – Account</option></select></div></div></div>
-    <table><tbody id="bs-body"></tbody></table></div></section>
   <!-- TAB: Reports -->
   <section id="t-rpt" class="hide">
+    <div class="rp-sub noprint" id="rp-sub"><button type="button" data-rp="rpt">Reports</button><button type="button" data-rp="pl">Profit &amp; Loss</button><button type="button" data-rp="bs">Balance Sheet</button><button type="button" data-rp="accounts">Accounts &amp; Tax</button></div>
+    <div id="rp-rpt">
     <div class="card noprint"><div class="row"><h2>Reports</h2></div><div class="grid">
       <div><label>Report</label><select id="rpt-type"><option value="pl">Profit &amp; Loss</option><option value="bs">Balance Sheet</option><option value="jr">Journal</option></select></div>
       <div><label>Period</label><select id="rpt-period"><option value="month">This month</option><option value="lmonth">Last month</option><option value="quarter">This quarter</option><option value="lquarter">Last quarter</option><option value="year">This year</option><option value="lyear">Last year</option><option value="ytd">Year to date</option><option value="all">All dates</option><option value="custom">Custom</option></select></div>
@@ -666,6 +723,20 @@ html[data-theme="dark"] .cal-add{background:#e5e7eb;color:#111}
       <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rpt-pdf" style="background:#dc2626">Download PDF</button><button class="btn" id="rpt-share" style="background:#16a34a">Share ▾</button><button class="btn" id="rpt-csv">Export CSV</button><button class="sm" id="rpt-print" style="padding:9px 14px">Print</button></div>
       <div id="rpt-sh" class="hide" style="margin-top:8px"><button class="btn" style="background:#16a34a" onclick="rptFile()">Send PDF file…</button> <button class="btn" style="background:#16a34a" onclick="rptWA()">WhatsApp message</button> <button class="btn" style="background:#2563eb" onclick="rptMail()">Email</button> <button class="btn" style="background:#475569" onclick="rptCopy()">Copy text</button></div></div>
     <div class="tw"><div id="rpt-doc" class="rp-pdf rpt-paper"></div></div>
+      </div>
+      <div id="rp-pl" class="hide"><div class="card"><div class="row"><h2>Profit &amp; Loss Statement (MYR)</h2>
+    <div style="display:flex;gap:8px"><div><label>From</label><input type="date" id="pl-from"></div><div><label>To</label><input type="date" id="pl-to"></div><div><label>Level</label><select id="pl-lvl"><option value="12">Level 1 + 2</option><option value="1">Level 1 – Category</option><option value="2">Level 2 – Account</option></select></div></div></div>
+    <table><tbody id="pl-body"></tbody></table></div></div>
+        <div id="rp-accounts" class="hide">
+    <div class="card"><h2 style="margin-bottom:10px">Account Balances</h2>
+      <div class="tw"><table><thead><tr><th>Account</th><th class="r">Debit</th><th class="r">Credit</th><th class="r">Balance (Dr − Cr)</th></tr></thead><tbody id="a-body"></tbody></table></div></div>
+    <div class="card"><h2 style="margin-bottom:10px">Tax Summary</h2>
+      <div class="tw"><table><thead><tr><th>Invoice</th><th>Customer</th><th class="r">Taxable Sales</th><th class="r">Tax</th><th>Status</th></tr></thead><tbody id="x-body"></tbody></table></div></div>
+    <div class="card"><h2 style="margin-bottom:10px">Journal</h2>
+      <div class="tw"><table><thead><tr><th>Date</th><th>Ref</th><th>Account</th><th class="r">Debit</th><th class="r">Credit</th></tr></thead><tbody id="j-body"></tbody></table></div></div>
+  </div>
+    <div id="rp-bs" class="hide"><div class="card"><div class="row"><h2>Balance Sheet (MYR)</h2><div style="display:flex;gap:8px"><div><label>As of</label><input type="date" id="bs-date"></div><div><label>Level</label><select id="bs-lvl"><option value="12">Level 1 + 2</option><option value="1">Level 1 – Category</option><option value="2">Level 2 – Account</option></select></div></div></div>
+    <table><tbody id="bs-body"></tbody></table></div></div>
   </section>
   <!-- TAB: Settings -->
   <section id="t-coa" class="hide">
@@ -684,7 +755,9 @@ html[data-theme="dark"] .cal-add{background:#e5e7eb;color:#111}
       <div id="ob-sum" style="margin-top:10px"></div></div>
   </section>
   <section id="t-settings" class="hide">
-    <div class="card"><h2 style="margin-bottom:10px">Company Details (shown on invoices)</h2><div class="grid">
+    <div id="st-hub"><div class="st-head"><h2>Workspace Settings</h2><div class="dash-muted">Manage your business details, team and system preferences.</div></div><div class="st-grid" id="st-grid"></div></div>
+    <div id="st-pane" class="hide"><button class="sm" id="st-back" type="button">← Settings</button><h2 id="st-ptitle" style="margin:12px 0 4px"></h2></div>
+    <div data-sp="biz" class="card"><h2 style="margin-bottom:10px">Company Details (shown on invoices)</h2><div class="grid">
       <div><label>Company name</label><input id="c-name"></div><div><label>Registration no. (SSM)</label><input id="c-regNo"></div>
       <div><label>Tax ID (e.g. SST no.)</label><input id="c-taxId"></div><div><label>Tax label</label><input id="c-taxName" placeholder="SST"></div>
       <div><label>Default tax rate (%)</label><input type="number" id="c-taxRate" min="0" step="0.01"></div>
@@ -702,8 +775,8 @@ html[data-theme="dark"] .cal-add{background:#e5e7eb;color:#111}
         <div class="grid"><div><label>Label</label><input id="qr-label" placeholder="e.g. DuitNow QR"></div><div><label>QR image</label><input type="file" id="qr-file" accept="image/*"></div></div>
         <div id="qr-list" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px"></div></div>
       <div style="text-align:right"><button class="btn" id="c-save">Save Company Details</button></div></div>
-    <div class="card"><h2 style="margin-bottom:10px">Chart of Accounts</h2><p style="color:var(--mut);margin:0 0 10px">Accounts, codes and categories are now managed in the <b>Account Maintenance</b> tab.</p><button class="btn" type="button" onclick="switchTab('coa')">Open Account Maintenance</button></div>
-    <div class="card"><h2 style="margin-bottom:6px">Cloud login (Supabase)</h2><p style="color:var(--mut);margin:0 0 10px">Connection used for cloud sync and the login screen. Saved on this device only. Your email and password are entered on the login screen (the same account must be used on every device).</p>
+    <div data-sp="coa" class="card"><h2 style="margin-bottom:10px">Chart of Accounts</h2><p style="color:var(--mut);margin:0 0 10px">Accounts, codes and categories are now managed in the <b>Account Maintenance</b> tab.</p><button class="btn" type="button" onclick="switchTab('coa')">Open Account Maintenance</button></div>
+    <div data-sp="cloud" class="card"><h2 style="margin-bottom:6px">Cloud login (Supabase)</h2><p style="color:var(--mut);margin:0 0 10px">Connection used for cloud sync and the login screen. Saved on this device only. Your email and password are entered on the login screen (the same account must be used on every device).</p>
       <div id="cloud-toolbar"><b>☁️ Cloud:</b> <span id="cloud-user-label">Not signed in</span><span id="cloud-status">Please sign in</span><span style="flex:1"></span><button class="sm" id="cloud-sync-now">Sync now</button><button class="sm" id="cloud-backup">Download backup</button><button class="sm" id="cloud-logout">Logout</button></div>
 
       <div class="grid"><div><label>Cloud sync</label><select id="cl-on"><option value="0">Off — local mode (no login)</option><option value="1">On — require Supabase login</option></select></div>
@@ -715,14 +788,14 @@ html[data-theme="dark"] .cal-add{background:#e5e7eb;color:#111}
       <small style="color:var(--mut);display:block;margin-top:6px">Use the publishable / anon key only — never the secret or service_role key. Changing the project signs you out; the page reloads after saving.<br>If you save the email and password here, the app signs in automatically when cloud sync is On — you will not need to type them. They are stored <b>as plain text in this browser only</b>, so do not use this on a shared computer.</small>
       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cl-save">Save &amp; reload</button><button class="sm" id="cl-test" style="padding:9px 14px">Test connection</button><button class="sm" id="cl-show" style="padding:9px 14px">Show key &amp; password</button><button class="sm del" id="cl-def" style="padding:9px 14px">Restore defaults</button></div>
       <div id="cl-msg" style="margin-top:8px"></div></div>
-    <div class="card"><h2 style="margin-bottom:10px">Backup</h2><button class="btn" id="bk-exp">Export backup (.json)</button> &nbsp; <label style="display:inline">Restore: <input type="file" id="bk-imp" accept=".json" style="width:auto"></label></div>
-    <div class="card"><h2 style="margin-bottom:6px">Photo storage (my computer)</h2><p style="color:var(--mut);margin:0 0 10px">Customer service photos are saved on your own computer through the photo server, instead of inside the browser. The address and password below are kept on <b>this device only</b> – enter them once on each phone / computer. The device needs Tailscale turned on to reach the server.</p>
+    <div data-sp="backup" class="card"><h2 style="margin-bottom:10px">Backup</h2><button class="btn" id="bk-exp">Export backup (.json)</button> &nbsp; <label style="display:inline">Restore: <input type="file" id="bk-imp" accept=".json" style="width:auto"></label></div>
+    <div data-sp="photo" class="card"><h2 style="margin-bottom:6px">Photo storage (my computer)</h2><p style="color:var(--mut);margin:0 0 10px">Customer service photos are saved on your own computer through the photo server, instead of inside the browser. The address and password below are kept on <b>this device only</b> – enter them once on each phone / computer. The device needs Tailscale turned on to reach the server.</p>
       <div class="grid"><div><label>Photo server address</label><input id="ph-url" placeholder="https://my-pc.tailxxxx.ts.net" autocapitalize="off" autocomplete="off"></div><div><label>Password (shown in the photo server window)</label><input id="ph-key" type="password" autocomplete="off"></div></div>
       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="ph-save">Save</button><button class="sm" id="ph-test" style="padding:9px 14px">Test connection</button><button class="sm" id="ph-mig" style="padding:9px 14px">Move existing photos to my computer</button><button class="sm del" id="ph-off" style="padding:9px 14px">Turn off</button></div>
       <div id="ph-msg" style="margin-top:8px"></div></div>
-    <div class="card"><h2 style="margin-bottom:6px">Browser storage</h2><p style="color:var(--mut);margin:0 0 10px">Each time cloud data is loaded, the browser keeps a full local safety copy of your data (including photos). Old copies pile up and can fill the browser storage. When cloud sync shows “synced”, they are safe to delete.</p>
+    <div data-sp="data" class="card"><h2 style="margin-bottom:6px">Browser storage</h2><p style="color:var(--mut);margin:0 0 10px">Each time cloud data is loaded, the browser keeps a full local safety copy of your data (including photos). Old copies pile up and can fill the browser storage. When cloud sync shows “synced”, they are safe to delete.</p>
       <div id="ls-info" style="margin-bottom:10px"></div><button class="btn" id="ls-clean">Delete old local safety copies</button> <div id="ls-msg" style="margin-top:8px"></div></div>
-    <div class="card" style="border:1px solid #dc2626"><h2 style="margin-bottom:6px;color:#dc2626">Reset all data</h2><p style="color:var(--mut);margin:0 0 10px">Erases <b>all</b> records (invoices, customers, ledger, accounts, settings…) on this device <b>and in the cloud</b>, and other devices will receive the empty data too. Please export a backup first. Photo files already saved on your photo server are not deleted.</p>
+    <div data-sp="data" class="card" style="border:1px solid #dc2626"><h2 style="margin-bottom:6px;color:#dc2626">Reset all data</h2><p style="color:var(--mut);margin:0 0 10px">Erases <b>all</b> records (invoices, customers, ledger, accounts, settings…) on this device <b>and in the cloud</b>, and other devices will receive the empty data too. Please export a backup first. Photo files already saved on your photo server are not deleted.</p>
       <div class="grid"><div><label>Password</label><input type="password" id="rs-pw" autocomplete="off"></div><div style="align-self:end"><button class="btn" id="rs-go" style="background:#dc2626">Reset all data</button></div></div><div id="rs-msg" style="margin-top:8px"></div></div>
   </section>
   <!-- TAB: User Maintenance -->
@@ -790,7 +863,7 @@ const OBE = 'Opening Balance Equity';
 const fresh = () => ({
   co: { name: '', regNo: '', taxId: '', address: '', phone: '', email: '', website: '', bank: '', notes: 'Thank you for your business.', taxName: 'SST', taxRate: 0, logo: '', qrs: [], cc: '60', fax: '', tin: '', msic: '', taxCode: 'SV', payee: '', layout: 'classic', remindTpl: 'Hi {name}, this is a friendly reminder of your appointment:\n{service} {staff}\n{weekday}, {date} at {time}\nPlease reply to confirm, or let us know if you need to reschedule.\n— {company}', footer2: 'THIS IS A COMPUTER GENERATED INVOICE NO SIGNATURE IS REQUIRED.' },
   accts: { income: ['Sales Revenue', 'Service Income', 'Other Income'], expense: ['General Expense', 'Utility', 'Rent', 'Salaries', 'Supplies', 'Marketing', 'Other Expense'] },
-  entries: [], journal: [], invoices: [], payments: [], customers: [], products: [], packages: [], visits: [], stockAdj: [], prodCats: [], appts: [], topups: [], blocks: [], users: [], nextInv: 1 });
+  entries: [], journal: [], invoices: [], payments: [], customers: [], products: [], packages: [], visits: [], stockAdj: [], prodCats: [], appts: [], team: [], topups: [], blocks: [], users: [], nextInv: 1 });
 let S;
 try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY))); } catch (e) { S = fresh(); }
 // 本机缓存立即写入；云端写入由防抖队列处理，避免每个字段输入都触发请求
@@ -1138,7 +1211,7 @@ function dashRender(){
   $('dash-kpis').innerHTML=tile('💰','#67e8f9','#0891b2','Total Revenue',fmt(p.ti),'inc',tr(p.ti,pp.ti,true))+tile('🧾','#fda4af','#ef4444','Total Expenses',fmt(p.te),'neg',tr(p.te,pp.te,false))
     +tile('📈',p.np>=0?'#6ee7b7':'#fda4af',p.np>=0?'#059669':'#ef4444','Net Profit',fmt(p.np),p.np>=0?'pos':'neg',tr(p.np,pp.np,true)+' <span>· margin '+margin.toFixed(1)+'%</span>')+tile('🏦','#93c5fd','#2563eb','Cash & Bank',fmt(cashBal),cashBal>=0?'':'neg',tr(cashBal,pCash,true));
   $('dash-kpis2').innerHTML=tile('🧮','#fcd34d','#f59e0b','Accounts Receivable',fmt(arTotal),'',arInv.length+' open invoices')+tile('⏰','#fdba74','#ea580c','Overdue Receivables',fmt(overdue),overdue?'neg':'','Past due by '+to)
-    +tile('🗂️','#c4b5fd','#7c3aed','Invoices Issued',String(invIn(from,to).length),'',tr(invIn(from,to).length,invIn(pFrom,pTo).length,true))+tile('📊','#f9a8d4','#db2777','Average Invoice',fmt(avgOf(invIn(from,to))),'',tr(avgOf(invIn(from,to)),avgOf(invIn(pFrom,pTo)),true));
+    +tile('🗂️','#c4b5fd','#7c3aed','Invoices Issued',String(invIn(from,to).length),'',tr(invIn(from,to).length,invIn(pFrom,pTo).length,true))+tile('📊','#f9a8d4','#db2777','Average Invoice',fmt(avgOf(invIn(from,to))),'',tr(avgOf(invIn(from,to)),avgOf(invIn(pFrom,pTo)),true))+tile('📉','#a5b4fc','#4f46e5','Net Margin',margin.toFixed(1)+'%',margin>=0?'pos':'neg','Net profit ÷ revenue')+tile('💵','#86efac','#16a34a','Cash Collected',fmt(r2(S.payments.filter(x=>dashInRange(x.date,from,to)).reduce((n,x)=>n+x.amount,0))),'','Payments received')+tile('📅','#fde68a','#d97706','Appointments',String(S.appts.filter(x=>dashInRange(x.date,from,to)).length),'','In this period')+tile('👥','#f9a8d4','#be185d','Customers',String(S.customers.length),'','Total on file');
   const monthly=dashMonthly(from,to),grp=dashGrouped(to,($('dash-grp')||{}).value||'month');dashDrawBars2('dash-revenue-chart',grp.map(x=>x.label),[{values:grp.map(x=>x.revenue),c1:'#67e8f9',c2:'#0891b2'},{values:grp.map(x=>x.expense),c1:'#fda4af',c2:'#ef4444'}]);dashDrawLine('dash-cash-chart',monthly.map(x=>x.label),monthly.map(x=>x.cash));
   const aging={'Not yet due':0,'1–30 days':0,'31–60 days':0,'61–90 days':0,'90+ days':0};arInv.forEach(({v,s})=>{const days=v.due&&v.due<to?Math.max(0,Math.floor((new Date(to+'T00:00:00')-new Date(v.due+'T00:00:00'))/864e5)):0;const key=days===0?'Not yet due':days<=30?'1–30 days':days<=60?'31–60 days':days<=90?'61–90 days':'90+ days';aging[key]+=s.out;});
   $('dash-ar-summary').innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;margin:12px 0"><div><small class="dash-muted">Total outstanding</small><div style="font-size:22px;font-weight:750;color:#f59e0b">${fmt(arTotal)}</div></div><div style="text-align:right"><small class="dash-muted">Overdue</small><div class="neg" style="font-size:18px;font-weight:700">${fmt(overdue)}</div></div></div>`;
@@ -1161,13 +1234,157 @@ function dashRender(){
   const revL=[...p.inc].filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]),palR=['#06b6d4','#3b82f6','#8b5cf6','#10b981','#f59e0b','#94a3b8'],itemsR=revL.slice(0,5).map((x,i)=>({label:x[0],value:x[1],color:palR[i]})),restR=r2(revL.slice(5).reduce((n,x)=>n+x[1],0));if(restR>0)itemsR.push({label:'Others',value:restR,color:palR[5]});
   $('dash-donut-rev').style.display=itemsR.length?'block':'none';dashDrawDonut('dash-donut-rev',itemsR,'Total revenue');
   $('dash-donut-rev-legend').innerHTML=itemsR.length?itemsR.map(i=>`<span><i class="dash-dot" style="background:${i.color};border-radius:3px"></i>${dashEsc(i.label)}</span>`).join(''):'<div class="dash-empty">No revenue recorded in this period.</div>';
-  dashInvTable();
+  dashInvTable();dashFx();dashApplyCfg();
 }
+function dashFxChart(id,labels,series,mode){
+  const c=$(id);if(!c)return;const x=c.getContext('2d'),w=Math.max(260,c.clientWidth||300),h=parseInt(getComputedStyle(c).height)||230,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
+  const L=mode==='line',left=L?52:30,right=10,top=10,bottom=30,pw=w-left-right,ph=h-top-bottom,mut=dashCss('--mut'),gl=dashCss('--bd');
+  const mx=Math.max(0,...(L?series.flatMap(q=>q.values):labels.map((_,i)=>series.reduce((n,q)=>n+(q.values[i]||0),0))));let max;
+  if(L){const m0=Math.max(mx,1),e=Math.pow(10,Math.floor(Math.log10(m0))),m=m0/e;max=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*e;}else max=Math.max(4,Math.ceil(mx/4)*4);
+  const fy=v=>L&&v>=1000?(v/1000).toFixed(v%1000?1:0)+'k':String(Math.round(v));
+  x.font='10px system-ui';x.textAlign='right';x.fillStyle=mut;x.strokeStyle=gl;x.lineWidth=1;
+  for(let i=0;i<=4;i++){const y=top+ph*i/4;x.beginPath();x.moveTo(left,y);x.lineTo(w-right,y);x.stroke();x.fillText(fy(max*(1-i/4)),left-6,y+3);}
+  const g=pw/Math.max(1,labels.length);x.textAlign='center';labels.forEach((l,i)=>x.fillText(l,left+i*g+g/2,h-10));
+  if(L)series.forEach(q=>{const pts=q.values.map((v,i)=>[left+i*g+g/2,top+ph-v/max*ph]);x.strokeStyle=q.color;x.lineWidth=2;x.beginPath();pts.forEach((t,i)=>i?x.lineTo(t[0],t[1]):x.moveTo(t[0],t[1]));x.stroke();x.fillStyle=q.color;pts.forEach(t=>{x.beginPath();x.arc(t[0],t[1],3.5,0,7);x.fill();});});
+  else{const bw=Math.min(26,g*.55);labels.forEach((l,i)=>{let base=top+ph;series.forEach(q=>{const v=q.values[i]||0;if(!v)return;const bh=v/max*ph;x.fillStyle=q.color;x.fillRect(left+i*g+g/2-bw/2,base-bh,bw,bh);base-=bh;});});}
+}
+function dashFx(){
+  if(!$('fx-sales-chart'))return;
+  const td=new Date(today()+'T00:00:00'),W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dd=n=>new Date(td.getFullYear(),td.getMonth(),td.getDate()+n),ds=n=>dashDate(dd(n)),lab=n=>W[dd(n).getDay()]+' '+dd(n).getDate(),rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+  const inv=S.invoices.filter(v=>!v.void&&v.kind!=='topup'),days=rng(-6,0),sales=days.map(n=>r2(inv.filter(v=>v.date===ds(n)).reduce((a,v)=>a+v.total,0))),coll=days.map(n=>r2(S.payments.filter(q=>q.date===ds(n)).reduce((a,q)=>a+q.amount,0)));
+  const sT=r2(sales.reduce((a,b)=>a+b,0)),cT=r2(coll.reduce((a,b)=>a+b,0));
+  $('fx-sales-total').textContent=fmt(sT);
+  $('fx-sales-sub').innerHTML='Invoices <b>'+inv.filter(v=>v.date>=ds(-6)&&v.date<=ds(0)).length+'</b><br>Received <b>'+fmt(cT)+'</b>';
+  dashFxChart('fx-sales-chart',days.map(lab),[{values:sales,color:'#6c47ff'},{values:coll,color:'#10b981'}],'line');
+  const nx=rng(0,6),cnt=(n,sts)=>S.appts.filter(a=>a.date===ds(n)&&sts.includes(a.status)).length,ok=nx.map(n=>cnt(n,['Confirmed','Completed'])),bk=nx.map(n=>cnt(n,['Booked'])),cx=nx.map(n=>cnt(n,['Cancelled','No-show'])),sm=a=>a.reduce((p,q)=>p+q,0);
+  $('fx-appt-total').textContent=(sm(ok)+sm(bk))+' booked';
+  $('fx-appt-sub').innerHTML='Confirmed / done <b>'+sm(ok)+'</b> · Pending <b>'+sm(bk)+'</b><br>Cancelled / no-show <b>'+sm(cx)+'</b>';
+  dashFxChart('fx-appt-chart',nx.map(lab),[{values:ok,color:'#10b981'},{values:bk,color:'#6c47ff'},{values:cx,color:'#e11d48'}],'stack');
+  const stc={Booked:'#6c47ff',Confirmed:'#10b981',Completed:'#64748b',Cancelled:'#e11d48','No-show':'#f59e0b'},cn=a=>((S.customers.find(c=>c.id===a.custId)||{}).name||'Customer'),du=m=>!m?'':(m>=60?Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':''):m+'m'),
+  row=a=>{const d=new Date(a.date+'T00:00:00'),c=stc[a.status]||'#64748b';return `<div class="fx-row" onclick="document.querySelector('.tabs button[data-tab=schedule]').click()"><div class="fx-date"><b>${String(d.getDate()).padStart(2,'0')}</b><small>${M[d.getMonth()]}</small></div><div><div class="fx-meta">${W[d.getDay()]}, ${dmy(a.date)} ${dashEsc(a.time||'')} <span class="dash-pill" style="background:${c}22;color:${c}">${a.status}</span></div><div class="fx-svc">${dashEsc(a.service||'Appointment')}</div><div class="fx-cust">${dashEsc(cn(a))}${a.dur?' · '+du(a.dur):''}${a.staff?' · '+dashEsc(a.staff):''}</div></div></div>`;};
+  const key=a=>a.date+' '+(a.time||''),act=S.appts.filter(a=>a.date>=ds(-7)&&a.date<=ds(14)).sort((a,b)=>key(b).localeCompare(key(a)));
+  $('fx-act').innerHTML=act.length?act.map(row).join(''):'<div class="fx-empty"><b>No appointment activity</b>Nothing in the past 7 / next 14 days</div>';
+  const tl=S.appts.filter(a=>a.date===ds(0)&&['Booked','Confirmed'].includes(a.status)).sort((a,b)=>key(a).localeCompare(key(b)));
+  $('fx-today-date').textContent=W[td.getDay()]+', '+dmy(ds(0));
+  $('fx-today').innerHTML=tl.length?tl.map(row).join(''):'<div class="fx-empty"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="32" rx="4"/><path d="M6 18h36M15 5v8M33 5v8"/><circle cx="32" cy="32" r="7"/><path d="M32 28v4l3 2"/></svg><b>No more appointments today</b>Open <a onclick="document.querySelector(\'.tabs button[data-tab=schedule]\').click()">Schedule</a> to add one</div>';
+}
+const DW=[['kpi','Key metric tiles'],['sales','Recent Sales'],['appt','Upcoming Appointments'],['act','Appointment Activity'],['today','Today’s Remaining Appointments'],['rev','Revenue &amp; Expenses'],['revb','Revenue Breakdown'],['expb','Expense Breakdown'],['inv','Recent Invoices'],['actsum','Activity Summary'],['cash','Cash Flow'],['ar','Accounts Receivable'],['prod','Sales Performance'],['cust','Customer Insights'],['recent','Recent Activity']],
+DT=['Total Revenue','Total Expenses','Net Profit','Cash & Bank','Accounts Receivable','Overdue Receivables','Invoices Issued','Average Invoice','Net Margin','Cash Collected','Appointments','Customers'],DT_OFF=['Net Margin','Cash Collected','Appointments','Customers'];
+function dashCfg(){const c=(S.co.dashCfg=S.co.dashCfg||{});if(!Array.isArray(c.ord))c.ord=[];DW.forEach(w=>{if(!c.ord.includes(w[0]))c.ord.push(w[0]);});c.ord=c.ord.filter(i=>DW.some(w=>w[0]===i));if(!Array.isArray(c.hw))c.hw=[];if(!Array.isArray(c.ht))c.ht=DT_OFF.slice();return c;}
+function dashApplyCfg(){const c=dashCfg();document.querySelectorAll('#dash-widgets [data-w]').forEach(el=>{el.style.order=c.ord.indexOf(el.dataset.w);el.classList.toggle('hide',c.hw.includes(el.dataset.w));});
+  document.querySelectorAll('#dash-widgets .db-tile').forEach(t=>t.classList.toggle('hide',c.ht.includes((t.querySelector('.db-tl')||{}).textContent)));
+  ['dash-kpis','dash-kpis2'].forEach(i=>{const e=$(i);if(e)e.classList.toggle('hide',!e.querySelector('.db-tile:not(.hide)'));});}
+function dashCustRender(){const c=dashCfg();$('dash-cust').innerHTML=`<div class="db-h"><div><h2>Customize Dashboard</h2><div class="dash-muted">Show or hide cards, change their order, and choose which key metrics appear.</div></div><div><button class="sm" onclick="dwReset()">Reset</button> <button class="sm" onclick="$('dash-cust').classList.add('hide')">Done</button></div></div><div class="dw-cols"><div><b>Cards</b>${c.ord.map((id,i)=>`<div class="dw-it"><label><input type="checkbox" ${c.hw.includes(id)?'':'checked'} onchange="dwTog('${id}')"> ${DW.find(w=>w[0]===id)[1]}</label><span><button class="sm" ${i?'':'disabled'} onclick="dwMove('${id}',-1)">▲</button> <button class="sm" ${i<c.ord.length-1?'':'disabled'} onclick="dwMove('${id}',1)">▼</button></span></div>`).join('')}</div><div><b>Key metrics</b>${DT.map(t=>`<label class="dw-tl"><input type="checkbox" ${c.ht.includes(t)?'':'checked'} data-t="${t.replace(/&/g,'&amp;')}" onchange="dwTile(this.dataset.t)"> ${t.replace(/&/g,'&amp;')}</label>`).join('')}</div></div>`;}
+const dwSave=()=>{save();dashCustRender();dashRender();};
+window.dwTog=id=>{const c=dashCfg();c.hw=c.hw.includes(id)?c.hw.filter(x=>x!==id):[...c.hw,id];dwSave();};
+window.dwMove=(id,d)=>{const c=dashCfg(),n=c.ord.length,i=c.ord.indexOf(id);let j=i+d;while(j>=0&&j<n&&c.hw.includes(c.ord[j]))j+=d;if(j<0||j>=n)return;c.ord.splice(i,1);c.ord.splice(j,0,id);dwSave();};
+window.dwTile=t=>{const c=dashCfg();c.ht=c.ht.includes(t)?c.ht.filter(x=>x!==t):[...c.ht,t];dwSave();};
+window.dwReset=()=>{delete S.co.dashCfg;dwSave();};
+var aplPage=0;const APL_N=25,APL_BADGE={Booked:'b-unpaid',Confirmed:'b-paid',Completed:'b-paid',Cancelled:'b-void','No-show':'b-out'};
+function aplPrice(a){if(a.price!=null)return a.price;const p=S.products.find(x=>x.id===a.prodId);return p?p.price:0;}
+function aplRange(){const v=$('apl-range').value,t=today(),d=new Date(t+'T00:00:00'),Y=d.getFullYear(),M=d.getMonth(),D=d.getDate(),ds=(y,m,n)=>dashDate(new Date(y,m,n));
+  return({mtd:[ds(Y,M,1),t],today:[t,t],last7:[ds(Y,M,D-6),t],next7:[t,ds(Y,M,D+6)],month:[ds(Y,M,1),ds(Y,M+1,0)],lastmonth:[ds(Y,M-1,1),ds(Y,M,0)],year:[Y+'-01-01',Y+'-12-31'],all:['0000','9999'],custom:[$('apl-from').value||'0000',$('apl-to').value||'9999']})[v];}
+function aplRows(){const[f,t]=aplRange(),q=$('apl-q').value.trim().toLowerCase(),st=$('apl-st').value,sf=$('apl-staff').value,so=$('apl-sort').value;
+  let L=S.appts.filter(a=>a.date>=f&&a.date<=t&&(!st||a.status===st)&&(!sf||(a.staff||'')===sf)).map(a=>({a,c:((S.customers.find(c=>c.id===a.custId)||{}).name)||'',price:aplPrice(a),ref:'#'+String(a.id).slice(-6).toUpperCase(),cr:a.log&&a.log[0]?a.log[0].t:0}));
+  if(q)L=L.filter(r=>(r.c+' '+(r.a.service||'')+' '+r.ref+' '+(r.a.staff||'')).toLowerCase().includes(q));
+  const k=r=>r.a.date+' '+(r.a.time||''),srt={new:(x,y)=>k(y).localeCompare(k(x)),old:(x,y)=>k(x).localeCompare(k(y)),crnew:(x,y)=>y.cr-x.cr,hi:(x,y)=>y.price-x.price,lo:(x,y)=>x.price-y.price};return L.sort(srt[so]);}
+const aplDur=m=>!m?'-':(m>=60?Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':''):m+'m'),aplCr=ts=>ts?dmy(dashDate(new Date(ts)))+' '+new Date(ts).toTimeString().slice(0,5):'-';
+function renderAppts(){if(!$('apl-body'))return;
+  const sel=$('apl-staff'),cur=sel.value,staff=[...new Set(S.appts.map(a=>(a.staff||'').trim()).filter(Boolean))].sort();sel.innerHTML='<option value="">All team members</option>'+staff.map(n=>`<option>${esc(n)}</option>`).join('');sel.value=staff.includes(cur)?cur:'';
+  $('apl-cust').classList.toggle('hide',$('apl-range').value!=='custom');
+  const L=aplRows(),pages=Math.max(1,Math.ceil(L.length/APL_N));if(aplPage>=pages)aplPage=pages-1;const from=aplPage*APL_N,P=L.slice(from,from+APL_N);
+  const act=L.filter(r=>!['Cancelled','No-show'].includes(r.a.status)),cnt=n=>L.filter(r=>r.a.status===n).length;
+  $('apl-sum').innerHTML=`<span>Appointments<b>${L.length}</b></span><span>Value (excl. cancelled / no-show)<b>${fmt(r2(act.reduce((n,r)=>n+r.price,0)))}</b></span><span>Completed<b>${cnt('Completed')}</b></span><span>Upcoming<b>${cnt('Booked')+cnt('Confirmed')}</b></span><span>Cancelled / no-show<b>${cnt('Cancelled')+cnt('No-show')}</b></span>`;
+  $('apl-body').innerHTML=P.map(r=>{const a=r.a;return `<tr onclick="aplOpen('${a.id}')"><td class="apl-ref">${r.ref}</td><td>${esc(r.c||'?')}</td><td>${esc(a.service||'-')}</td><td>${aplCr(r.cr)}</td><td>${dmy(a.date)} ${esc(a.time||'')}</td><td>${aplDur(a.dur)}</td><td>${esc(a.staff||'-')}</td><td class="r">${fmt(r.price)}</td><td><span class="badge ${APL_BADGE[a.status]||''}">${esc(a.status)}</span></td></tr>`;}).join('')||empty(9);
+  $('apl-info').textContent=L.length?`Showing ${from+1}–${from+P.length} of ${L.length} results`:'No results';$('apl-prev').disabled=aplPage<=0;$('apl-next').disabled=aplPage>=pages-1;}
+window.aplOpen=id=>{switchTab('schedule');if(typeof apEdit==='function')apEdit(id);};
+['apl-q','apl-range','apl-from','apl-to','apl-st','apl-staff','apl-sort'].forEach(i=>{const e=$(i);if(e)e[i==='apl-q'?'oninput':'onchange']=()=>{aplPage=0;renderAppts();};});
+$('apl-prev').onclick=()=>{aplPage--;renderAppts();};$('apl-next').onclick=()=>{aplPage++;renderAppts();};
+$('apl-exp').onclick=async()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',rows=[['Ref no.','Customer','Service','Created','Scheduled date','Time','Duration (min)','Team','Price (RM)','Status']].concat(aplRows().map(r=>[r.ref,r.c,r.a.service||'',aplCr(r.cr),r.a.date,r.a.time||'',r.a.dur||'',r.a.staff||'',r.price,r.a.status]));
+  await saveBlob(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'appointments-'+today()+'.csv');};
+var dssDate=null;
+function dssData(){const d=dssDate,cats=['Services','Packages','Products','Member top-ups','Other items'],R={};cats.forEach(c=>R[c]={sq:0,vq:0,sa:0});let adj=0;
+  const typeOf=it=>{const p=S.products.find(x=>x.id===it.prodId);return p?(p.type==='package'?'Packages':p.type==='product'?'Products':'Services'):'Other items';};
+  S.invoices.filter(v=>v.date===d&&v.kind!=='receipt'&&v.kind!=='wstmt').forEach(v=>{const vd=!!v.void;
+    if(v.kind==='topup'){const r=R['Member top-ups'];if(vd)r.vq++;else{r.sq++;r.sa+=v.total;}return;}
+    let lt=0;(v.items||[]).forEach(it=>{const r=R[typeOf(it)],a=lineTotal(it);lt+=a;if(vd)r.vq+=it.qty;else{r.sq+=it.qty;r.sa+=a;}});if(!vd)adj+=v.total-lt;});
+  const rows=cats.map(c=>[c,R[c].sq,R[c].vq,r2(R[c].sa)]);rows.push(['Tax & adjustments','','',r2(adj)]);
+  rows.push(['Total sales',r2(rows.reduce((n,r)=>n+(+r[1]||0),0)),r2(rows.reduce((n,r)=>n+(+r[2]||0),0)),r2(rows.reduce((n,r)=>n+r[3],0))]);
+  const base=['Cash','Bank Transfer','Cheque','EWallet / QR','Member Wallet'],pl=S.payments.filter(x=>x.date===d),ms=[...base,...[...new Set(pl.map(x=>x.method))].filter(m=>!base.includes(m))];
+  const pr=ms.map(m=>{const l=pl.filter(x=>x.method===m);return[m,l.length,r2(l.reduce((n,x)=>n+x.amount,0))];});pr.push(['Payments collected',pl.length,r2(pl.reduce((n,x)=>n+x.amount,0))]);
+  return{rows,pr};}
+function renderDss(){if(!$('dss-body'))return;if(!dssDate)dssDate=today();$('dss-date').value=dssDate;
+  $('dss-lbl').textContent=new Date(dssDate+'T00:00:00').toLocaleDateString('en-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const{rows,pr}=dssData();
+  $('dss-body').innerHTML=rows.map((r,i)=>`<tr${i===rows.length-1?' class="tot"':''}><td>${esc(r[0])}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td class="r">${fmt(r[3])}</td></tr>`).join('');
+  $('dss-pay').innerHTML=pr.map((r,i)=>`<tr${i===pr.length-1?' class="tot"':''}><td>${esc(r[0])}</td><td class="r">${r[1]}</td><td class="r">${fmt(r[2])}</td></tr>`).join('');}
+const dssGo=n=>{const d=new Date((dssDate||today())+'T00:00:00');d.setDate(d.getDate()+n);dssDate=dashDate(d);renderDss();};
+$('dss-prev').onclick=()=>dssGo(-1);$('dss-next').onclick=()=>dssGo(1);$('dss-today').onclick=()=>{dssDate=today();renderDss();};$('dss-date').onchange=()=>{dssDate=$('dss-date').value||today();renderDss();};
+$('dss-new').onclick=()=>switchTab('invoices');
+$('dss-exp').onclick=async()=>{const{rows,pr}=dssData(),q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',all=[['Daily Sales Summary',dssDate],[],['Item type','Sales qty','Voided qty','Total (RM)'],...rows,[],['Payment type','Payments','Collected (RM)'],...pr];
+  await saveBlob(new Blob(['\ufeff'+all.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'daily-sales-'+dssDate+'.csv');};
+function sbSync(force){document.querySelectorAll('.sb-grp').forEach(g=>{const k=g.dataset.g,subs=[...document.querySelectorAll('.tabs .sb-sub[data-g="'+k+'"]')],key='sbOpen_'+k;let o=true;try{o=localStorage.getItem(key)!=='0';if(force===k){o=true;localStorage.setItem(key,'1');}}catch(e){if(force===k)o=true;}
+  g.classList.toggle('closed',!o);subs.forEach(b=>b.classList.toggle('sb-fold',!o));g.classList.toggle('hide',subs.every(b=>b.classList.contains('hide')));});}
+document.querySelectorAll('.sb-grp').forEach(g=>{const tg=()=>{const k=g.dataset.g,o=g.classList.contains('closed');try{localStorage.setItem('sbOpen_'+k,o?'1':'0');}catch(e){}sbSync(o?k:undefined);if(!o){g.classList.add('closed');document.querySelectorAll('.tabs .sb-sub[data-g="'+k+'"]').forEach(b=>b.classList.add('sb-fold'));}};g.onclick=tg;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}};});
+const ST_TILES=[['biz','🏢','Business Settings','Company name, tax, contact details, invoice layout, bank details and payment QR codes.'],['coa','🗂️','Chart of Accounts','Manage accounts, codes and categories.','coa'],['menu','💆','Service Menu','Services, packages and products with their prices.','inventory'],['users','🔑','Team & Permissions','Manage users, roles and the modules each person can open.','users'],['cloud','☁️','Cloud Sync','Supabase connection and login for cloud sync.'],['photo','📷','Photo Storage','Where customer service photos are stored.'],['backup','💾','Backup & Restore','Export your data to a file or restore from a backup.'],['data','🧹','Storage & Reset','Clean old local copies, or reset all data on this device.']];
+function stOpen(id){const hub=$('st-hub'),pane=$('st-pane');if(!hub)return;
+  hub.classList.toggle('hide',!!id);pane.classList.toggle('hide',!id);
+  document.querySelectorAll('#t-settings [data-sp]').forEach(c=>c.classList.toggle('hide',c.dataset.sp!==id));
+  if(id){const t=ST_TILES.find(x=>x[0]===id);$('st-ptitle').textContent=t?t[2]:'';}
+  else $('st-grid').innerHTML=ST_TILES.filter(t=>!t[4]||canTab(t[4])).map(t=>`<button class="st-tile" type="button" data-st="${t[0]}"><span class="st-ic">${t[1]}</span><b>${t[2].replace(/&/g,'&amp;')}</b><span class="d">${t[3]}</span></button>`).join('');
+  window.scrollTo(0,0);}
+$('st-grid').onclick=e=>{const b=e.target.closest('[data-st]');if(!b)return;const t=ST_TILES.find(x=>x[0]===b.dataset.st);if(t[4])switchTab(t[4]);else stOpen(t[0]);};
+$('st-back').onclick=()=>stOpen(null);
+const TM_COL=['#6c47ff','#e11d48','#0ea5e9','#10b981','#f59e0b','#ec4899','#14b8a6','#8b5cf6'],TM_DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];var tmEd=null,roOff=0,roCur=null;
+const tmList=()=>S.team=S.team||[],tmOv=()=>S.rosterOv=S.rosterOv||{},tmIni=n=>(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase(),tmAv=m=>`<span class="tm-av" style="background:${esc(m.color||'#6c47ff')}">${esc(tmIni(m.name))}</span>`;
+const tmDefWk=()=>[null,['10:00','19:00'],['10:00','19:00'],['10:00','19:00'],['10:00','19:00'],['10:00','19:00'],null];
+function shiftFor(m,d){const o=tmOv(),k=m.id+'|'+d;if(k in o)return o[k];const w=m.wk||tmDefWk();return w[new Date(d+'T00:00:00').getDay()]||null;}
+const shHrs=sh=>{if(!sh)return 0;const t=x=>{const a=x.split(':');return a[0]*60+ +a[1];};return Math.max(0,(t(sh[1])-t(sh[0]))/60);},fh=h=>(Math.round(h*10)/10)+'h';
+function renderTeam(){if(!$('tm-body'))return;const L=tmList(),q=$('tm-q').value.trim().toLowerCase(),so=$('tm-sort').value;
+  $('tm-n').textContent=L.length;$('team-dl').innerHTML=L.filter(m=>m.act!==false).map(m=>`<option value="${esc(m.name)}">`).join('');
+  let R=L.map((m,i)=>({m,i})).filter(r=>!q||(r.m.name+' '+(r.m.email||'')+' '+(r.m.phone||'')+' '+(r.m.role||'')).toLowerCase().includes(q));
+  if(so==='az')R.sort((a,b)=>a.m.name.localeCompare(b.m.name));if(so==='za')R.sort((a,b)=>b.m.name.localeCompare(a.m.name));
+  const d0=dashDate(new Date(new Date().getTime()-30*864e5)),ct=n=>S.appts.filter(a=>(a.staff||'').trim().toLowerCase()===n.toLowerCase()&&a.date>=d0&&a.date<=today()&&!['Cancelled','No-show'].includes(a.status)).length;
+  $('tm-body').innerHTML=R.map(({m,i})=>`<tr><td><div class="tm-nm">${tmAv(m)}${esc(m.name)}</div></td><td>${esc(m.email||'')}${m.email&&m.phone?'<br>':''}${esc(m.phone||'')}</td><td>${esc(m.role||'-')}</td><td>${m.act===false?'<span class="badge">Inactive</span>':'<span class="badge b-paid">Active</span>'}</td><td class="r">${ct(m.name)}</td><td class="r" style="white-space:nowrap">${so==='ord'&&!q?`<button class="sm" ${i?'':'disabled'} onclick="tmMove('${m.id}',-1)">▲</button> <button class="sm" ${i<L.length-1?'':'disabled'} onclick="tmMove('${m.id}',1)">▼</button> `:''}<button class="sm" onclick="tmEdit('${m.id}')">Edit</button> <button class="sm del" onclick="tmDel('${m.id}')">Delete</button></td></tr>`).join('')||empty(6);}
+function tmOpen(id){tmEd=id||null;const m=id?tmList().find(x=>x.id===id):null;$('tm-form').classList.remove('hide');$('tm-ftitle').textContent=m?'Edit Team Member':'Add Team Member';
+  $('tm-name').value=m?m.name:'';$('tm-role').value=m?m.role||'':'';$('tm-email').value=m?m.email||'':'';$('tm-phone').value=m?m.phone||'':'';$('tm-color').value=m?m.color||'#6c47ff':TM_COL[tmList().length%TM_COL.length];$('tm-act').value=m&&m.act===false?'0':'1';$('tm-name').focus();}
+window.tmEdit=id=>tmOpen(id);
+window.tmMove=(id,d)=>{const L=tmList(),i=L.findIndex(x=>x.id===id),j=i+d;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];save();renderAll();};
+window.tmDel=id=>{const m=tmList().find(x=>x.id===id);if(!m||!confirm('Delete team member "'+m.name+'"? Existing appointments keep the name as text.'))return;S.team=tmList().filter(x=>x.id!==id);Object.keys(tmOv()).forEach(k=>{if(k.startsWith(id+'|'))delete S.rosterOv[k];});save();renderAll();};
+$('tm-add').onclick=()=>tmOpen();$('tm-cancel').onclick=()=>{$('tm-form').classList.add('hide');tmEd=null;};$('tm-q').oninput=renderTeam;$('tm-sort').onchange=renderTeam;
+$('tm-save').onclick=()=>{const name=$('tm-name').value.trim();if(!name)return alert('Name is required.');if(tmList().some(x=>x.id!==tmEd&&x.name.toLowerCase()===name.toLowerCase()))return alert('A team member with this name already exists.');
+  const d={name,role:$('tm-role').value.trim(),email:$('tm-email').value.trim(),phone:$('tm-phone').value.trim(),color:$('tm-color').value,act:$('tm-act').value==='1'};
+  if(tmEd){const m=tmList().find(x=>x.id===tmEd);if(m.name!==name)S.appts.forEach(a=>{if((a.staff||'').trim().toLowerCase()===m.name.toLowerCase())a.staff=name;});Object.assign(m,d);}else tmList().push({id:uid(),wk:tmDefWk(),...d});
+  $('tm-form').classList.add('hide');tmEd=null;save();renderAll();};
+function roMon(){const t=new Date(today()+'T00:00:00');t.setDate(t.getDate()-((t.getDay()+6)%7)+7*roOff);return t;}
+function renderRoster(){if(!$('ro-tbl'))return;const mon=roMon(),days=Array.from({length:7},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return dashDate(d);}),L=tmList().filter(m=>m.act!==false);
+  $('ro-lbl').textContent=days[0].replace(/-/g,'/')+' – '+days[6].replace(/-/g,'/');
+  const tot=days.map(d=>L.reduce((n,m)=>n+shHrs(shiftFor(m,d)),0));
+  $('ro-tbl').innerHTML='<thead><tr><th style="text-align:left">Team member</th>'+days.map((d,i)=>{const dt=new Date(d+'T00:00:00');return `<th>${TM_DAYS[dt.getDay()]} ${dt.getDate()}<small>${fh(tot[i])}</small></th>`;}).join('')+'</tr></thead><tbody>'+
+  (L.map(m=>`<tr><td class="rm"><div class="tm-nm">${tmAv(m)}<div>${esc(m.name)}<div class="dash-muted" style="font-weight:400">${fh(days.reduce((n,d)=>n+shHrs(shiftFor(m,d)),0))}</div></div><button class="sm" title="Edit weekly hours" onclick="roWk('${m.id}')">✎</button></div></td>`+days.map(d=>{const sh=shiftFor(m,d),ov=(m.id+'|'+d) in tmOv();return `<td><div class="ro-c ${sh?'ro-on':'ro-off'}${ov?' ro-ov':''}" onclick="roCell('${m.id}','${d}')">${sh?sh[0]+' – '+sh[1]:'Not working'}</div></td>`;}).join('')+'</tr>').join('')||'<tr><td colspan="8" style="color:#6b7280;padding:20px">No active team members yet. Add them under Team Members.</td></tr>')+'</tbody>';}
+window.roCell=(id,d)=>{const m=tmList().find(x=>x.id===id),sh=shiftFor(m,d);roCur={id,d};$('ro-wk').classList.add('hide');$('ro-edit').classList.remove('hide');$('ro-etitle').textContent=m.name+' — '+d.replace(/-/g,'/')+' ('+TM_DAYS[new Date(d+'T00:00:00').getDay()]+')';
+  $('ro-s').value=sh?sh[0]:'10:00';$('ro-e').value=sh?sh[1]:'19:00';$('ro-off').value=sh?'0':'1';$('ro-scope').value='date';};
+$('ro-save').onclick=()=>{const m=tmList().find(x=>x.id===roCur.id),off=$('ro-off').value==='1',sh=off?null:[$('ro-s').value,$('ro-e').value];if(!off&&(!sh[0]||!sh[1]||sh[1]<=sh[0]))return alert('End time must be after start time.');
+  if($('ro-scope').value==='wk'){m.wk=m.wk||tmDefWk();m.wk[new Date(roCur.d+'T00:00:00').getDay()]=sh;delete tmOv()[m.id+'|'+roCur.d];}else tmOv()[m.id+'|'+roCur.d]=sh;
+  $('ro-edit').classList.add('hide');save();renderAll();};
+$('ro-reset').onclick=()=>{delete tmOv()[roCur.id+'|'+roCur.d];$('ro-edit').classList.add('hide');save();renderAll();};$('ro-cancel').onclick=()=>$('ro-edit').classList.add('hide');
+window.roWk=id=>{const m=tmList().find(x=>x.id===id),w=m.wk||tmDefWk();roCur={id};$('ro-edit').classList.add('hide');$('ro-wk').classList.remove('hide');$('ro-wtitle').textContent='Weekly hours — '+m.name;
+  $('ro-wrows').innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="ro-wr"><b>${TM_DAYS[d]}</b><label style="display:flex;gap:6px;align-items:center;margin:0;font-weight:400"><input type="checkbox" data-d="${d}" ${w[d]?'checked':''}> Working</label><input type="time" data-s="${d}" value="${w[d]?w[d][0]:'10:00'}"> – <input type="time" data-e="${d}" value="${w[d]?w[d][1]:'19:00'}"></div>`).join('');};
+$('ro-wsave').onclick=()=>{const m=tmList().find(x=>x.id===roCur.id),w=[null,null,null,null,null,null,null];for(let d=0;d<7;d++){if($('ro-wrows').querySelector(`[data-d="${d}"]`).checked){const a=$('ro-wrows').querySelector(`[data-s="${d}"]`).value,b=$('ro-wrows').querySelector(`[data-e="${d}"]`).value;if(!a||!b||b<=a)return alert('End time must be after start time ('+TM_DAYS[d]+').');w[d]=[a,b];}}
+  m.wk=w;$('ro-wk').classList.add('hide');save();renderAll();};$('ro-wcancel').onclick=()=>$('ro-wk').classList.add('hide');
+$('ro-prev').onclick=()=>{roOff--;renderRoster();};$('ro-next').onclick=()=>{roOff++;renderRoster();};$('ro-today').onclick=()=>{roOff=0;renderRoster();};
+var rpCur='rpt';
+function rpAllowed(k){if(!usersOn())return true;const u=curUser();if(!u)return false;if(u.role==='admin')return true;const pm=u.perms||[];return k==='rpt'?pm.includes('rpt'):(pm.includes(k)||pm.includes('rpt'));}
+function rpSub(k){const ok=['rpt','pl','bs','accounts'].filter(rpAllowed);if(!ok.includes(k))k=ok[0]||'rpt';rpCur=k;
+  ['rpt','pl','bs','accounts'].forEach(x=>{$('rp-'+x).classList.toggle('hide',x!==k);});
+  document.querySelectorAll('#rp-sub button').forEach(b=>{b.classList.toggle('on',b.dataset.rp===k);b.classList.toggle('hide',!rpAllowed(b.dataset.rp));});
+  if(k==='pl')renderPL();else if(k==='bs')renderBS();}
+document.querySelectorAll('#rp-sub button').forEach(b=>b.onclick=()=>rpSub(b.dataset.rp));
 function renderKpis(){dashRender();}
 function dashInit(){
   const range=$('dash-range');if(!range)return;const now=today();$('dash-from').value=now.slice(0,7)+'-01';$('dash-to').value=now;
   const update=()=>{const custom=range.value==='custom';$('dash-from-wrap').classList.toggle('hide',!custom);$('dash-to-wrap').classList.toggle('hide',!custom);dashRender();};
-  range.onchange=update;if($('dash-inv-filter'))$('dash-inv-filter').onchange=dashInvTable;$('dash-from').onchange=dashRender;$('dash-to').onchange=dashRender;$('dash-refresh').onclick=dashRender;if($('dash-grp'))$('dash-grp').onchange=dashRender;if($('dash-act'))$('dash-act').onchange=dashRender;
+  range.onchange=update;if($('dash-inv-filter'))$('dash-inv-filter').onchange=dashInvTable;$('dash-from').onchange=dashRender;$('dash-to').onchange=dashRender;$('dash-refresh').onclick=dashRender;$('dash-cust-btn').onclick=()=>{dashCustRender();$('dash-cust').classList.toggle('hide');};if($('dash-grp'))$('dash-grp').onchange=dashRender;if($('dash-act'))$('dash-act').onchange=dashRender;
   if(!window._dashResizeBound){window.addEventListener('resize',()=>{if(!$('t-dashboard').classList.contains('hide'))dashRender();});window._dashResizeBound=true;}
   update();
 }
@@ -1346,7 +1563,7 @@ window.delPayment = id => {
   const pp = S.payments.find(p => p.id === id), pv = pp && S.invoices.find(i => i.id === pp.invId);
   if (pv && pv.kind === 'topup' && invStat(pv).label === 'Paid' && walletBal(pv.custId) - pv.total - (pv.bonus || 0) < 0) return alert('This top-up has already been partly spent from the wallet, so its payment cannot be deleted.');
   if (!confirm('Delete this payment?')) return; S.payments = S.payments.filter(p => p.id !== id); S.journal = S.journal.filter(j => j.pid !== id); save(); renderAll(); };
-window.goReceive = id => { switchTab('ar'); $('ar-cust').value = ''; renderAR(); $('p-inv').value = id; setPayAmt(); };
+window.goReceive = id => { switchTab('payments'); $('ar-cust').value = ''; renderAR(); $('p-inv').value = id; setPayAmt(); };
 window.delInvoice = id => {
   const tv = S.invoices.find(i => i.id === id);
   if (tv && tv.kind === 'topup' && invStat(tv).label === 'Paid' && walletBal(tv.custId) - tv.total - (tv.bonus || 0) < 0) return alert('Part of this top-up has already been spent from the wallet, so it cannot be deleted.');
@@ -2596,7 +2813,7 @@ const t12 = m => { const h = Math.floor(m / 60) % 24; return ((h % 12) || 12) + 
 const t12ap = m => t12(m) + ' ' + (Math.floor(m / 60) % 24 < 12 ? 'AM' : 'PM');
 const fmD = (d, o) => new Date(d + 'T12:00').toLocaleDateString('en-GB', o);
 const ymdL = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-const calStaff = () => [...new Set(S.appts.map(a => (a.staff || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+const calStaff = () => { const t = (S.team || []).filter(m => m.act !== false).map(m => m.name.trim()), ex = [...new Set(S.appts.map(a => (a.staff || '').trim()).filter(Boolean))].filter(n => !t.some(x => x.toLowerCase() === n.toLowerCase())).sort((a, b) => a.localeCompare(b)); return [...t, ...ex]; };
 const calAppts = d => S.appts.filter(a => a.date === d && (scShowCx || a.status !== 'Cancelled') && (scShowNs || a.status !== 'No-show') && (scTeam === 'all' || (scTeam === '__none' ? !a.staff : (a.staff || '') === scTeam)));
 function calApplyCfg() {
   const c = S.co || {}; T0 = c.calStart != null ? +c.calStart : 8; T1 = c.calEnd != null ? +c.calEnd : 20; if (!(T1 > T0)) { T0 = 8; T1 = 20; }
@@ -2753,7 +2970,7 @@ function drRight() {
   r.innerHTML = `<div class="dr-sc"><h2>${editingAppt ? 'Edit appointment' : 'Appointment details'}</h2>
   <div class="dr-sv"><div><b>${esc($('ap-svc').value || 'Choose a service')}</b><small style="display:block;color:var(--mut)">${durTxt(dur)}</small><a onclick="drSet('svc')">Change service</a></div>${drPriceHtml(p)}</div>${drPkgInfo(p)}
   <div class="dr-fg"><div><label>Date</label><input type="date" value="${$('ap-date').value}" ${set('', 'ap-date')}></div><div><label>Time</label><input type="time" value="${$('ap-time').value}" ${set('', 'ap-time')}></div>
-  <div><label>Duration (min)</label><input type="number" min="5" step="5" value="${dur}" ${set('', 'ap-dur')}></div><div><label>Staff</label><input list="dr-staff" value="${esc($('ap-staff').value)}" ${set('', 'ap-staff')}><datalist id="dr-staff">${calStaff().map(x => `<option value="${esc(x)}">`).join('')}</datalist></div>
+  <div><label>Duration (min)</label><input type="number" min="5" step="5" value="${dur}" ${set('', 'ap-dur')}></div><div><label>Staff</label><select ${set('', 'ap-staff')}>${(() => { const cur = $('ap-staff').value.trim(), L = calStaff(), dt = $('ap-date').value; if (cur && !L.includes(cur)) L.push(cur); return '<option value="">— Unassigned —</option>' + L.map(x => { const m = (S.team || []).find(t => t.name.trim() === x), off = m && dt && typeof shiftFor === 'function' && !shiftFor(m, dt); return `<option value="${esc(x)}"${x === cur ? ' selected' : ''}>${esc(x)}${off ? ' (not working that day)' : ''}</option>`; }).join(''); })()}</select></div>
   <div style="grid-column:1/-1"><label>Package</label><select onchange="$('ap-pkg').value=this.value;$('ap-pkg').onchange();drRight()">${pk}</select></div>
   <div style="grid-column:1/-1"><label>Notes</label><textarea rows="3" onchange="$('ap-notes').value=this.value">${esc($('ap-notes').value)}</textarea></div></div></div>
   <div class="dr-ft"><b>${drEff(p) != null ? 'Total ' + fmt(drEff(p)) : ''}</b><button class="btn" type="button" onclick="drSave()">${editingAppt ? 'Save changes' : 'Book appointment'}</button></div>`;
@@ -3590,18 +3807,18 @@ function renderJv() {
     return `<tr><td>${dmy(v.date)}</td><td><b>${esc(v.no)}</b></td><td>${esc(v.desc || '')}</td><td>${ls.map(j => `<div style="font-size:12px">${j.dr ? 'Dr' : 'Cr'} ${esc(acl(j.acct))} · ${fmt(j.dr || j.cr)}</div>`).join('')}</td><td class="r">${fmt(t)}</td><td style="white-space:nowrap"><button class="sm" onclick="jvEditId('${v.id}')">Edit</button> <button class="sm del" onclick="jvDelId('${v.id}')">Delete</button></td></tr>`; }).join('') || empty(6);
 }
 
-/* ===== Dashboard 快捷板块：点击即跳转到对应页面（必要时滚动到该区块） ===== */
-document.querySelectorAll('.qa-tile').forEach(b => b.onclick = () => {
-  const tb = document.querySelector('.tabs button[data-tab="' + b.dataset.go + '"]'); if (tb) tb.click();
-  const el = b.dataset.scroll && $(b.dataset.scroll);
-  setTimeout(() => { if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); }, 30);
-});
-
-function renderAll() { coaEnsure(); renderBrand(); renderKpis(); renderEntries(); renderInvoices(); fillCustSel(); renderCustomers(); renderCustDetail(); renderReport(); renderInventory(); renderSchedule(); renderAR(); renderPL(); renderBS(); renderRpt(); renderJv(); renderAccounts(); renderCoa(); renderOb(); renderSettings(); renderUsers(); applyAccess(); }
-const TABS = ['dashboard', 'ledger', 'jv', 'invoices', 'schedule', 'customers', 'inventory', 'ar', 'pl', 'bs', 'rpt', 'accounts', 'coa', 'settings', 'users'];
+function renderAll() { coaEnsure(); renderBrand(); renderKpis(); renderEntries(); renderInvoices(); fillCustSel(); renderCustomers(); renderCustDetail(); renderReport(); renderInventory(); renderSchedule(); try { renderAppts(); renderDss(); renderTeam(); renderRoster(); } catch (e) {} renderAR(); renderPL(); renderBS(); renderRpt(); renderJv(); renderAccounts(); renderCoa(); renderOb(); renderSettings(); renderUsers(); applyAccess(); }
+const TABS = ['dashboard', 'ledger', 'jv', 'dss', 'appts', 'invoices', 'payments', 'schedule', 'customers', 'team', 'roster', 'inventory', 'ar', 'rpt', 'coa', 'settings', 'users'];
 function switchTab(t) { t = accessTab(t); document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); TABS.forEach(k => $('t-' + k).classList.toggle('hide', k !== t));
   const tb = document.querySelector('.tabs button[data-tab="' + t + '"]'); $('page-title').textContent = t === 'dashboard' ? 'Dashboard Overview' : (tb ? tb.textContent : ''); document.body.classList.remove('nav-open');
-  if (t === 'dashboard' && typeof dashRender === 'function') { try { dashRender(); } catch (e) {} } }
+  if (t === 'dashboard' && typeof dashRender === 'function') { try { dashRender(); } catch (e) {} }
+  if (t === 'appts') { try { renderAppts(); } catch (e) {} }
+  if (t === 'dss') { try { renderDss(); } catch (e) {} }
+  if (t === 'settings') { try { stOpen(null); } catch (e) {} }
+  if (t === 'rpt') { try { rpSub(rpCur); } catch (e) {} }
+  if (t === 'team') { try { renderTeam(); } catch (e) {} }
+  if (t === 'roster') { try { renderRoster(); } catch (e) {} }
+  sbSync(((document.querySelector('.tabs button[data-tab="' + t + '"]') || {}).dataset || {}).g); }
 $('nav-btn').onclick = () => document.body.classList.toggle('nav-open'); $('sb-back').onclick = () => document.body.classList.remove('nav-open');
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { if (b.dataset.tab === 'customers' && typeof openCust !== 'undefined' && openCust) closeCust(); switchTab(b.dataset.tab); });
 ['pl-from', 'pl-to', 'pl-lvl'].forEach(i => $(i).onchange = renderPL); ['bs-date', 'bs-lvl'].forEach(i => $(i).onchange = renderBS);
@@ -3613,12 +3830,12 @@ $('theme-btn').onclick = () => applyTheme(document.documentElement.getAttribute(
 themeLabel(document.documentElement.getAttribute('data-theme'));
 /* ===== User Maintenance：多用户登录 + 按模块授权。用户存放在 S.users（随备份 / 云端同步），登录状态只在当前浏览器分页有效 ===== */
 var memUid = null, editingUsr = null, alFails = 0, usrPermsBuilt = false, usrFirstState = null;
-const USR_PRESETS = { manager: ['dashboard', 'ledger', 'jv', 'invoices', 'schedule', 'customers', 'inventory', 'ar', 'pl', 'bs', 'rpt', 'accounts'], staff: ['dashboard', 'invoices', 'schedule', 'customers', 'inventory'] };
+const USR_PRESETS = { manager: ['dashboard', 'ledger', 'jv', 'dss', 'appts', 'invoices', 'payments', 'schedule', 'customers', 'team', 'roster', 'inventory', 'ar', 'rpt'], staff: ['dashboard', 'dss', 'appts', 'invoices', 'payments', 'schedule', 'customers', 'inventory'] };
 function getSid() { try { return sessionStorage.getItem('mb_uid'); } catch (e) { return memUid; } }
 function setSid(v) { memUid = v; try { v ? sessionStorage.setItem('mb_uid', v) : sessionStorage.removeItem('mb_uid'); } catch (e) {} }
 function usersOn() { return (S.users || []).some(u => u.active); }
 function curUser() { return usersOn() ? (S.users.find(u => u.id === getSid() && u.active) || null) : null; }
-function canTab(t) { if (!usersOn()) return true; const u = curUser(); if (!u) return false; return u.role === 'admin' || (t !== 'users' && (u.perms || []).includes(t)); }
+function canTab(t) { if (!usersOn()) return true; const u = curUser(); if (!u) return false; const pm = u.perms || []; return u.role === 'admin' || (t !== 'users' && (pm.includes(t) || (t === 'dss' && pm.includes('invoices')) || (t === 'payments' && pm.includes('ar')) || (t === 'rpt' && (pm.includes('pl') || pm.includes('bs') || pm.includes('accounts'))))); }
 function accessTab(t) { return canTab(t) ? t : (TABS.find(canTab) || 'dashboard'); }
 async function pwHash(pw, salt) {
   try { if (window.crypto && crypto.subtle) { const enc = new TextEncoder(), k = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']), b = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: 150000, hash: 'SHA-256' }, k, 256); return 'p1:' + [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } } catch (e) {}
