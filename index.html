@@ -180,6 +180,10 @@ body{padding-left:250px}main{max-width:1340px;padding:10px 30px 34px}
 .st-head{margin:2px 0 16px}.st-head h2{font-size:22px;margin:0}.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}.st-tile{background:var(--card,#fff);border:1px solid var(--bd);border-radius:18px;padding:20px;min-height:130px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;color:var(--tx);font:inherit;transition:box-shadow .15s,transform .15s}.st-tile:hover{box-shadow:0 6px 20px #0001;transform:translateY(-1px)}.st-ic{font-size:22px;margin-bottom:8px}.st-tile b{font-size:15px}.st-tile span.d{font-size:13px;color:var(--mut);line-height:1.45}#st-back{margin-bottom:4px}
 .tm-av{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;flex:0 0 auto}.tm-nm{display:flex;align-items:center;gap:10px;font-weight:600}.ro-tbl{width:100%;border-collapse:separate;border-spacing:0 6px}.ro-tbl th{font-size:12px;text-align:center;font-weight:600;padding:6px 4px}.ro-tbl th small{display:block;font-weight:400;color:var(--mut)}.ro-tbl td{padding:4px;vertical-align:middle}.ro-tbl td.rm{min-width:190px}.ro-c{border-radius:8px;padding:9px 6px;text-align:center;font-size:12px;cursor:pointer;white-space:nowrap}.ro-on{background:#ede9fe;color:#4c1d95}.ro-off{background:var(--soft);color:var(--mut)}.ro-ov{box-shadow:inset 0 0 0 1.5px #6c47ff}.ro-note{margin-top:12px;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--mut)}.ro-wr{display:flex;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}.ro-wr b{width:90px}.ro-wr input[type=time]{width:auto;margin:0}.ro-wr input[type=checkbox]{width:auto;margin:0}
 .rp-sub{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.rp-sub button{border-radius:999px;padding:8px 18px;background:var(--soft);color:var(--tx);border:1px solid var(--bd);font-weight:600;cursor:pointer}.rp-sub button.on{background:#111827;color:#fff;border-color:#111827}
+.cf-q{padding:10px 0;border-bottom:1px solid var(--bd);display:grid;grid-template-columns:minmax(220px,2fr) auto minmax(160px,1.4fr);gap:10px 14px;align-items:center}.cf-yn{display:flex;gap:12px;align-items:center;white-space:nowrap}.cf-yn label,.cf-goals label{display:flex;gap:6px;align-items:center;margin:0;font-weight:400}.cf-yn input,.cf-goals input[type=checkbox]{width:auto;margin:0}.cf-goals{display:flex;gap:6px 18px;flex-wrap:wrap;grid-column:2/4}.cf-note{margin:0}
+.cfd{background:#fff;color:#111;max-width:820px;margin:0 auto;padding:26px 30px;font-size:12px;line-height:1.45;border:1px solid var(--bd);border-radius:8px}.cfd-title{text-align:right;margin-bottom:14px}.cfd-title b{font-size:17px;font-family:serif}.cfd-row{display:flex;gap:12px;align-items:flex-end;margin-bottom:12px}.cfd-sec{margin:10px 0 6px}.cfd-info{display:grid;grid-template-columns:1fr 1fr;gap:6px 36px}.cfd-info>div{display:flex;gap:12px;align-items:flex-end;min-height:30px}.cfd-info b{white-space:nowrap;font-size:11px}.cfd-ln{display:inline-block;border-bottom:1px solid #111;min-width:60px;padding:0 4px;flex:1}.cfd-intro{margin:12px 0}.cfd-intro p{margin:6px 0}.cfd-q{display:grid;grid-template-columns:22px 1fr 170px minmax(150px,1fr);gap:4px 10px;align-items:start;padding:8px 0;break-inside:avoid}.cfd-n{text-align:right}.cfd-en{color:#444;font-size:11px}.cfd-yn{white-space:nowrap}.cfd-ex{display:flex;gap:6px;align-items:flex-end;font-size:11px}.cfd-goals{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:4px}.cfd-ost{break-inside:avoid}.cfd-ln2{border-bottom:1px solid #111;min-height:22px;padding:2px 4px}.cfd-2c{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.cfd-c{text-align:center;margin:10px 0 4px;font-size:11px}
+@media(max-width:900px){.cf-q{grid-template-columns:1fr}.cf-goals{grid-column:1}.cfd-q{grid-template-columns:22px 1fr}.cfd-yn,.cfd-ex{grid-column:2}}
+@media print{body.pr-cf *{visibility:hidden}body.pr-cf #cf-doc,body.pr-cf #cf-doc *{visibility:visible}body.pr-cf #cf-doc{position:absolute;left:0;top:0;width:100%;max-width:none;border:0;border-radius:0;padding:0}}
 @media(max-width:1100px){.db-row.r21{grid-template-columns:1fr}}@media(max-width:760px){.db-row.r11{grid-template-columns:1fr}}
 @media(max-width:900px){.db-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.db-card,.dash-panel{padding:15px;border-radius:16px}.db-card canvas{height:230px}.db-stat b{font-size:22px}}
 @media(max-width:420px){.db-kpis{grid-template-columns:1fr}}
@@ -416,6 +420,43 @@ html[data-theme="dark"] .cal-add{background:#e5e7eb;color:#111}
 #cloud-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;margin:0 0 12px;background:var(--sel);border:1px solid var(--bd);border-radius:10px;font-size:12px}
 #cloud-conflict{display:none;position:fixed;z-index:9998;inset:auto 12px 12px 12px;background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:14px;box-shadow:0 8px 30px #0002}
 </style>
+<style>
+body.kiosk-on>header,body.kiosk-on>main,body.kiosk-on>#sb-back{display:none!important}
+#kiosk{display:none;min-height:100vh;background:var(--bg);color:var(--tx);padding:18px 14px 40px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body.kiosk-on #kiosk{display:block}
+.ks-wrap{max-width:760px;margin:0 auto}
+.ks-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.ks-co{font-weight:700;font-size:17px}
+.ks-card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px}
+.ks-card h2{margin:0 0 4px;font-size:22px}
+.ks-mut{color:var(--mut);font-size:13px}
+.ks-types{display:grid;gap:14px;margin-top:16px}
+.ks-type{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;font:inherit;color:var(--tx);cursor:pointer;width:100%}
+.ks-type:hover{background:var(--hov);border-color:var(--pri)}
+.ks-type .i{font-size:34px}.ks-type b{display:block;font-size:18px}.ks-type small{color:var(--mut)}
+.ks-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.ks-grid label,.ks-q label.l{display:block;font-weight:600;margin:0 0 4px;font-size:14px}
+.ks-grid input,.ks-grid select,.ks-note{padding:12px;font-size:16px;border-radius:10px}
+.ks-q{padding:14px 8px;border-top:1px solid var(--bd);border-radius:10px}.ks-q.miss,.ks-grid .miss{background:#fef2f2;outline:2px solid #dc2626}.ks-grid input.miss,.ks-grid select.miss{background:#fef2f2}
+.ks-qt{font-size:16px;margin-bottom:10px}.ks-qt small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.ks-yn{display:flex;gap:10px;margin-bottom:8px}
+.ks-yn label{flex:1;margin:0;cursor:pointer}
+.ks-yn input{position:absolute;opacity:0;width:0;height:0}
+.ks-yn span{display:block;text-align:center;padding:12px 8px;border:2px solid var(--bd);border-radius:12px;font-weight:600;background:var(--inp)}
+.ks-yn input:checked+span{border-color:var(--pri);background:var(--sel);color:var(--pri)}
+.ks-goals{display:flex;flex-wrap:wrap;gap:8px}
+.ks-goals label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 14px;border:1px solid var(--bd);border-radius:999px;font-weight:400;cursor:pointer;background:var(--inp)}
+.ks-goals input[type=checkbox]{width:auto;margin:0}
+.ks-bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ks-bar .btn{padding:14px 26px;font-size:17px;border-radius:12px}
+.ks-bar .sm{padding:14px 20px;font-size:15px}
+.ks-thanks{text-align:center;padding:50px 10px}.ks-thanks .i{font-size:64px}.ks-thanks h2{font-size:26px;margin:10px 0 6px}
+.ks-exit{background:none;border:0;color:var(--mut);font:inherit;font-size:12px;cursor:pointer;padding:6px}
+.ks-err{color:#dc2626;min-height:18px;margin-top:6px}
+.cf-tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;font-size:11px;padding:1px 8px;margin-left:6px;font-weight:600;white-space:nowrap}
+@media(max-width:560px){.ks-grid{grid-template-columns:1fr}}
+</style>
+<div id="kiosk"><div class="ks-wrap" id="ks-root"></div></div>
 <div id="app-login"><div id="al-box"><h2 id="al-co">🔒 Sign in</h2><p>Enter your Login ID and password to open the app.</p>
 <label>Login ID</label><input id="al-id" autocomplete="username"><label>Password</label><input id="al-pw" type="password" autocomplete="current-password">
 <button class="btn" id="al-go" type="button">Login</button><div id="al-msg" style="margin-top:10px;color:#dc2626;min-height:18px"></div>
@@ -432,7 +473,7 @@ html[data-theme="dark"] .cal-add{background:#e5e7eb;color:#111}
 <div id="sb-back"></div>
 <header><div style="display:flex;align-items:center;gap:12px"><button class="sm" id="nav-btn" type="button" aria-label="Menu">☰</button><h1 id="page-title">Dashboard Overview</h1></div><div style="display:flex;gap:12px;align-items:center"><span id="hdr-user" class="hide" style="align-items:center;gap:6px"><small style="color:#6b7280">👤 <b id="hdr-name"></b></small><button class="sm" id="hdr-pw" type="button" style="margin:0">Password</button><button class="sm" id="hdr-out" type="button" style="margin:0">Logout</button></span><small style="color:#6b7280">Currency: MYR (RM)</small><button class="sm" id="theme-btn" type="button" title="Switch dark / light mode" style="margin:0">🌙 Dark</button></div></header>
 <main>
-  <div class="tabs" id="sidebar"><div class="sb-brand"><h1 id="brand">📒 Micro Bookkeeping</h1></div><button data-tab="dashboard" data-ic="🏠" class="on">Dashboard</button><button data-tab="ledger" data-ic="📖">Ledger</button><button data-tab="jv" data-ic="📝">Journal Entry</button><div class="sb-grp" data-g="sales" data-ic="🛒" role="button" tabindex="0" title="Show / hide Sales menu">Sales</div><button data-tab="dss" data-ic="💹" data-g="sales" class="sb-sub">Daily Sales Summary</button><button data-tab="appts" data-ic="🗓️" data-g="sales" class="sb-sub">Appointments</button><button data-tab="invoices" data-ic="🧾" data-g="sales" class="sb-sub">Invoices</button><button data-tab="payments" data-ic="💳" data-g="sales" class="sb-sub">Payments</button><button data-tab="schedule" data-ic="📅">Schedule</button><button data-tab="customers" data-ic="👥">Customers</button><div class="sb-grp" data-g="team" data-ic="🧑‍💼" role="button" tabindex="0" title="Show / hide Team menu">Team Management</div><button data-tab="team" data-g="team" data-ic="🪪" class="sb-sub">Team Members</button><button data-tab="roster" data-g="team" data-ic="⏰" class="sb-sub">Team Roster</button><button data-tab="inventory" data-ic="💆">Service Menu</button><button data-tab="ar" data-ic="⏳">Receivables (A/R)</button><button data-tab="rpt" data-ic="📊">Reports</button><button data-tab="coa" data-ic="🗂️">Account Maintenance</button><button data-tab="settings" data-ic="⚙️">Settings</button><button data-tab="users" data-ic="🔑">User Maintenance</button></div>
+  <div class="tabs" id="sidebar"><div class="sb-brand"><h1 id="brand">📒 Micro Bookkeeping</h1></div><button data-tab="dashboard" data-ic="🏠" class="on">Dashboard</button><button data-tab="ledger" data-ic="📖">Ledger</button><button data-tab="jv" data-ic="📝">Journal Entry</button><div class="sb-grp" data-g="sales" data-ic="🛒" role="button" tabindex="0" title="Show / hide Sales menu">Sales</div><button data-tab="dss" data-ic="💹" data-g="sales" class="sb-sub">Daily Sales Summary</button><button data-tab="appts" data-ic="🗓️" data-g="sales" class="sb-sub">Appointments</button><button data-tab="invoices" data-ic="🧾" data-g="sales" class="sb-sub">Invoices</button><button data-tab="payments" data-ic="💳" data-g="sales" class="sb-sub">Payments</button><button data-tab="schedule" data-ic="📅">Schedule</button><button data-tab="customers" data-ic="👥">Customers</button><button data-tab="consult" data-ic="📝">Consultation Forms</button><div class="sb-grp" data-g="team" data-ic="🧑‍💼" role="button" tabindex="0" title="Show / hide Team menu">Team Management</div><button data-tab="team" data-g="team" data-ic="🪪" class="sb-sub">Team Members</button><button data-tab="roster" data-g="team" data-ic="⏰" class="sb-sub">Team Roster</button><button data-tab="inventory" data-ic="💆">Service Menu</button><button data-tab="ar" data-ic="⏳">Receivables (A/R)</button><button data-tab="rpt" data-ic="📊">Reports</button><button data-tab="coa" data-ic="🗂️">Account Maintenance</button><button data-tab="settings" data-ic="⚙️">Settings</button><button data-tab="users" data-ic="🔑">User Maintenance</button></div>
 
   <!-- TAB: Dashboard -->
   <section id="t-dashboard">
@@ -630,6 +671,17 @@ html[data-theme="dark"] .cal-add{background:#e5e7eb;color:#111}
       <div style="margin-top:12px;display:flex;gap:8px"><button class="btn" id="ro-save" type="button">Save</button><button class="sm" id="ro-reset" type="button">Reset to weekly default</button><button class="sm" id="ro-cancel" type="button">Cancel</button></div></div>
     <div class="card hide" id="ro-wk"><h2 id="ro-wtitle" style="margin-bottom:10px"></h2><div id="ro-wrows"></div>
       <div style="margin-top:12px;display:flex;gap:8px"><button class="btn" id="ro-wsave" type="button">Save weekly hours</button><button class="sm" id="ro-wcancel" type="button">Cancel</button></div></div>
+  </section>
+
+  <section id="t-consult" class="hide">
+    <div class="card" id="cf-list-card">
+      <div class="apl-top"><div><h2 style="margin:0">Consultation Forms <span class="cl-n" id="cf-n">0</span></h2><div class="dash-muted">Staff view — all submitted forms. To let a customer fill in a form privately, use <b>Customer mode</b> (the customer will not see any records).</div></div><button class="btn" id="cf-kiosk" type="button">📲 Customer mode 交给顾客填写</button></div>
+      <div class="st-grid" id="cf-types"></div>
+      <div class="apl-bar" style="margin-top:16px"><input id="cf-q" type="search" placeholder="Search customer name or phone" autocomplete="off"><select id="cf-tf"><option value="">All forms</option><option value="uterus">Uterus Care 子宫护理</option><option value="pelvic">Pelvic Repair 骨盆修复</option><option value="spine">Spine Micro-Carving 脊柱微调</option></select></div>
+      <div class="tw" style="margin-top:10px"><table><thead><tr><th>Date</th><th>Customer</th><th>Phone</th><th>Form</th><th></th></tr></thead><tbody id="cf-body"></tbody></table></div>
+    </div>
+    <div class="card hide" id="cf-edit"></div>
+    <div class="card hide" id="cf-prev"><div class="apl-top noprint"><h2 id="cf-ptitle" style="margin:0">Preview</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cf-print" type="button">🖨 Print</button><button class="sm" id="cf-pdf" type="button">⬇ PDF</button><button class="sm" id="cf-pedit" type="button">Edit</button><button class="sm" id="cf-pclose" type="button">Close</button></div></div><div id="cf-doc" class="cfd"></div></div>
   </section>
 
   <section id="t-appts" class="hide">
@@ -1380,6 +1432,135 @@ function rpSub(k){const ok=['rpt','pl','bs','accounts'].filter(rpAllowed);if(!ok
   document.querySelectorAll('#rp-sub button').forEach(b=>{b.classList.toggle('on',b.dataset.rp===k);b.classList.toggle('hide',!rpAllowed(b.dataset.rp));});
   if(k==='pl')renderPL();else if(k==='bs')renderBS();}
 document.querySelectorAll('#rp-sub button').forEach(b=>b.onclick=()=>rpSub(b.dataset.rp));
+const CF={
+uterus:{ic:'🌸',name:'Uterus Care 子宫护理',cn:'新客户咨询表 （子宫护理）',en:'NEW CUSTOMER CONSULTATION FORM (UTERUS CARE)',osteo:false,
+ q:[['是否经期不规律（提早、延迟或经期长短不一？）','Do you have irregular menstrual cycles (early, late or varying length?)'],['经血是否颜色暗、量少或有血块？','Is your menstrual flow dark, scanty or with blood clots?'],['经期时是否会腹痛或腰酸？','Do you experience abdominal or lower back pain during menstruation?'],['经期前后是否情绪不稳定、烦躁或失眠？','Do you experience mood swings, irritability, or insomnia around your period?'],['是否容易手脚冰冷或小腹发凉？','Do you often have cold hands, feet, or a cold lower abdomen?'],['是否容易疲倦、气虚、脸色苍白？','Do you often feel tired, weak or look pale?'],['是否有便秘、腹胀或食欲不佳的情况？','Do you often have constipation, bloating, or poor appetite?'],['是否有白带多、异味或颜色异常的情况？','Do you have frequent or abnormal vaginal discharge with odor or color change?'],['是否有性生活疼痛、干涩或性欲降低？','Do you experience pain, dryness, or low libido during intercourse?'],['是否常感到下腹坠胀或隐隐作痛？','Do you often feel heaviness or dull pain in the lower abdomen?'],['是否有过流产、刮宫、剖腹产或其他妇科手术？','Have you had a miscarriage, D&C, C-section, or other gynecological surgery?'],['产后是否有恶露不干净或持续时间长的问题？','Did you experience prolonged or incomplete postpartum lochia discharge?'],['是否正在备孕，或有难受孕的问题？','Are you currently trying to conceive or having difficulty getting pregnant?']],
+ goals:{cn:'最希望通过护理改善的状况是？（可多选）',en:'What would you like to improve through uterus care?',opts:['经痛 Period pain','手脚冰冷 Cold hands & feet','经期不调 Irregular periods','备孕 Preparing to conceive','产后调理 Postpartum recovery']}},
+pelvic:{ic:'🦴',name:'Pelvic Repair 骨盆修复',cn:'新客户咨询表 （骨盆修复）',en:'NEW CUSTOMER CONSULTATION FORM (PELVIC REPAIRING)',osteo:true,tcn:'骨盆修复治疗详情',ten:'PELVIC REPAIRING TREATMENT DETAILS',
+ intro:['亲爱的顾客，','Dear Customer,','为了达到更好的效果，请您配合我们做好以下问答，以便更好的根据您的情况为您设计个性化资料方案，谢谢！','In order to achieve better results, please cooperate with us to complete the following questions and answers so that we can better design a personalized information plan for you according to your situation. Thank you !'],
+ q:[['是否有出现腰疼问题？','Do you have back pain issues?'],['是否有出现频尿或尿急但尿量少的问题？','Do you have problems with frequent urination or urgency but small urine volume?'],['是否在久坐后出现腰部酸痛的感觉？','Do you experience lower back pain after sitting for a long time?'],['是否经常拿重物？','Do you often lift heavy objects?'],['是否有肩颈酸痛的情况？','Do you have shoulder and neck pain?'],['是否久躺后会出现后背酸痛的情况？','Do you experience back pain after lying down for a long time?'],['是否有尿失禁的情况？','Do you have urinary incontinence?'],['是否有下半身肥胖或胯大的问题？','Do you have the problems with lower body obesity or large hips?'],['是否是身体纤细，但腹部看起来比较大？','Do you have a slim figure but your belly looks bigger?'],['是否有阴道松弛的问题？','Do you have vaginal loosening problem?'],['是否在长时间步行后，出现脚酸的情况？','Do you have sore feet after walking for a long time?'],['是否有臀部下垂的问题？','Do you have sagging hips?'],['是否有外伤或内伤引起的症状？','Are there any symptoms caused by external or internal injuries?']]},
+spine:{ic:'🧍',name:'Spine Micro-Carving 脊柱微调',cn:'新客户咨询表（脊柱微调）',en:'NEW CUSTOMER CONSULTATION FORM (SPINE MICRO-CARVING)',osteo:true,tcn:'脊柱微调治疗详情',ten:'Spine Micro-Carving Treatment Details',
+ intro:['亲爱的顾客，','Dear Customer,','为了达到更好的效果，请您配合我们做好以下问答，以便更好的根据您的情况为您设计个性化资料方案，谢谢！','In order to achieve better results, please cooperate with us to complete the following questions and answers so that we can better design a personalized information plan for you according to your situation. Thank you !'],
+ q:[['是否有出现腰疼问题？','Do you have back pain problems?'],['是否在久坐后出现腰部酸痛的感觉？','Do you experience lower back pain after sitting for a long time?'],['是否经常拿重物？','Do you often lift heavy objects?'],['是否有肩颈酸痛的情况？','Do you have shoulder and neck pain?'],['是否久躺后会出现后背酸痛的情况？','Do you experience back pain after lying down for a long time?'],['是否有出现压迫神经所引起的疼痛？','Is there any pain caused by nerve compression?'],['是否有膝盖疼痛的情况？','Do you have knee pain?'],['是否有坐骨神经疼痛的情况？','Do you have sciatica pain?'],['是否有关节灵活性差的情况？','Do you have poor joint mobility?'],['是否会腰酸背痛？','Do you have back pain?'],['是否有颈椎的问题？','Do you have cervical spine problems?'],['是否会出现手脚麻痹或无力的情况？','Do you experience numbness or weakness in your hands and feet?'],['是否有外伤或内伤引起的症状？','Are there any symptoms caused by external or internal injuries?']]}};
+var cfEd=null,cfRec=null;
+const cfL=()=>S.consults=S.consults||[];
+const cfAge=d=>{if(!d)return'';const a=Math.floor((Date.now()-new Date(d+'T00:00:00').getTime())/31557600000);return a>=0&&a<120?String(a):'';};
+const cfTypeName=t=>CF[t]?CF[t].name:t;
+function cfBlank(t){return{type:t,date:today(),custId:'',name:'',gender:'',phone:'',age:'',kids:'',ans:{},goals:[],goalOther:'',bone:'',pre:'',post:'',by:''};}
+function cfDoc(r){const F=CF[r.type],E=esc,ln=(v,w)=>`<span class="cfd-ln"${w?` style="min-width:${w}px"`:''}>${E(v||'')}</span>`,
+  yn=(a,i)=>{const v=(a&&a.v)||'';return `<span class="cfd-yn">${v==='Y'?'☑':'☐'} 是 YES &nbsp;${v==='N'?'☑':'☐'} 否 NO</span>`;};
+  let h=`<div class="cfd-title"><b>${E(F.cn)}</b><div>${E(F.en)}</div></div><div class="cfd-row"><b>日期 DATE</b>${ln(r.date,260)}</div><div class="cfd-sec"><b>顾客个人信息 CUSTOMER PERSONAL INFORMATION</b></div>
+  <div class="cfd-info"><div><b>姓名<br>NAME</b>${ln(r.name)}</div><div><b>性别<br>GENDER</b>${ln(r.gender)}</div><div><b>联系号码<br>CONTACT NO</b>${ln(r.phone)}</div><div><b>年龄<br>AGE</b>${ln(r.age)}</div><div></div><div><b>生过几个小孩<br>NO OF CHILD</b>${ln(r.kids)}</div></div>`;
+  if(F.intro)h+=`<div class="cfd-intro"><b>${E(F.intro[0])}</b><div><b>${E(F.intro[1])}</b></div><p>${E(F.intro[2])}<br>${E(F.intro[3])}</p></div>`;
+  h+=`<div class="cfd-sec"><b>请您如实回答以下问题</b><div><b>Please answer the following questions truthfully</b></div></div>`;
+  F.q.forEach((q,i)=>{const a=(r.ans||{})['q'+i]||{};h+=`<div class="cfd-q"><div class="cfd-n">${i+1}</div><div class="cfd-t">${E(q[0])}<div class="cfd-en">${E(q[1])}</div></div>${yn(a)}<div class="cfd-ex">请说明 PLEASE EXPLAIN: <span class="cfd-ln">${E(a.note||'')}</span></div></div>`;});
+  if(F.goals){const g=F.goals,sel=r.goals||[];h+=`<div class="cfd-q"><div class="cfd-n">${F.q.length+1}</div><div class="cfd-t">${E(g.cn)}<div class="cfd-en">${E(g.en)}</div><div class="cfd-goals">${g.opts.map(o=>`<span>${sel.includes(o)?'☑':'☐'} ${E(o)}</span>`).join('')}<span>${r.goalOther?'☑':'☐'} 其他 Other: ${ln(r.goalOther,120)}</span></div></div></div>`;}
+  if(F.osteo){const lines=(t,n)=>{const a=(t||'').split('\n');return Array.from({length:n},(_,i)=>`<div class="cfd-ln2">${E(a[i]||'')}</div>`).join('')+(a.length>n?`<div class="cfd-ln2">${E(a.slice(n).join(' / '))}</div>`:'');};
+    h+=`<div class="cfd-ost"><div class="cfd-sec" style="margin-top:18px"><b>骨骼评估 BONE ASSESSMENT</b></div>${lines(r.bone,5)}<div class="cfd-sec" style="text-align:center;margin-top:16px"><b>由美骨师填写</b> TO BE FILLED IN BY OSTEOPATH${r.by?` — ${E(r.by)}`:''}<div class="cfd-en">${E(F.tcn)}<br>${E(F.ten)}</div></div><div class="cfd-2c"><div><div class="cfd-c"><b>术前评估</b><br>PREOPERATIVE EVALUATION</div>${lines(r.pre,8)}</div><div><div class="cfd-c"><b>术后评估</b><br>POSTOPERATIVE EVALUATION</div>${lines(r.post,8)}</div></div></div>`;}
+  return h;}
+function cfEditHtml(r){const F=CF[r.type],E=esc,custs=S.customers.filter(c=>!c.walkin).slice().sort((a,b)=>a.name.localeCompare(b.name));
+  let h=`<div class="apl-top"><h2 style="margin:0">${E(F.name)} <span class="dash-muted" style="font-size:13px">${cfEd?'Edit form':'New form'}</span></h2></div><div class="grid">
+  <div><label>Date</label><input type="date" id="cf-date" value="${E(r.date)}"></div>
+  <div><label>Existing customer</label><select id="cf-cust"><option value="">— New / type manually —</option>${custs.map(c=>`<option value="${E(c.id)}"${c.id===r.custId?' selected':''}>${E(c.name)}</option>`).join('')}</select></div>
+  <div><label>Name 姓名</label><input id="cf-name" value="${E(r.name)}"></div>
+  <div><label>Gender 性别</label><select id="cf-gender"><option value=""></option>${['Female 女','Male 男'].map(x=>`<option${x===r.gender?' selected':''}>${x}</option>`).join('')}</select></div>
+  <div><label>Contact no 联系号码</label><input id="cf-phone" value="${E(r.phone)}"></div>
+  <div><label>Age 年龄</label><input id="cf-age" value="${E(r.age)}"></div>
+  <div><label>No. of children 生过几个小孩</label><input id="cf-kids" value="${E(r.kids)}"></div></div>
+  <h3 style="margin:16px 0 6px">请您如实回答以下问题 <small class="dash-muted">Please answer the following questions truthfully</small></h3>`;
+  F.q.forEach((q,i)=>{const a=(r.ans||{})['q'+i]||{};h+=`<div class="cf-q"><div class="cf-qt"><b>${i+1}.</b> ${E(q[0])}<div class="dash-muted">${E(q[1])}</div></div><div class="cf-yn"><label><input type="radio" name="cf-q${i}" value="Y"${a.v==='Y'?' checked':''}> 是 YES</label><label><input type="radio" name="cf-q${i}" value="N"${a.v==='N'?' checked':''}> 否 NO</label><button type="button" class="sm" onclick="cfClr(${i})">Clear</button></div><input class="cf-note" id="cf-n${i}" placeholder="请说明 Please explain" value="${E(a.note||'')}"></div>`;});
+  if(F.goals)h+=`<div class="cf-q"><div class="cf-qt"><b>${F.q.length+1}.</b> ${E(F.goals.cn)}<div class="dash-muted">${E(F.goals.en)}</div></div><div class="cf-goals">${F.goals.opts.map((o,i)=>`<label><input type="checkbox" class="cf-g" value="${E(o)}"${(r.goals||[]).includes(o)?' checked':''}> ${E(o)}</label>`).join('')}<label>其他 Other: <input id="cf-gother" value="${E(r.goalOther||'')}" style="width:180px"></label></div></div>`;
+  if(F.osteo)h+=`<h3 style="margin:16px 0 6px">由美骨师填写 <small class="dash-muted">To be filled in by osteopath</small></h3><div class="grid"><div><label>Filled by</label><select id="cf-by"><option value="">—</option>${calStaff().map(x=>`<option${x===r.by?' selected':''}>${E(x)}</option>`).join('')}</select></div></div>
+  <label style="margin-top:8px">骨骼评估 Bone assessment</label><textarea id="cf-bone" rows="4">${E(r.bone)}</textarea>
+  <div class="grid"><div><label>术前评估 Preoperative evaluation</label><textarea id="cf-pre" rows="5">${E(r.pre)}</textarea></div><div><label>术后评估 Postoperative evaluation</label><textarea id="cf-post" rows="5">${E(r.post)}</textarea></div></div>`;
+  return h+`<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cf-save" type="button">Save &amp; preview</button><button class="sm" id="cf-cancel" type="button">Cancel</button></div>`;}
+window.cfClr=i=>{document.querySelectorAll(`input[name="cf-q${i}"]`).forEach(x=>x.checked=false);};
+function cfOpen(r,id){cfEd=id||null;cfRec=r;$('cf-prev').classList.add('hide');$('cf-list-card').classList.add('hide');const c=$('cf-edit');c.classList.remove('hide');c.innerHTML=cfEditHtml(r);
+  $('cf-cust').onchange=()=>{const cu=S.customers.find(x=>x.id===$('cf-cust').value);if(!cu)return;$('cf-name').value=cu.name||'';$('cf-phone').value=cu.phone||'';if(!$('cf-age').value)$('cf-age').value=cfAge(cu.dob);};
+  $('cf-cancel').onclick=cfClose;$('cf-save').onclick=cfSave;window.scrollTo(0,0);}
+function cfClose(){cfEd=null;$('cf-edit').classList.add('hide');$('cf-prev').classList.add('hide');$('cf-list-card').classList.remove('hide');renderConsult();}
+function cfCollect(){const r=Object.assign({},cfRec);r.date=$('cf-date').value||today();r.custId=$('cf-cust').value;r.name=$('cf-name').value.trim();r.gender=$('cf-gender').value;r.phone=$('cf-phone').value.trim();r.age=$('cf-age').value.trim();r.kids=$('cf-kids').value.trim();r.ans={};
+  CF[r.type].q.forEach((q,i)=>{const c=document.querySelector(`input[name="cf-q${i}"]:checked`);r.ans['q'+i]={v:c?c.value:'',note:$('cf-n'+i).value.trim()};});
+  r.goals=[...document.querySelectorAll('.cf-g:checked')].map(x=>x.value);r.goalOther=($('cf-gother')||{value:''}).value.trim();
+  if(CF[r.type].osteo){r.bone=$('cf-bone').value;r.pre=$('cf-pre').value;r.post=$('cf-post').value;r.by=$('cf-by').value;}return r;}
+function cfSave(){const r=cfCollect();if(!r.name)return alert('Please enter the customer name.');
+  if(cfEd){const i=cfL().findIndex(x=>x.id===cfEd);cfL()[i]=Object.assign(cfL()[i],r);r.id=cfEd;}else{r.id=uid();r.created=Date.now();cfL().push(r);cfEd=r.id;}
+  save();$('cf-edit').classList.add('hide');cfPreview(cfL().find(x=>x.id===r.id));renderConsult();}
+function cfPreview(r,blank){cfRec=r;$('cf-list-card').classList.add('hide');$('cf-edit').classList.add('hide');$('cf-prev').classList.remove('hide');$('cf-doc').innerHTML=cfDoc(r);$('cf-ptitle').textContent=blank?'Blank form — ready to print':'Preview';$('cf-pedit').classList.toggle('hide',!!blank);window.scrollTo(0,0);}
+const cfName=()=>'consultation-'+cfRec.type+'-'+(cfRec.name||'blank').replace(/[^\w\u4e00-\u9fa5]+/g,'_')+'-'+(cfRec.date||today());
+function cfPrint(){const st=document.createElement('style');st.textContent='@page{size:A4 portrait;margin:12mm}';document.head.appendChild(st);document.body.classList.add('pr-cf');const t0=document.title;document.title=cfName();
+  const done=()=>{st.remove();document.body.classList.remove('pr-cf');document.title=t0;window.removeEventListener('afterprint',done);};window.addEventListener('afterprint',done);window.print();}
+async function cfPdf(){try{await saveBlob(slicePdf(await renderEl($('cf-doc'),820,c=>c.classList.add('rp-pdf')),595,842,24),cfName()+'.pdf');}catch(e){alert('Could not create the PDF in this browser. Use Print and choose “Save as PDF” instead.');}}
+function renderConsult(){if(!$('cf-body'))return;const L=cfL(),q=$('cf-q').value.trim().toLowerCase(),tf=$('cf-tf').value;
+  $('cf-n').textContent=L.length;
+  const R=L.filter(r=>(!tf||r.type===tf)&&(!q||((r.name||'')+' '+(r.phone||'')).toLowerCase().includes(q))).sort((a,b)=>(b.date+String(b.created||0)).localeCompare(a.date+String(a.created||0)));
+  $('cf-body').innerHTML=R.map(r=>`<tr><td>${dmy(r.date)}</td><td><b>${esc(r.name)}</b>${r.src==='customer'?'<span class="cf-tag">Customer-filled 顾客填写</span>':''}</td><td>${esc(r.phone||'')}</td><td>${CF[r.type]?CF[r.type].ic+' '+esc(CF[r.type].name):esc(r.type)}</td><td class="r" style="white-space:nowrap"><button class="sm" onclick="cfView('${r.id}')">View</button> <button class="sm" onclick="cfEditId('${r.id}')">Edit</button> <button class="sm del" onclick="cfDel('${r.id}')">Delete</button></td></tr>`).join('')||empty(5);}
+window.cfView=id=>cfPreview(cfL().find(x=>x.id===id));window.cfEditId=id=>{const r=cfL().find(x=>x.id===id);cfOpen(JSON.parse(JSON.stringify(r)),id);};
+window.cfDel=id=>{const r=cfL().find(x=>x.id===id);if(!r||!confirm('Delete the consultation form for "'+r.name+'"?'))return;S.consults=cfL().filter(x=>x.id!==id);save();renderConsult();if(openCust&&$('cu-detail').children.length)renderCustDetail();};
+$('cf-types').innerHTML=Object.keys(CF).map(k=>`<div class="st-tile" style="cursor:default"><span class="st-ic">${CF[k].ic}</span><b>${esc(CF[k].name)}</b><span class="d">${esc(CF[k].en)}</span><div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-cfn="${k}">+ New form</button><button class="sm" type="button" data-cfk="${k}">📲 Customer fill 顾客填写</button><button class="sm" type="button" data-cfb="${k}">Print blank</button></div></div>`).join('');
+$('cf-types').onclick=e=>{const n=e.target.closest('[data-cfn]'),b=e.target.closest('[data-cfb]'),k=e.target.closest('[data-cfk]');if(n)cfOpen(cfBlank(n.dataset.cfn));else if(b)cfPreview(cfBlank(b.dataset.cfb),true);else if(k)ksStart(k.dataset.cfk);};
+$('cf-kiosk').onclick=()=>ksStart(null);
+$('cf-q').oninput=renderConsult;$('cf-tf').onchange=renderConsult;$('cf-print').onclick=cfPrint;$('cf-pdf').onclick=cfPdf;$('cf-pclose').onclick=cfClose;$('cf-pedit').onclick=()=>{if(cfEd||cfRec.id)cfEditId(cfRec.id||cfEd);};
+
+/* ===== Customer mode（顾客填写模式）：只显示空白表格，看不到任何顾客记录；退出需要员工密码 ===== */
+var ksType=null,ksSt=null,ksTimer=null;
+const KS_FLAG='mb_kiosk';
+function ksOn(){try{return sessionStorage.getItem(KS_FLAG)==='1';}catch(e){return document.body.classList.contains('kiosk-on');}}
+function ksStart(t){try{sessionStorage.setItem(KS_FLAG,'1');}catch(e){}document.body.classList.add('kiosk-on');window.scrollTo(0,0);ksType=t&&CF[t]?t:null;ksShow(ksType?'form':'pick');}
+function ksCo(){return esc((S.co&&S.co.name)||'Welcome 欢迎光临');}
+function ksTop(){return `<div class="ks-top"><div class="ks-co">${ksCo()}</div><button class="ks-exit" id="ks-exit" type="button">🔒 Staff 员工</button></div>`;}
+function ksShow(v){clearTimeout(ksTimer);const root=$('ks-root');window.scrollTo(0,0);
+  if(v==='pick'){root.innerHTML=ksTop()+`<div class="ks-card"><h2>新客户咨询表 New Customer Consultation</h2><div class="ks-mut">请选择您要填写的表格。Please choose the form to fill in.</div><div class="ks-types">${Object.keys(CF).map(k=>`<button class="ks-type" type="button" data-k="${k}"><span class="i">${CF[k].ic}</span><span><b>${esc(CF[k].name)}</b><small>${esc(CF[k].en)}</small></span></button>`).join('')}</div></div>`;
+    root.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ksType=b.dataset.k;ksShow('form');});}
+  else if(v==='form'){const F=CF[ksType],E=esc,r=ksSt||cfBlank(ksType);
+    root.innerHTML=ksTop()+`<div class="ks-card"><h2>${F.ic} ${E(F.cn)}</h2><div class="ks-mut">${E(F.en)}</div>
+    ${F.intro?`<p class="ks-mut" style="margin:12px 0 0">${E(F.intro[2])}<br>${E(F.intro[3])}</p>`:''}
+    <div class="ks-grid"><div><label>姓名 Name *</label><input id="ks-name" value="${E(r.name)}" autocomplete="off"></div>
+    <div><label>联系号码 Contact no *</label><input id="ks-phone" type="tel" value="${E(r.phone)}" autocomplete="off"></div>
+    <div><label>性别 Gender *</label><select id="ks-gender"><option value=""></option>${['Female 女','Male 男'].map(x=>`<option${x===r.gender?' selected':''}>${x}</option>`).join('')}</select></div>
+    <div><label>年龄 Age *</label><input id="ks-age" type="number" inputmode="numeric" value="${E(r.age)}"></div>
+    <div><label>生过几个小孩 No. of children *</label><input id="ks-kids" type="number" inputmode="numeric" value="${E(r.kids)}"></div></div>
+    <h3 style="margin:18px 0 4px">请您如实回答以下问题（全部必填）<small class="ks-mut">Please answer all questions truthfully (all required)</small></h3>
+    ${F.q.map((q,i)=>{const a=(r.ans||{})['q'+i]||{};return `<div class="ks-q" id="ks-qq${i}"><div class="ks-qt"><b>${i+1}.</b> <span style="color:#dc2626">*</span> ${E(q[0])}<small>${E(q[1])}</small></div><div class="ks-yn"><label><input type="radio" name="ks-q${i}" value="Y"${a.v==='Y'?' checked':''}><span>是 YES</span></label><label><input type="radio" name="ks-q${i}" value="N"${a.v==='N'?' checked':''}><span>否 NO</span></label></div><input class="ks-note" id="ks-n${i}" placeholder="请说明 Please explain（可选 optional）" value="${E(a.note||'')}"></div>`;}).join('')}
+    ${F.goals?`<div class="ks-q" id="ks-qg"><div class="ks-qt"><b>${F.q.length+1}.</b> <span style="color:#dc2626">*</span> ${E(F.goals.cn)}<small>${E(F.goals.en)}</small></div><div class="ks-goals">${F.goals.opts.map(o=>`<label><input type="checkbox" class="ks-g" value="${E(o)}"${(r.goals||[]).includes(o)?' checked':''}> ${E(o)}</label>`).join('')}<label>其他 Other: <input id="ks-gother" value="${E(r.goalOther||'')}" style="width:160px;padding:6px"></label></div></div>`:''}
+    <div class="ks-mut" style="margin-top:12px">您填写的资料仅供本店咨询使用。Your information is used for consultation purposes only.</div>
+    <div class="ks-err" id="ks-err"></div>
+    <div class="ks-bar"><button class="btn" id="ks-submit" type="button">提交 Submit</button><button class="sm" id="ks-back" type="button">‹ 返回 Back</button></div></div>`;
+    $('ks-back').onclick=()=>{ksSt=null;ksShow('pick');};$('ks-submit').onclick=ksSubmit;}
+  else if(v==='thanks'){root.innerHTML=ksTop()+`<div class="ks-card ks-thanks"><div class="i">✅</div><h2>谢谢您！Thank you!</h2><div class="ks-mut">您的资料已提交，请通知我们的工作人员。<br>Your form has been submitted. Please let our staff know.</div></div>`;ksTimer=setTimeout(()=>{ksSt=null;ksType=null;ksShow('pick');},6000);}
+  const ex=$('ks-exit');if(ex)ex.onclick=ksAskExit;}
+function ksLink(r){const dg=x=>String(x||'').replace(/\D/g,''),pd=dg(r.phone),nm=(r.name||'').toLowerCase();   // 自动连接 Customers：先按电话，再按姓名；都没有就新建
+  let m=pd.length>=7?S.customers.find(c=>dg(c.phone)===pd):null;
+  if(!m){const byN=S.customers.find(c=>!c.walkin&&(c.name||'').toLowerCase()===nm);if(byN&&!dg(byN.phone)){byN.phone=r.phone;m=byN;}}
+  if(!m){const taken=S.customers.some(c=>(c.name||'').toLowerCase()===nm);m={id:uid(),created:today(),name:taken?r.name+' ('+pd.slice(-4)+')':r.name,phone:r.phone,email:'',address:'',dob:'',notes:''};S.customers.push(m);try{custAcct(m.id);}catch(e){}}
+  r.custId=m.id;}
+function ksBackfill(){let n=0;cfL().forEach(r=>{if(r.src==='customer'&&(!r.custId||!S.customers.some(c=>c.id===r.custId))&&r.name){ksLink(r);n++;}});if(n){save();try{renderAll();}catch(e){}}}
+function ksSubmit(){const g=i=>$(i)?$(i).value.trim():'',err=t=>{$('ks-err').textContent=t;};
+  const r=cfBlank(ksType);r.name=g('ks-name');r.phone=g('ks-phone');r.gender=$('ks-gender').value;r.age=g('ks-age');r.kids=g('ks-kids');
+  document.querySelectorAll('.miss').forEach(x=>x.classList.remove('miss'));const miss=[];
+  [['ks-name',r.name],['ks-phone',r.phone],['ks-gender',r.gender],['ks-age',r.age],['ks-kids',r.kids]].forEach(([id,v])=>{if(!v){$(id).classList.add('miss');miss.push($(id));}});
+  r.ans={};CF[ksType].q.forEach((q,i)=>{const c=document.querySelector(`input[name="ks-q${i}"]:checked`);r.ans['q'+i]={v:c?c.value:'',note:g('ks-n'+i)};if(!c){$('ks-qq'+i).classList.add('miss');miss.push($('ks-qq'+i));}});
+  r.goals=[...document.querySelectorAll('.ks-g:checked')].map(x=>x.value);r.goalOther=g('ks-gother');
+  if(CF[ksType].goals&&!r.goals.length&&!r.goalOther){$('ks-qg').classList.add('miss');miss.push($('ks-qg'));}
+  if(miss.length){err('还有 '+miss.length+' 项未填写，请完成红色标记的项目。'+' / '+miss.length+' required item(s) missing — please complete the highlighted fields.');miss[0].scrollIntoView({behavior:'smooth',block:'center'});return;}
+  r.id=uid();r.created=Date.now();r.src='customer';
+  ksLink(r);
+  cfL().push(r);save();try{renderAll();}catch(e){}ksSt=null;ksShow('thanks');}
+function ksAskExit(){const root=$('ks-root'),box=document.createElement('div');box.id='ks-xm';box.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10001';
+  const needPw=usersOn()&&curUser();
+  box.innerHTML=`<div class="ks-card" style="width:min(360px,100%)"><h2 style="font-size:18px">🔒 Staff only 员工专用</h2><div class="ks-mut" style="margin-bottom:10px">${needPw?'输入您的登录密码以退出顾客模式。Enter your password to exit customer mode.':'退出顾客模式？Exit customer mode?'}</div>${needPw?'<input id="ks-pw" type="password" autocomplete="current-password" style="padding:12px;font-size:16px">':''}<div class="ks-err" id="ks-xerr"></div><div class="ks-bar" style="margin-top:8px"><button class="btn" id="ks-xok" type="button" style="padding:10px 20px;font-size:15px">Exit 退出</button><button class="sm" id="ks-xno" type="button">Cancel</button></div></div>`;
+  document.body.appendChild(box);if(needPw)setTimeout(()=>$('ks-pw').focus(),50);
+  $('ks-xno').onclick=()=>box.remove();
+  const go=async()=>{if(needPw){const r=await userCheck(curUser(),$('ks-pw').value);if(r==='nosubtle'){$('ks-xerr').textContent='This browser cannot verify the password.';return;}if(r!==true){$('ks-xerr').textContent='密码错误 Incorrect password.';$('ks-pw').value='';return;}}box.remove();ksExit();};
+  $('ks-xok').onclick=go;if(needPw)$('ks-pw').addEventListener('keydown',e=>{if(e.key==='Enter')go();});}
+function ksExit(){clearTimeout(ksTimer);try{sessionStorage.removeItem(KS_FLAG);}catch(e){}document.body.classList.remove('kiosk-on');ksSt=null;ksType=null;$('ks-root').innerHTML='';ksBackfill();try{renderAll();}catch(e){}switchTab('consult');window.scrollTo(0,0);}
+const cfOf=id=>cfL().filter(r=>r.custId===id).sort((a,b)=>(b.date+String(b.created||0)).localeCompare(a.date+String(a.created||0)));
+function pfCfPane(c){const L=cfOf(c.id);
+  return `<div class="ap-head"><h2 class="pf-t" style="margin:0">Consultation forms</h2></div><div class="dash-muted" style="margin:4px 0 10px">New customer consultation forms filled in for ${esc(c.name)}.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px">${Object.keys(CF).map(k=>`<button class="sm cl-pill" type="button" onclick="pfCfNew('${c.id}','${k}')">+ ${CF[k].ic} ${esc(CF[k].name)}</button>`).join('')}</div>
+  <div class="tw"><table><thead><tr><th>Date</th><th>Form</th><th></th></tr></thead><tbody>${L.map(r=>`<tr><td>${dmy(r.date)}</td><td>${CF[r.type]?CF[r.type].ic+' '+esc(CF[r.type].name):esc(r.type)}</td><td class="r" style="white-space:nowrap"><button class="sm" type="button" onclick="pfCfGo('${r.id}','v')">View</button> <button class="sm" type="button" onclick="pfCfGo('${r.id}','e')">Edit</button> <button class="sm del" type="button" onclick="cfDel('${r.id}')">Delete</button></td></tr>`).join('')||empty(3)}</tbody></table></div>`;}
+window.pfCfNew=(cid,type)=>{const c=S.customers.find(x=>x.id===cid);if(!c)return;const r=cfBlank(type);r.custId=c.id;r.name=c.name||'';r.phone=c.phone||'';r.age=cfAge(c.dob);closeCust();switchTab('consult');cfOpen(r);};
+window.pfCfGo=(id,m)=>{closeCust();switchTab('consult');if(m==='v')cfView(id);else cfEditId(id);};
 function renderKpis(){dashRender();}
 function dashInit(){
   const range=$('dash-range');if(!range)return;const now=today();$('dash-from').value=now.slice(0,7)+'-01';$('dash-to').value=now;
@@ -2156,6 +2337,7 @@ function renderCustDetail() {
     <nav class="pf-mid"><button data-t="details" onclick="pfTabGo('details')">Details</button>
       <button data-t="appt" onclick="pfTabGo('appt')">Appointments${apAll.length ? `<i>${apAll.length}</i>` : ''}</button>
       <button data-t="sales" onclick="pfTabGo('sales')">Sales${invs.length ? `<i>${invs.length}</i>` : ''}</button>
+      <button data-t="cf" onclick="pfTabGo('cf')">Consultation forms${cfOf(c.id).length ? `<i>${cfOf(c.id).length}</i>` : ''}</button>
       <button data-t="info" onclick="pfTabGo('info')">Customer details</button>
       <button data-t="pkg" onclick="pfTabGo('pkg')">Items${itemsOf(c).n ? `<i>${itemsOf(c).n}</i>` : ''}</button>
       <button data-t="rec" onclick="pfTabGo('rec')">Records<span class="pf-car">▾</span></button>
@@ -2168,7 +2350,7 @@ function renderCustDetail() {
         <div class="pf-sec"><h3>Summary</h3></div>
         <div class="pf-box"><small>Total sales</small><b>${fmt(ck.billed)}</b></div>
         <div class="pf-tiles">${tile('Appointments', apAll.length)}${tile('Completed', apN('Completed'))}${tile('Cancelled', apN('Cancelled'))}${tile('No-show', apN('No-show'))}${tile('Outstanding (A/R)', fmt(ck.out), ck.od ? 'neg' : '')}${tile('Sessions left', left)}${tile('Last visit', last ? dmy(last) : '-')}${tile('Next appointment', nxt ? dmy(nxt.date) + ' ' + nxt.time : '-')}</div></div>
-      <div class="pf-pane" data-p="appt"></div><div class="pf-pane" data-p="sales"></div>
+      <div class="pf-pane" data-p="appt"></div><div class="pf-pane" data-p="sales"></div><div class="pf-pane" data-p="cf">${pfCfPane(c)}</div>
       ${infoPane(c)}
       <div class="pf-pane" data-p="pkg"></div><div class="pf-pane" data-p="rec"></div><div class="pf-pane" data-p="wallet"></div></section>`;
   [['pf-appt', 'appt'], ['pf-inv', 'sales'], ['pf-pkg', 'pkg'], ['pf-service', 'rec'], ['pf-hist', 'rec'], ['pf-rpt', 'rec'], ['pf-wallet', 'wallet']].forEach(([id, t]) => { const n = document.getElementById(id); if (n) shell.querySelector(`[data-p="${t}"]`).appendChild(n); });
@@ -3626,7 +3808,7 @@ window.confirm = m => {
   dlgAsk(msg, () => { cfPass = true; try { r && r(); } finally { cfPass = false; } }, lbl, !soft);
   return false;
 };
-['delEntry', 'delPayment', 'delInvoice', 'delCust', 'delProd', 'delVisit', 'voidTopup', 'delTopup', 'apDel', 'blkDel', 'coaDelAcct', 'coaDelCat', 'smCatDel'].forEach(n => { const f = window[n]; window[n] = (...a) => { cfRetry = () => f(...a); return f(...a); }; });
+['delEntry', 'delPayment', 'delInvoice', 'delCust', 'delProd', 'delVisit', 'voidTopup', 'delTopup', 'apDel', 'blkDel', 'coaDelAcct', 'coaDelCat', 'smCatDel', 'tmDel', 'cfDel'].forEach(n => { const f = window[n]; window[n] = (...a) => { cfRetry = () => f(...a); return f(...a); }; });
 { const f = $('ap-save').onclick; $('ap-save').onclick = () => { cfRetry = () => f(); return f(); }; }
 
 /* ===== 页面初始化 ===== */
@@ -3807,8 +3989,8 @@ function renderJv() {
     return `<tr><td>${dmy(v.date)}</td><td><b>${esc(v.no)}</b></td><td>${esc(v.desc || '')}</td><td>${ls.map(j => `<div style="font-size:12px">${j.dr ? 'Dr' : 'Cr'} ${esc(acl(j.acct))} · ${fmt(j.dr || j.cr)}</div>`).join('')}</td><td class="r">${fmt(t)}</td><td style="white-space:nowrap"><button class="sm" onclick="jvEditId('${v.id}')">Edit</button> <button class="sm del" onclick="jvDelId('${v.id}')">Delete</button></td></tr>`; }).join('') || empty(6);
 }
 
-function renderAll() { coaEnsure(); renderBrand(); renderKpis(); renderEntries(); renderInvoices(); fillCustSel(); renderCustomers(); renderCustDetail(); renderReport(); renderInventory(); renderSchedule(); try { renderAppts(); renderDss(); renderTeam(); renderRoster(); } catch (e) {} renderAR(); renderPL(); renderBS(); renderRpt(); renderJv(); renderAccounts(); renderCoa(); renderOb(); renderSettings(); renderUsers(); applyAccess(); }
-const TABS = ['dashboard', 'ledger', 'jv', 'dss', 'appts', 'invoices', 'payments', 'schedule', 'customers', 'team', 'roster', 'inventory', 'ar', 'rpt', 'coa', 'settings', 'users'];
+function renderAll() { coaEnsure(); renderBrand(); renderKpis(); renderEntries(); renderInvoices(); fillCustSel(); renderCustomers(); renderCustDetail(); renderReport(); renderInventory(); renderSchedule(); try { renderAppts(); renderDss(); renderTeam(); renderRoster(); renderConsult(); } catch (e) {} renderAR(); renderPL(); renderBS(); renderRpt(); renderJv(); renderAccounts(); renderCoa(); renderOb(); renderSettings(); renderUsers(); applyAccess(); }
+const TABS = ['dashboard', 'ledger', 'jv', 'dss', 'appts', 'invoices', 'payments', 'schedule', 'customers', 'consult', 'team', 'roster', 'inventory', 'ar', 'rpt', 'coa', 'settings', 'users'];
 function switchTab(t) { t = accessTab(t); document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); TABS.forEach(k => $('t-' + k).classList.toggle('hide', k !== t));
   const tb = document.querySelector('.tabs button[data-tab="' + t + '"]'); $('page-title').textContent = t === 'dashboard' ? 'Dashboard Overview' : (tb ? tb.textContent : ''); document.body.classList.remove('nav-open');
   if (t === 'dashboard' && typeof dashRender === 'function') { try { dashRender(); } catch (e) {} }
@@ -3816,6 +3998,7 @@ function switchTab(t) { t = accessTab(t); document.querySelectorAll('.tabs butto
   if (t === 'dss') { try { renderDss(); } catch (e) {} }
   if (t === 'settings') { try { stOpen(null); } catch (e) {} }
   if (t === 'rpt') { try { rpSub(rpCur); } catch (e) {} }
+  if (t === 'consult') { try { renderConsult(); } catch (e) {} }
   if (t === 'team') { try { renderTeam(); } catch (e) {} }
   if (t === 'roster') { try { renderRoster(); } catch (e) {} }
   sbSync(((document.querySelector('.tabs button[data-tab="' + t + '"]') || {}).dataset || {}).g); }
@@ -3830,12 +4013,12 @@ $('theme-btn').onclick = () => applyTheme(document.documentElement.getAttribute(
 themeLabel(document.documentElement.getAttribute('data-theme'));
 /* ===== User Maintenance：多用户登录 + 按模块授权。用户存放在 S.users（随备份 / 云端同步），登录状态只在当前浏览器分页有效 ===== */
 var memUid = null, editingUsr = null, alFails = 0, usrPermsBuilt = false, usrFirstState = null;
-const USR_PRESETS = { manager: ['dashboard', 'ledger', 'jv', 'dss', 'appts', 'invoices', 'payments', 'schedule', 'customers', 'team', 'roster', 'inventory', 'ar', 'rpt'], staff: ['dashboard', 'dss', 'appts', 'invoices', 'payments', 'schedule', 'customers', 'inventory'] };
+const USR_PRESETS = { manager: ['dashboard', 'ledger', 'jv', 'dss', 'appts', 'invoices', 'payments', 'schedule', 'customers', 'consult', 'team', 'roster', 'inventory', 'ar', 'rpt'], staff: ['dashboard', 'dss', 'appts', 'invoices', 'payments', 'schedule', 'customers', 'consult', 'inventory'] };
 function getSid() { try { return sessionStorage.getItem('mb_uid'); } catch (e) { return memUid; } }
 function setSid(v) { memUid = v; try { v ? sessionStorage.setItem('mb_uid', v) : sessionStorage.removeItem('mb_uid'); } catch (e) {} }
 function usersOn() { return (S.users || []).some(u => u.active); }
 function curUser() { return usersOn() ? (S.users.find(u => u.id === getSid() && u.active) || null) : null; }
-function canTab(t) { if (!usersOn()) return true; const u = curUser(); if (!u) return false; const pm = u.perms || []; return u.role === 'admin' || (t !== 'users' && (pm.includes(t) || (t === 'dss' && pm.includes('invoices')) || (t === 'payments' && pm.includes('ar')) || (t === 'rpt' && (pm.includes('pl') || pm.includes('bs') || pm.includes('accounts'))))); }
+function canTab(t) { if (!usersOn()) return true; const u = curUser(); if (!u) return false; const pm = u.perms || []; return u.role === 'admin' || (t !== 'users' && (pm.includes(t) || (t === 'dss' && pm.includes('invoices')) || (t === 'payments' && pm.includes('ar')) || (t === 'consult' && pm.includes('customers')) || (t === 'rpt' && (pm.includes('pl') || pm.includes('bs') || pm.includes('accounts'))))); }
 function accessTab(t) { return canTab(t) ? t : (TABS.find(canTab) || 'dashboard'); }
 async function pwHash(pw, salt) {
   try { if (window.crypto && crypto.subtle) { const enc = new TextEncoder(), k = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']), b = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: 150000, hash: 'SHA-256' }, k, 256); return 'p1:' + [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } } catch (e) {}
@@ -3872,7 +4055,7 @@ function applyAccess() {
   $('hdr-user').classList.toggle('hide', !(on && u)); $('hdr-user').style.display = on && u ? 'flex' : ''; if (u) $('hdr-name').textContent = (u.name || u.loginId) + (u.role === 'admin' ? ' (Admin)' : '');
   const cur = document.querySelector('.tabs button.on'); if (cur && !canTab(cur.dataset.tab)) switchTab(accessTab('dashboard'));
 }
-$('hdr-out').onclick = () => { setSid(null); location.reload(); };
+$('hdr-out').onclick = () => { try { sessionStorage.removeItem('mb_kiosk'); } catch (e) {} setSid(null); location.reload(); };
 $('hdr-pw').onclick = () => { ['pm-cur', 'pm-new', 'pm-new2'].forEach(i => $(i).value = ''); $('pm-msg').textContent = ''; $('pw-modal').style.display = 'flex'; setTimeout(() => $('pm-cur').focus(), 50); };
 $('pm-cancel').onclick = () => { $('pw-modal').style.display = 'none'; };
 $('pm-save').onclick = async () => {
@@ -3973,6 +4156,8 @@ $('cloud-localmode').onclick = () => { try { localStorage.setItem(CLOUD_CFG_KEY,
 clLoad(); setInterval(() => { if (!$('t-settings').classList.contains('hide') && document.activeElement && !['cl-url', 'cl-key', 'cl-on'].includes(document.activeElement.id)) clStatus(); }, 1500);
 if (CLOUD_ENABLED) initCloud().catch(e=>{console.error(e); $('cloud-auth-msg').textContent='初始化失败：'+e.message;});
 else { $('cloud-gate').style.display = 'none'; $('cloud-toolbar').style.display = 'none'; migrateTopups(); migrateOR(); migrateKO(); migrateCustAcct(); loadCompanyForm(); fillAccts(); addRow(); renderAll(); onProfileHash(); }   // 本机模式：直接用 localStorage 里的资料
+try { ksBackfill(); } catch (e) {}
+if (ksOn()) { document.body.classList.add('kiosk-on'); ksShow(ksType ? 'form' : 'pick'); }   // 刷新页面后仍停留在顾客模式
 </script>
 </body>
 </html>
