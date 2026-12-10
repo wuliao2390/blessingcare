@@ -2211,9 +2211,15 @@ function phSrc(s) { if (!s || s.indexOf('srv:') !== 0) return s; const c = phCfg
 window.phErr = im => { const r = im.dataset.s; if (r && !im.dataset.t) { im.dataset.t = '1'; im.src = phSrc(r); return; }      // 缩略图没有 → 改读原图
   im.onerror = null; im.src = PH_NONE; im.title = 'Photo unavailable – is Tailscale on and the photo server running?'; };
 function phThumb(s) { return s && s.indexOf('srv:') === 0 ? phSrc(s.replace(/(\.[a-z]+)$/, '_t.jpg')) : s; }
-async function phPost(c, blob, forName) {
-  const r = await fetch(c.url + '/upload?k=' + encodeURIComponent(c.key) + (forName ? '&for=' + encodeURIComponent(forName) : ''), { method: 'POST', headers: { 'Content-Type': blob.type || 'image/jpeg' }, body: blob });
-  if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (!j.name) throw new Error('no name'); return j.name;
+let phProg = null;   // 上传进度回调：(已传字节, 总字节, 是否缩略图)
+function phPost(c, blob, forName) {
+  return new Promise((res, rej) => { const x = new XMLHttpRequest();
+    x.open('POST', c.url + '/upload?k=' + encodeURIComponent(c.key) + (forName ? '&for=' + encodeURIComponent(forName) : ''));
+    x.setRequestHeader('Content-Type', blob.type || 'image/jpeg');
+    x.upload.onprogress = e => { if (phProg && e.lengthComputable) phProg(e.loaded, e.total, !!forName); };
+    x.onerror = () => rej(new Error('network')); x.ontimeout = () => rej(new Error('timeout'));
+    x.onload = () => { if (x.status < 200 || x.status >= 300) return rej(new Error('HTTP ' + x.status)); try { const j = JSON.parse(x.responseText); if (!j.name) throw new Error('no name'); res(j.name); } catch (e) { rej(e); } };
+    x.send(blob); });
 }
 async function phUpload(dataUrl) {                     // 旧照片搬家用：成功返回 "srv:文件名"，失败原样返回
   const c = phCfg(); if (!c) return dataUrl;
@@ -2293,14 +2299,28 @@ function phCompress(f) {                               // 没有照片服务器�
       const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, cv.width, cv.height); res(cv.toDataURL('image/jpeg', 0.7)); }; img.src = rd.result; };
     rd.readAsDataURL(f); });
 }
+/* ===== 照片上传进度条 ===== */
+(function () { const st = document.createElement('style'); st.textContent = '#up-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(440px,92vw);background:var(--card,#fff);color:var(--tx,#111);border:1px solid var(--bd,#ddd);border-radius:14px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:10050;font-size:14px;display:none}#up-bar .t{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}#up-bar .tr{height:10px;border-radius:999px;background:var(--bd,#e5e7eb);overflow:hidden}#up-bar .fl{height:100%;width:0;background:var(--pri,#2563eb);border-radius:999px;transition:width .15s}#up-bar.ok .fl{background:#16a34a}'; document.head.appendChild(st); })();
+let upTimer = null;
+function upShow(txt, pct, ok) { let b = $('up-bar'); if (!b) { b = document.createElement('div'); b.id = 'up-bar'; b.innerHTML = '<div class="t"><span id="up-t"></span><b id="up-p"></b></div><div class="tr"><div class="fl" id="up-f"></div></div>'; document.body.appendChild(b); }
+  clearTimeout(upTimer); b.style.display = 'block'; b.classList.toggle('ok', !!ok); pct = Math.max(0, Math.min(100, Math.round(pct))); $('up-t').textContent = txt; $('up-p').textContent = pct + '%'; $('up-f').style.width = pct + '%'; }
+function upHide(ms) { clearTimeout(upTimer); upTimer = setTimeout(() => { const b = $('up-bar'); if (b) b.style.display = 'none'; }, ms || 0); }
 function readPhotos(files, cb) {
-  const useSrv = !!phCfg();
+  const useSrv = !!phCfg(), L = [...files].filter(f => /^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name)), n = L.length;
+  if (!n) return cb([]);
   (async () => {
     const out = []; let bad = 0;
-    for (const f of [...files].filter(f => /^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name))) {
-      const r = useSrv ? await phOriginal(f) : await phCompress(f);
-      if (!r) continue; if (useSrv && r.indexOf('data:') === 0) bad++; out.push(r);
-    }
+    try {
+      for (let i = 0; i < n; i++) {
+        const f = L[i], lab = (useSrv ? 'Uploading photo ' : 'Processing photo ') + (i + 1) + ' of ' + n + '…';
+        upShow(lab, (i / n) * 100);
+        phProg = useSrv ? (l, t, th) => upShow(lab, ((i + (th ? 0.9 + 0.1 * l / t : 0.9 * l / t)) / n) * 100) : null;
+        const r = useSrv ? await phOriginal(f) : await phCompress(f);
+        phProg = null; upShow(lab, ((i + 1) / n) * 100);
+        if (!r) continue; if (useSrv && r.indexOf('data:') === 0) bad++; out.push(r);
+      }
+      upShow(out.length === n ? '✓ ' + n + ' photo(s) uploaded' : '✓ ' + out.length + ' of ' + n + ' photo(s) added', 100, true); upHide(1400);
+    } catch (e) { upHide(0); } finally { phProg = null; }
     if (bad) alert('Could not reach your photo server — ' + bad + ' photo(s) were kept in the browser (reduced size) for now. Use “Move existing photos to my computer” in Settings later.');
     cb(out);
   })();
