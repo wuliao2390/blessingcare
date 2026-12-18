@@ -412,7 +412,7 @@ html[data-theme="dark"] .cal-add{background:#e5e7eb;color:#111}
 <body>
 <style>
 .tabs button.hide{display:none!important}
-#cloud-gate{position:fixed;inset:0;z-index:9999;background:#0f172a;display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,sans-serif}
+#up-box{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);width:min(92vw,420px);background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 36px rgba(0,0,0,.28);padding:12px 16px 10px;z-index:130;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}#up-box.on{opacity:1;transform:translate(-50%,0)}#up-box .up-r{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:8px}#up-box .up-t{height:8px;border-radius:99px;background:var(--hov);overflow:hidden}#up-f{height:100%;width:0;background:#2563eb;border-radius:99px;transition:width .15s}#up-box.ok #up-f{background:#16a34a}#up-box.err #up-f{background:#dc2626}#up-s{display:block;margin-top:6px;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:15px}#cloud-gate{position:fixed;inset:0;z-index:9999;background:#0f172a;display:flex;align-items:center;justify-content:center;padding:18px;font-family:system-ui,sans-serif}
 #cloud-box{width:min(520px,100%);max-height:92vh;overflow:auto;background:var(--card);color:var(--tx);border-radius:16px;padding:22px;box-shadow:0 20px 60px #0004}
 #cloud-box h2{font-size:20px;margin:0 0 8px}#cloud-box p{color:#64748b;margin:8px 0 14px}#cloud-box input{margin:5px 0 12px}#cloud-box button{margin:4px 6px 4px 0}#cloud-status{font-size:12px;color:#64748b;margin-left:8px}
 #cloud-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;margin:0 0 12px;background:var(--sel);border:1px solid var(--bd);border-radius:10px;font-size:12px}
@@ -1893,23 +1893,34 @@ function renderBS() { $('bs-body').innerHTML = bsHtml($('bs-date').value, LV('bs
 
 /* ===== 设置：公司资料 / Logo / 自定义科目 / 备份 ===== */
 const COF = ['remindTpl', 'cc', 'fax', 'tin', 'msic', 'taxCode', 'payee', 'layout', 'footer2', 'name', 'regNo', 'taxId', 'address', 'phone', 'email', 'website', 'bank', 'notes', 'taxName', 'taxRate'];
+/* ===== 图片上传进度条：读取 / 压缩 / 上传到照片服务器 都会显示百分比（多张照片显示 第几张 / 共几张） ===== */
+const UP = {
+  el: null, total: 1, i: 0, lo: 0, hi: 1, frac: 0, on: false, t: null, label: '', note: '',
+  ui() { if (!this.el) { const d = document.createElement('div'); d.id = 'up-box'; d.setAttribute('role', 'status'); d.innerHTML = '<div class="up-r"><b id="up-l"></b><span id="up-p"></span></div><div class="up-t"><div id="up-f"></div></div><small id="up-s"></small>'; document.body.appendChild(d); this.el = d; } return this.el; },
+  start(label, total, note) { clearTimeout(this.t); this.total = Math.max(1, total || 1); this.i = 0; this.lo = 0; this.hi = 1; this.frac = 0; this.on = true; this.label = label; this.note = note || ''; this.ui().className = 'on'; this.draw(); },
+  range(lo, hi) { this.lo = lo; this.hi = hi; },
+  sub(x) { if (!this.on) return; this.frac = this.lo + (this.hi - this.lo) * Math.max(0, Math.min(1, x || 0)); this.draw(); },
+  next(note) { if (!this.on) return; this.i++; this.frac = 0; this.lo = 0; this.hi = 1; if (note !== undefined) this.note = note; this.draw(); },
+  draw() { const pct = Math.min(100, Math.round((this.i + this.frac) / this.total * 100)); $('up-l').textContent = this.label + (this.total > 1 ? ' (' + Math.min(this.i + 1, this.total) + '/' + this.total + ')' : ''); $('up-p').textContent = pct + '%'; $('up-f').style.width = pct + '%'; $('up-s').textContent = this.note; },
+  finish(msg, ok = true) { if (!this.el) return; this.on = false; const e = this.ui(); e.className = 'on ' + (ok ? 'ok' : 'err'); if (ok) { $('up-f').style.width = '100%'; $('up-p').textContent = '100%'; } else $('up-p').textContent = '✕'; $('up-s').textContent = msg || ''; clearTimeout(this.t); this.t = setTimeout(() => { e.className = ''; }, ok ? 1700 : 4000); }
+};
 function loadCompanyForm() { COF.forEach(k => $('c-' + k).value = S.co[k] ?? ''); }
 $('c-save').onclick = () => { COF.forEach(k => S.co[k] = k === 'taxRate' ? (parseFloat($('c-' + k).value) || 0) : $('c-' + k).value.trim()); save(); $('i-tax').value = S.co.taxRate; renderAll(); alert('Company details saved.'); };
 $('c-logo').onchange = e => {
-  const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
+  const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); UP.start('Uploading logo', 1, f.name); rd.onprogress = ev => ev.lengthComputable && UP.sub(ev.loaded / ev.total * .6); rd.onerror = () => UP.finish('Could not read the file', false);
   rd.onload = () => { const img = new Image(); img.onload = () => {            // 缩小 Logo，节省 localStorage 空间
     const k = Math.min(1, 300 / img.width, 120 / img.height), c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k;
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); S.co.logo = c.toDataURL('image/png'); save(); renderAll(); }; img.src = rd.result; };
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); S.co.logo = c.toDataURL('image/png'); UP.sub(.95); save(); renderAll(); UP.finish('Logo updated'); }; img.onerror = () => UP.finish('That file is not a valid image', false); UP.sub(.7); img.src = rd.result; };
   rd.readAsDataURL(f);
 };
 // 上传收款二维码：缩放到最长边 400px、白底，保证扫码清晰且不占用太多 localStorage
 $('qr-file').onchange = e => {
-  const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
+  const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); UP.start('Uploading QR image', 1, f.name); rd.onprogress = ev => ev.lengthComputable && UP.sub(ev.loaded / ev.total * .6); rd.onerror = () => UP.finish('Could not read the file', false);
   rd.onload = () => { const img = new Image(); img.onload = () => {
     const k = Math.min(1, 400 / img.width, 400 / img.height), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
     const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
     S.co.qrs.push({ id: uid(), label: $('qr-label').value.trim() || 'Payment QR', img: c.toDataURL('image/png') });
-    $('qr-label').value = ''; e.target.value = ''; save(); renderAll(); }; img.src = rd.result; };
+    $('qr-label').value = ''; e.target.value = ''; UP.sub(.95); save(); renderAll(); UP.finish('QR image added'); }; img.onerror = () => UP.finish('That file is not a valid image', false); UP.sub(.7); img.src = rd.result; };
   rd.readAsDataURL(f);
 };
 window.delQr = id => { S.co.qrs = S.co.qrs.filter(q => q.id !== id); save(); renderAll(); };
@@ -2222,9 +2233,13 @@ function phSrc(s) { if (!s || s.indexOf('srv:') !== 0) return s; const c = phCfg
 window.phErr = im => { const r = im.dataset.s; if (r && !im.dataset.t) { im.dataset.t = '1'; im.src = phSrc(r); return; }      // 缩略图没有 → 改读原图
   im.onerror = null; im.src = PH_NONE; im.title = 'Photo unavailable – is Tailscale on and the photo server running?'; };
 function phThumb(s) { return s && s.indexOf('srv:') === 0 ? phSrc(s.replace(/(\.[a-z]+)$/, '_t.jpg')) : s; }
-async function phPost(c, blob, forName) {
-  const r = await fetch(c.url + '/upload?k=' + encodeURIComponent(c.key) + (forName ? '&for=' + encodeURIComponent(forName) : ''), { method: 'POST', headers: { 'Content-Type': blob.type || 'image/jpeg' }, body: blob });
-  if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (!j.name) throw new Error('no name'); return j.name;
+function phPost(c, blob, forName) {                    // 用 XMLHttpRequest，才能拿到真正的上传进度
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest(); x.open('POST', c.url + '/upload?k=' + encodeURIComponent(c.key) + (forName ? '&for=' + encodeURIComponent(forName) : '')); x.setRequestHeader('Content-Type', blob.type || 'image/jpeg');
+    x.upload.onprogress = ev => { if (ev.lengthComputable) UP.sub(ev.loaded / ev.total); };
+    x.onload = () => { if (x.status < 200 || x.status >= 300) return rej(new Error('HTTP ' + x.status)); try { const j = JSON.parse(x.responseText); if (!j.name) throw 0; UP.sub(1); res(j.name); } catch (e) { rej(new Error('no name')); } };
+    x.onerror = () => rej(new Error('network')); x.ontimeout = () => rej(new Error('timeout')); x.send(blob);
+  });
 }
 async function phUpload(dataUrl) {                     // 旧照片搬家用：成功返回 "srv:文件名"，失败原样返回
   const c = phCfg(); if (!c) return dataUrl;
@@ -2239,9 +2254,9 @@ function phDraw2(blob, max, q) {                       // 把图片按最长边 
 async function phOriginal(f) {                         // 保留原图质量上传（jpg / png / webp 原文件直传；HEIC 等转成原尺寸高质量 JPEG），另存一张缩略图
   const c = phCfg();
   try {
-    const blob = /^image\/(jpeg|png|webp)$/.test(f.type) ? f : await phDraw2(f, 0, 0.95);
-    const name = await phPost(c, blob);
-    try { await phPost(c, await phDraw2(blob, 480, 0.8), name); } catch (e) {}
+    UP.range(0, .15); const blob = /^image\/(jpeg|png|webp)$/.test(f.type) ? f : await phDraw2(f, 0, 0.95); UP.sub(1);
+    UP.range(.15, .85); const name = await phPost(c, blob);
+    UP.range(.85, 1); try { await phPost(c, await phDraw2(blob, 480, 0.8), name); } catch (e) {}
     return 'srv:' + name;
   } catch (e) { return phCompress(f); }
 }
@@ -2290,28 +2305,31 @@ $('ph-test').onclick = async () => {
 $('ph-off').onclick = () => { localStorage.removeItem(PH_KEY); $('ph-url').value = ''; $('ph-key').value = ''; phMsg('Turned off on this device. New photos will be saved in the browser again.', true); renderAll(); };
 $('ph-mig').onclick = async () => {
   const c = phCfg(); if (!c) return phMsg('Save the address and password first.', false);
-  let n = 0, f = 0; phMsg('Moving photos…', true);
-  for (const v of S.visits) for (let i = 0; i < (v.photos || []).length; i++) { const p = v.photos[i]; if (p.indexOf('data:') === 0) { const r = await phUpload(p); if (r.indexOf('srv:') === 0) { v.photos[i] = r; n++; } else f++; } }
+  let n = 0, f = 0; phMsg('Moving photos…', true); const todo = S.visits.reduce((t, v) => t + (v.photos || []).filter(p => p.indexOf('data:') === 0).length, 0); if (todo) UP.start('Moving photos to your computer', todo);
+  for (const v of S.visits) for (let i = 0; i < (v.photos || []).length; i++) { const p = v.photos[i]; if (p.indexOf('data:') === 0) { UP.range(0, 1); const r = await phUpload(p); UP.next(); if (r.indexOf('srv:') === 0) { v.photos[i] = r; n++; } else f++; } }
+  if (todo) UP.finish(n + ' moved' + (f ? ', ' + f + ' failed' : ''), !f);
   if (n) { save(); renderAll(); } phMsg(n + ' photo(s) moved to your computer' + (f ? ', ' + f + ' failed (try again)' : '') + '.', !f);
 };
 (function () { const c = phCfg(); if (c) { $('ph-url').value = c.url; $('ph-key').value = c.key; } })();
 
 function phCompress(f) {                               // 没有照片服务器时：缩小并压缩，节省浏览器空间
   return new Promise(res => {
-    const rd = new FileReader(); rd.onerror = () => res(null);
-    rd.onload = () => { const img = new Image(); img.onerror = () => res(null); img.onload = () => {
+    const rd = new FileReader(); rd.onerror = () => res(null); UP.range(0, 1); rd.onprogress = ev => ev.lengthComputable && UP.sub(ev.loaded / ev.total * .6);
+    rd.onload = () => { UP.sub(.65); const img = new Image(); img.onerror = () => res(null); img.onload = () => { UP.sub(.9);
       const k = Math.min(1, 720 / Math.max(img.width, img.height)), cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
       const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, cv.width, cv.height); res(cv.toDataURL('image/jpeg', 0.7)); }; img.src = rd.result; };
     rd.readAsDataURL(f); });
 }
 function readPhotos(files, cb) {
-  const useSrv = !!phCfg();
+  const useSrv = !!phCfg(), L = [...files].filter(f => /^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name));
   (async () => {
-    const out = []; let bad = 0;
-    for (const f of [...files].filter(f => /^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name))) {
+    const out = []; let bad = 0; if (L.length) UP.start(useSrv ? 'Uploading photos' : 'Processing photos', L.length, L[0].name);
+    for (const f of L) {
+      UP.range(0, 1); UP.note = f.name + ' · ' + (f.size / 1048576).toFixed(1) + ' MB';
       const r = useSrv ? await phOriginal(f) : await phCompress(f);
-      if (!r) continue; if (useSrv && r.indexOf('data:') === 0) bad++; out.push(r);
+      UP.next(); if (!r) continue; if (useSrv && r.indexOf('data:') === 0) bad++; out.push(r);
     }
+    if (L.length) UP.finish(out.length + ' of ' + L.length + ' photo' + (L.length === 1 ? '' : 's') + (useSrv && !bad ? ' uploaded' : ' added'), out.length > 0);
     if (bad) alert('Could not reach your photo server — ' + bad + ' photo(s) were kept in the browser (reduced size) for now. Use “Move existing photos to my computer” in Settings later.');
     cb(out);
   })();
