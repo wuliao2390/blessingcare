@@ -467,7 +467,7 @@ body.kiosk-on #kiosk{display:block}
 <div id="sb-back"></div>
 <header><div style="display:flex;align-items:center;gap:12px"><button class="sm" id="nav-btn" type="button" aria-label="Menu">☰</button><h1 id="page-title">Dashboard Overview</h1></div><div style="display:flex;gap:12px;align-items:center"><span id="hdr-user" class="hide" style="align-items:center;gap:6px"><small style="color:#6b7280">👤 <b id="hdr-name"></b></small><button class="sm" id="hdr-out" type="button" style="margin:0">Logout</button></span><small style="color:#6b7280">Currency: MYR (RM)</small><button class="sm" id="theme-btn" type="button" title="Switch dark / light mode" style="margin:0">🌙 Dark</button></div></header>
 <main>
-  <div class="tabs" id="sidebar"><div class="sb-brand"><h1 id="brand">📒 Micro Bookkeeping</h1></div><button data-tab="dashboard" data-ic="🏠" class="on">Dashboard</button><button data-tab="ledger" data-ic="📖">Ledger</button><button data-tab="jv" data-ic="📝">Journal Entry</button><div class="sb-grp" data-g="sales" data-ic="🛒" role="button" tabindex="0" title="Show / hide Sales menu">Sales</div><button data-tab="dss" data-ic="💹" data-g="sales" class="sb-sub">Daily Sales Summary</button><button data-tab="appts" data-ic="🗓️" data-g="sales" class="sb-sub">Appointments</button><button data-tab="invoices" data-ic="🧾" data-g="sales" class="sb-sub">Invoices</button><button data-tab="payments" data-ic="💳" data-g="sales" class="sb-sub">Payments</button><button data-tab="schedule" data-ic="📅">Schedule</button><button data-tab="customers" data-ic="👥">Customers</button><button data-tab="consult" data-ic="📝">Consultation Forms</button><div class="sb-grp" data-g="team" data-ic="🧑‍💼" role="button" tabindex="0" title="Show / hide Team menu">Team Management</div><button data-tab="team" data-g="team" data-ic="🪪" class="sb-sub">Team Members</button><button data-tab="roster" data-g="team" data-ic="⏰" class="sb-sub">Team Roster</button><button data-tab="inventory" data-ic="💆">Service Menu</button><button data-tab="ar" data-ic="⏳">Receivables (A/R)</button><button data-tab="rpt" data-ic="📊">Reports</button><button data-tab="coa" data-ic="🗂️">Account Maintenance</button><button data-tab="settings" data-ic="⚙️">Settings</button></div>
+  <div class="tabs" id="sidebar"><div class="sb-brand"><h1 id="brand">📒 Micro Bookkeeping</h1></div><button data-tab="dashboard" data-ic="🏠" class="on">Dashboard</button><button data-tab="ledger" data-ic="📖">Ledger</button><button data-tab="jv" data-ic="📝">Journal Entry</button><div class="sb-grp" data-g="sales" data-ic="🛒" role="button" tabindex="0" title="Show / hide Sales menu">Sales</div><button data-tab="dss" data-ic="💹" data-g="sales" class="sb-sub">Daily Sales Summary</button><button data-tab="appts" data-ic="🗓️" data-g="sales" class="sb-sub">Appointments</button><button data-tab="invoices" data-ic="🧾" data-g="sales" class="sb-sub">Invoices</button><button data-tab="payments" data-ic="💳" data-g="sales" class="sb-sub">Payments</button><button data-tab="schedule" data-ic="📅">Schedule</button><button data-tab="customers" data-ic="👥">Customers</button><button data-tab="consult" data-ic="📝">Consultation Forms</button><div class="sb-grp" data-g="team" data-ic="🧑‍💼" role="button" tabindex="0" title="Show / hide Team menu">Team Management</div><button data-tab="team" data-g="team" data-ic="🪪" class="sb-sub">Team Members</button><button data-tab="roster" data-g="team" data-ic="⏰" class="sb-sub">Team Roster</button><button data-tab="inventory" data-ic="💆">Service Menu</button><button data-tab="ar" data-ic="⏳">Receivables (A/R)</button><button data-tab="rpt" data-ic="📊">Reports</button><button data-tab="coa" data-ic="🗂️">Account Maintenance</button><button data-tab="settings" data-ic="⚙️">Settings</button><button data-tab="access" data-ic="🔑">Team Access</button></div>
 
   <!-- TAB: Dashboard -->
   <section id="t-dashboard">
@@ -848,6 +848,20 @@ body.kiosk-on #kiosk{display:block}
   </section>
   <!-- TAB: User Maintenance -->
   
+  <section id="t-access" class="hide">
+    <div class="card"><h2 style="margin-bottom:6px">Team Access — who can open what</h2>
+      <p style="color:var(--mut);margin:0 0 10px">Everyone signs in with their <b>own Supabase account</b> and works on <b>this same set of books</b>. You (the owner) decide which modules each person can open. Steps: ① run the setup SQL once (button below) · ② the staff member clicks <b>Create account</b> on the login page with their email · ③ add that email here and choose what they can open.</p>
+      <div class="grid"><div><label>Staff email</label><input id="ac-email" type="email" autocomplete="off" placeholder="staff@email.com"></div><div><label>Name</label><input id="ac-name" autocomplete="off"></div>
+        <div><label>Role</label><select id="ac-role"><option value="user">Staff (choose modules below)</option><option value="admin">Admin (all modules, no Team Access)</option></select></div>
+        <div><label>Status</label><select id="ac-act"><option value="1">Active</option><option value="0">Disabled</option></select></div></div>
+      <label style="margin-top:6px;display:block">Modules this person can open</label>
+      <div id="ac-perms" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 12px;margin:6px 0 10px"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><small style="color:var(--mut);align-self:center">Presets:</small><button class="sm" id="ac-p-mgr" type="button">Manager</button><button class="sm" id="ac-p-stf" type="button">Front desk</button><button class="sm" id="ac-p-thr" type="button">Therapist</button><button class="sm" id="ac-p-clr" type="button">Clear</button></div>
+      <div><button class="btn" id="ac-save" type="button">Save access</button> <button class="sm hide" id="ac-cancel" type="button" style="padding:9px 14px">Cancel edit</button></div><div id="ac-msg" style="margin-top:8px;min-height:18px"></div></div>
+    <div class="card"><h2 style="margin-bottom:10px">People with access</h2><div class="tw"><table><thead><tr><th>Email</th><th>Name</th><th>Role</th><th>Modules</th><th>Status</th><th></th></tr></thead><tbody id="ac-body"></tbody></table></div>
+      <small style="color:var(--mut);display:block;margin-top:8px">Changes apply the next time that person signs in or refreshes the page. Hiding modules is a screen-level control: it keeps staff out of menus they should not use, but anyone you let in can technically read the whole set of books, so only add people you trust.</small></div>
+    <div class="card"><h2 style="margin-bottom:6px">One-time Supabase setup</h2><p style="color:var(--mut);margin:0 0 8px">Needed once, so staff accounts are allowed to read and save the owner's books. Open Supabase › SQL Editor, paste, Run. Also keep <b>Authentication › Confirm email</b> turned on.</p><button class="btn" id="ac-sql-copy" type="button">Copy setup SQL</button> <button class="sm" id="ac-sql-show" type="button" style="padding:9px 14px">Show SQL</button><pre id="ac-sql" class="hide" style="white-space:pre-wrap;font-size:12px;background:var(--hov);padding:12px;border-radius:10px;margin-top:10px;max-height:320px;overflow:auto"></pre></div>
+  </section>
 </main>
 
 <!-- Invoice preview / print modal -->
@@ -918,7 +932,7 @@ function saveLocalSafetyCopy() { try { lsClean(); } catch (e) {} try { localStor
 function downloadJson(obj, name) { const a=document.createElement('a'), u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'})); a.href=u; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1500); }
 function showMigration() {
   const has = meaningfulData(S);
-  setGate(`<h2>☁️ 首次云端迁移</h2><p>这个 Supabase 账号目前没有 Micro Bookkeeping 云端资料。请选择首次资料来源。建议在<strong>资料最完整的电脑</strong>上执行上传。</p>
+  setGate(`<h2>☁️ 首次云端迁移</h2><p>这个 Supabase 账号目前没有 Micro Bookkeeping 云端资料。<b>如果你是员工，请不要在这里建立账套</b>——请先让管理员在 Team Access 加入你的邮箱（并执行过 SQL），再重新登录。如果你是管理员，请选择首次资料来源。建议在<strong>资料最完整的电脑</strong>上执行上传。</p>
   <p>本机检测到：${(S.invoices||[]).length} 张发票、${(S.entries||[]).length} 笔收支、${(S.customers||[]).length} 位客户。</p>
   <button class="btn" id="cloud-upload-local" ${has?'':'disabled'}>上传这台设备的现有资料</button>
   <button class="sm" id="cloud-start-empty">从空白账套开始</button><button class="sm" id="cloud-export-before">先下载本机备份</button>
@@ -930,12 +944,13 @@ function showMigration() {
 }
 async function firstCloudInsert(data) {
   try { cloudMsg('正在建立云端账套…'); migrateTopups(); migrateOR(); migrateKO(); migrateCustAcct(); saveLocalSafetyCopy();
+    cloudOwner=cloudUser.id; cloudRole='owner';
     const {data:row,error}=await cloudClient.from('bookkeeping_data').insert({user_id:cloudUser.id,data,revision:1,updated_at:new Date().toISOString()}).select('revision').single();
     if(error) throw error; S=Object.assign(fresh(),data); localSave(); cloudRevision=row.revision||1; cloudDirty=false; await activateCloud();
   } catch(e) { alert('首次迁移失败：'+e.message+'\n请确认已执行本文提供的 SQL，并且 RLS / Data API 权限已设置。'); cloudMsg('迁移失败',' #dc2626'); }
 }
 async function pullCloud({force=false}={}) {
-  const {data,error}=await cloudClient.from('bookkeeping_data').select('data,revision,updated_at').eq('user_id',cloudUser.id).maybeSingle();
+  const {data,error}=await cloudClient.from('bookkeeping_data').select('data,revision,updated_at').eq('user_id',cloudOwner).maybeSingle();
   if(error) throw error; if(!data) return false;
   if(cloudDirty && !force) { showConflict('云端已有新版本（revision '+data.revision+'），本机也有尚未同步的修改。'); return true; }
   saveLocalSafetyCopy(); cloudApplying=true; S=Object.assign(fresh(),data.data||{}); S.co=Object.assign(fresh().co,S.co); localSave(); /* 旧版本存到云端的资料可能缺少新字段，已补齐默认值 */ cloudRevision=data.revision||1; cloudDirty=false; cloudConflict=false; cloudApplying=false;
@@ -948,31 +963,39 @@ async function pushCloud() {
   if(!cloudReady || !cloudDirty || cloudBusy || cloudConflict) return; cloudBusy=true; const sentSeq=cloudChangeSeq;
   try {
     const next=cloudRevision+1;
-    const {data,error}=await cloudClient.from('bookkeeping_data').update({data:S,revision:next,updated_at:new Date().toISOString()}).eq('user_id',cloudUser.id).eq('revision',cloudRevision).select('revision').maybeSingle();
+    const {data,error}=await cloudClient.from('bookkeeping_data').update({data:S,revision:next,updated_at:new Date().toISOString()}).eq('user_id',cloudOwner).eq('revision',cloudRevision).select('revision').maybeSingle();
     if(error) throw error;
-    if(!data) { const {data:latest,error:er}=await cloudClient.from('bookkeeping_data').select('revision,updated_at').eq('user_id',cloudUser.id).maybeSingle(); if(er) throw er; showConflict('云端版本已从 '+cloudRevision+' 更新到 '+(latest?.revision ?? '?')+'。本机修改尚未上传。'); return; }
+    if(!data) { const {data:latest,error:er}=await cloudClient.from('bookkeeping_data').select('revision,updated_at').eq('user_id',cloudOwner).maybeSingle(); if(er) throw er; showConflict('云端版本已从 '+cloudRevision+' 更新到 '+(latest?.revision ?? '?')+'。本机修改尚未上传。'); return; }
     cloudRevision=data.revision; cloudDirty=(cloudChangeSeq!==sentSeq); cloudMsg(cloudDirty?'有新修改 · 继续同步':'云端同步完成 · '+new Date().toLocaleTimeString(),'#15803d'); if(cloudDirty) scheduleCloudSave();
   } catch(e) { cloudMsg('同步失败：'+e.message,'#dc2626'); }
   finally { cloudBusy=false; }
 }
 function subscribeCloud() {
   if(cloudChannel) cloudClient.removeChannel(cloudChannel);
-  cloudChannel=cloudClient.channel('bookkeeping-'+cloudUser.id).on('postgres_changes',{event:'*',schema:'public',table:'bookkeeping_data',filter:'user_id=eq.'+cloudUser.id},async payload=>{
+  cloudChannel=cloudClient.channel('bookkeeping-'+cloudOwner).on('postgres_changes',{event:'*',schema:'public',table:'bookkeeping_data',filter:'user_id=eq.'+cloudOwner},async payload=>{
     const rev=payload.new?.revision||0; if(rev<=cloudRevision || cloudBusy) return;
     if(cloudDirty) { showConflict('另一台设备已更新云端版本至 '+rev+'。本机有未同步修改。'); return; }
     try { await pullCloud(); } catch(e) { cloudMsg('接收云端更新失败：'+e.message,'#dc2626'); }
   }).subscribe();
 }
 async function activateCloud() {
-  cloudReady=true; cloudConflict=false; $('cloud-gate').style.display='none'; $('cloud-user-label').textContent=cloudUser.email||cloudUser.id; $('hdr-name').textContent=cloudUser.email||cloudUser.id; $('hdr-user').classList.remove('hide'); $('hdr-user').style.display='flex'; subscribeCloud();
+  cloudReady=true; cloudConflict=false; $('cloud-gate').style.display='none'; $('cloud-user-label').textContent=(cloudUser.email||cloudUser.id)+' · '+roleLabel(); $('hdr-name').textContent=(cloudUser.email||cloudUser.id)+' · '+roleLabel(); $('hdr-user').classList.remove('hide'); $('hdr-user').style.display='flex'; subscribeCloud();
   try { await pullCloud(); } catch(e) { cloudMsg('读取云端失败：'+e.message,'#dc2626'); }
+  applyAccess();
 }
 async function afterLogin(user) {
   cloudUser=user; $('cloud-user-label').textContent=user.email||user.id;
   try {
-    const {data,error}=await cloudClient.from('bookkeeping_data').select('data,revision,updated_at').eq('user_id',user.id).maybeSingle();
+    cloudOwner=user.id; cloudRole='owner'; cloudPerms=[]; cloudName='';
+    let mem=null;                                                       // 被管理员邀请的员工：数据属于管理员，权限来自 bookkeeping_members
+    try { const r=await cloudClient.from('bookkeeping_members').select('owner_id,role,perms,active,name').eq('member_email',(user.email||'').toLowerCase()).limit(1); if(!r.error && r.data && r.data.length) mem=r.data[0]; } catch(e) {}
+    if(mem) {
+      if(!mem.active) { setGate(`<h2>🚫 访问已停用</h2><p>管理员已停用这个账号（${esc(user.email||'')}）的访问权限。请联系管理员。</p><button class="sm" id="cloud-cancel-login">Logout</button>`); $('cloud-cancel-login').onclick=async()=>{await cloudClient.auth.signOut();location.reload();}; return; }
+      cloudOwner=mem.owner_id; cloudRole=mem.role==='admin'?'admin':'user'; cloudPerms=Array.isArray(mem.perms)?mem.perms:[]; cloudName=mem.name||'';
+    }
+    const {data,error}=await cloudClient.from('bookkeeping_data').select('data,revision,updated_at').eq('user_id',cloudOwner).maybeSingle();
     if(error) throw error;
-    if(!data) { showMigration(); return; }
+    if(!data) { if(mem) { setGate(`<h2>⚠️ 找不到账套</h2><p>管理员的云端资料还没有建立（或尚未执行 Team access 的 SQL）。请联系管理员。</p><button class="sm" id="cloud-cancel-login">Logout</button>`); $('cloud-cancel-login').onclick=async()=>{await cloudClient.auth.signOut();location.reload();}; return; } showMigration(); return; }
     await activateCloud();
   } catch(e) { alert('无法读取云端资料：'+e.message+'\n请检查 SQL、RLS 与 Data API 权限。'); cloudMsg('云端连接失败','#dc2626'); }
 }
@@ -993,7 +1016,7 @@ async function initCloud() {
   $('cloud-backup').onclick=()=>downloadJson(S,'Micro-Bookkeeping-backup-'+today()+'.json');
   $('cloud-logout').onclick=async()=>{ if(cloudDirty && !confirm('本机还有未同步修改。仍要登出吗？建议先点 Sync now。'))return; await cloudClient.auth.signOut(); try{sessionStorage.setItem('mb_noauto','1');}catch(e){} location.reload(); };
   $('cloud-use-server').onclick=async()=>{ cloudConflict=false; cloudDirty=false; try{await pullCloud({force:true});}catch(e){alert(e.message);} };
-  $('cloud-keep-local').onclick=async()=>{ cloudConflict=false; try{const {data,error}=await cloudClient.from('bookkeeping_data').select('revision').eq('user_id',cloudUser.id).maybeSingle();if(error)throw error;cloudRevision=data?.revision||0; await pushCloud();}catch(e){showConflict('无法安全上传：'+e.message);} };
+  $('cloud-keep-local').onclick=async()=>{ cloudConflict=false; try{const {data,error}=await cloudClient.from('bookkeeping_data').select('revision').eq('user_id',cloudOwner).maybeSingle();if(error)throw error;cloudRevision=data?.revision||0; await pushCloud();}catch(e){showConflict('无法安全上传：'+e.message);} };
   const {data:{session}}=await cloudClient.auth.getSession();
   if(session) await afterLogin(session.user);
   else if(cloudCfg.email && cloudCfg.pass && !(()=>{try{return sessionStorage.getItem('mb_noauto')==='1';}catch(e){return false;}})()) {   // 设置里保存了账号密码：自动登录
@@ -1418,7 +1441,7 @@ $('ro-wsave').onclick=()=>{const m=tmList().find(x=>x.id===roCur.id),w=[null,nul
   m.wk=w;$('ro-wk').classList.add('hide');save();renderAll();};$('ro-wcancel').onclick=()=>$('ro-wk').classList.add('hide');
 $('ro-prev').onclick=()=>{roOff--;renderRoster();};$('ro-next').onclick=()=>{roOff++;renderRoster();};$('ro-today').onclick=()=>{roOff=0;renderRoster();};
 var rpCur='rpt';
-function rpAllowed(k){if(!usersOn())return true;const u=curUser();if(!u)return false;if(u.role==='admin')return true;const pm=u.perms||[];return k==='rpt'?pm.includes('rpt'):(pm.includes(k)||pm.includes('rpt'));}
+function rpAllowed(k){if(!cloudReady||isAdminUser())return true;return cloudPerms.includes('rpt')||cloudPerms.includes(k);}
 function rpSub(k){const ok=['rpt','pl','bs','accounts'].filter(rpAllowed);if(!ok.includes(k))k=ok[0]||'rpt';rpCur=k;
   ['rpt','pl','bs','accounts'].forEach(x=>{$('rp-'+x).classList.toggle('hide',x!==k);});
   document.querySelectorAll('#rp-sub button').forEach(b=>{b.classList.toggle('on',b.dataset.rp===k);b.classList.toggle('hide',!rpAllowed(b.dataset.rp));});
@@ -1538,7 +1561,7 @@ function ksSubmit(){const g=i=>$(i)?$(i).value.trim():'',err=t=>{$('ks-err').tex
   ksLink(r);
   cfL().push(r);save();try{renderAll();}catch(e){}ksSt=null;ksShow('thanks');}
 function ksAskExit(){const root=$('ks-root'),box=document.createElement('div');box.id='ks-xm';box.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10001';
-  const needPw=usersOn()&&curUser();
+  const needPw=false;
   box.innerHTML=`<div class="ks-card" style="width:min(360px,100%)"><h2 style="font-size:18px">🔒 Staff only 员工专用</h2><div class="ks-mut" style="margin-bottom:10px">${needPw?'输入您的登录密码以退出顾客模式。Enter your password to exit customer mode.':'退出顾客模式？Exit customer mode?'}</div>${needPw?'<input id="ks-pw" type="password" autocomplete="current-password" style="padding:12px;font-size:16px">':''}<div class="ks-err" id="ks-xerr"></div><div class="ks-bar" style="margin-top:8px"><button class="btn" id="ks-xok" type="button" style="padding:10px 20px;font-size:15px">Exit 退出</button><button class="sm" id="ks-xno" type="button">Cancel</button></div></div>`;
   document.body.appendChild(box);if(needPw)setTimeout(()=>$('ks-pw').focus(),50);
   $('ks-xno').onclick=()=>box.remove();
@@ -2243,8 +2266,8 @@ $('rs-go').onclick = async () => {
     try {
       if (cloudReady && cloudClient && cloudUser) {                          // 先清云端，失败就不动本机
         clearTimeout(cloudTimer); cloudApplying = true;
-        const cur = await cloudClient.from('bookkeeping_data').select('revision').eq('user_id', cloudUser.id).maybeSingle(); if (cur.error) throw cur.error;
-        const r = await cloudClient.from('bookkeeping_data').update({ data: fresh(), revision: ((cur.data && cur.data.revision) || cloudRevision) + 1, updated_at: new Date().toISOString() }).eq('user_id', cloudUser.id).select('revision').maybeSingle();
+        const cur = await cloudClient.from('bookkeeping_data').select('revision').eq('user_id', cloudOwner).maybeSingle(); if (cur.error) throw cur.error;
+        const r = await cloudClient.from('bookkeeping_data').update({ data: fresh(), revision: ((cur.data && cur.data.revision) || cloudRevision) + 1, updated_at: new Date().toISOString() }).eq('user_id', cloudOwner).select('revision').maybeSingle();
         if (r.error) throw r.error; if (!r.data) throw new Error('cloud update did not apply');
       }
       lsClean(); localStorage.removeItem(KEY); location.reload();
@@ -4026,7 +4049,7 @@ function renderJv() {
 }
 
 function renderAll() { coaEnsure(); renderBrand(); renderKpis(); renderEntries(); renderInvoices(); fillCustSel(); renderCustomers(); renderCustDetail(); renderReport(); renderInventory(); renderSchedule(); try { renderAppts(); renderDss(); renderTeam(); renderRoster(); renderConsult(); } catch (e) {} renderAR(); renderPL(); renderBS(); renderRpt(); renderJv(); renderAccounts(); renderCoa(); renderOb(); renderSettings(); renderUsers(); applyAccess(); }
-const TABS = ['dashboard', 'ledger', 'jv', 'dss', 'appts', 'invoices', 'payments', 'schedule', 'customers', 'consult', 'team', 'roster', 'inventory', 'ar', 'rpt', 'coa', 'settings'];
+const TABS = ['dashboard', 'ledger', 'jv', 'dss', 'appts', 'invoices', 'payments', 'schedule', 'customers', 'consult', 'team', 'roster', 'inventory', 'ar', 'rpt', 'coa', 'settings', 'access'];
 function switchTab(t) { t = accessTab(t); document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); TABS.forEach(k => $('t-' + k).classList.toggle('hide', k !== t));
   const tb = document.querySelector('.tabs button[data-tab="' + t + '"]'); $('page-title').textContent = t === 'dashboard' ? 'Dashboard Overview' : (tb ? tb.textContent : ''); document.body.classList.remove('nav-open');
   if (t === 'dashboard' && typeof dashRender === 'function') { try { dashRender(); } catch (e) {} }
@@ -4048,9 +4071,92 @@ function applyTheme(t) { document.documentElement.setAttribute('data-theme', t);
 $('theme-btn').onclick = () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
 themeLabel(document.documentElement.getAttribute('data-theme'));
 /* ===== 登录 = Supabase（云端登录页 #cloud-gate）。旧的本地 User Maintenance（Login ID / 密码 / 模块权限）已移除 ===== */
-function usersOn() { return false; } function curUser() { return null; } function canTab() { return true; } function accessTab(t) { return t; } function applyAccess() {} function renderUsers() {} async function userCheck() { return true; }
+let cloudOwner = null, cloudRole = 'owner', cloudPerms = [], cloudName = '';
+const isOwner = () => cloudRole === 'owner', isAdminUser = () => cloudRole === 'owner' || cloudRole === 'admin';
+function usersOn() { return false; } function curUser() { return null; } async function userCheck() { return true; }
+function canTab(t) { if (!cloudReady || isOwner()) return true; if (t === 'access') return false; if (cloudRole === 'admin') return true; return cloudPerms.includes(t); }
+function accessTab(t) { return canTab(t) ? t : (TABS.find(canTab) || 'dashboard'); }
+function applyAccess() {
+  if (!cloudReady) return;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('hide', !canTab(b.dataset.tab)));
+  const cur = document.querySelector('.tabs button.on'); if (cur && !canTab(cur.dataset.tab)) switchTab(accessTab('dashboard'));
+}
+const roleLabel = () => cloudRole === 'owner' ? 'Owner' : cloudRole === 'admin' ? 'Admin' : 'Staff';
 const TAB_NAME = t => { const b = document.querySelector('.tabs button[data-tab="' + t + '"]'); return b ? b.textContent : t; };
 $('hdr-out').onclick = () => { try { sessionStorage.removeItem('mb_kiosk'); } catch (e) {} $('cloud-logout').click(); };
+
+
+/* ===== Team Access：管理员(owner)在这里给每个 Supabase 账号分配可进入的模块 ===== */
+const AC_SQL = `-- Micro Bookkeeping · Team access（在 Supabase › SQL Editor 执行一次）
+create table if not exists public.bookkeeping_members (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null references auth.users(id) on delete cascade,
+  member_email text not null,
+  name text,
+  role text not null default 'user' check (role in ('admin','user')),
+  perms text[] not null default '{}',
+  active boolean not null default true,
+  created_at timestamptz not null default now(),
+  unique (owner_id, member_email)
+);
+alter table public.bookkeeping_members enable row level security;
+grant select, insert, update, delete on public.bookkeeping_members to authenticated;
+
+drop policy if exists "owner manages members" on public.bookkeeping_members;
+create policy "owner manages members" on public.bookkeeping_members for all to authenticated
+  using (owner_id = auth.uid()) with check (owner_id = auth.uid());
+
+drop policy if exists "member reads own row" on public.bookkeeping_members;
+create policy "member reads own row" on public.bookkeeping_members for select to authenticated
+  using (lower(member_email) = lower(auth.jwt() ->> 'email'));
+
+drop policy if exists "members read owner data" on public.bookkeeping_data;
+create policy "members read owner data" on public.bookkeeping_data for select to authenticated
+  using (exists (select 1 from public.bookkeeping_members m
+    where m.owner_id = bookkeeping_data.user_id and m.active
+      and lower(m.member_email) = lower(auth.jwt() ->> 'email')));
+
+drop policy if exists "members update owner data" on public.bookkeeping_data;
+create policy "members update owner data" on public.bookkeeping_data for update to authenticated
+  using (exists (select 1 from public.bookkeeping_members m
+    where m.owner_id = bookkeeping_data.user_id and m.active
+      and lower(m.member_email) = lower(auth.jwt() ->> 'email')))
+  with check (exists (select 1 from public.bookkeeping_members m
+    where m.owner_id = bookkeeping_data.user_id and m.active
+      and lower(m.member_email) = lower(auth.jwt() ->> 'email')));
+`;
+const AC_PRESETS = { mgr: ['dashboard', 'ledger', 'jv', 'dss', 'appts', 'invoices', 'payments', 'schedule', 'customers', 'consult', 'team', 'roster', 'inventory', 'ar', 'rpt'], stf: ['dashboard', 'dss', 'appts', 'invoices', 'payments', 'schedule', 'customers', 'consult', 'inventory'], thr: ['schedule', 'customers', 'consult', 'appts'] };
+let accRows = [], accEditing = null;
+const accMsg = (t, ok) => { $('ac-msg').innerHTML = `<span style="color:${ok ? '#16a34a' : '#dc2626'}">${esc(t)}</span>`; };
+function accPermsBuild() { const box = $('ac-perms'); if (box.dataset.built) return; box.dataset.built = '1'; box.innerHTML = TABS.filter(t => t !== 'access').map(t => `<label style="display:flex;gap:6px;align-items:center;font-weight:400;margin:0"><input type="checkbox" value="${t}" style="width:auto;margin:0"> ${esc(TAB_NAME(t))}</label>`).join(''); }
+const accGet = () => [...document.querySelectorAll('#ac-perms input:checked')].map(i => i.value);
+const accSet = l => document.querySelectorAll('#ac-perms input').forEach(i => { i.checked = l.includes(i.value); });
+function accRoleUi() { const adm = $('ac-role').value === 'admin'; document.querySelectorAll('#ac-perms input').forEach(c => { c.disabled = adm; }); $('ac-perms').style.opacity = adm ? .5 : 1; }
+function accReset() { accEditing = null; $('ac-email').value = $('ac-name').value = ''; $('ac-email').disabled = false; $('ac-role').value = 'user'; $('ac-act').value = '1'; accSet([]); accRoleUi(); $('ac-cancel').classList.add('hide'); $('ac-save').textContent = 'Save access'; }
+function accRender() {
+  $('ac-body').innerHTML = accRows.map(m => `<tr${m.active ? '' : ' style="opacity:.55"'}><td><b>${esc(m.member_email)}</b></td><td>${esc(m.name || '')}</td><td>${m.role === 'admin' ? 'Admin' : 'Staff'}</td><td title="${esc(m.role === 'admin' ? 'All modules' : (m.perms || []).map(TAB_NAME).join(', '))}">${m.role === 'admin' ? 'All' : (m.perms || []).length + ' modules'}</td><td>${m.active ? '<span class="badge b-paid">Active</span>' : '<span class="badge b-out">Disabled</span>'}</td><td style="white-space:nowrap"><button class="sm" onclick="accEdit('${m.id}')">Edit</button><button class="sm del" onclick="accDel('${m.id}')">Delete</button></td></tr>`).join('') || empty(6);
+}
+async function accLoad() {
+  if (!isOwner() || !cloudClient) return; accPermsBuild(); accRoleUi();
+  const { data, error } = await cloudClient.from('bookkeeping_members').select('*').eq('owner_id', cloudUser.id).order('member_email');
+  if (error) { $('ac-body').innerHTML = `<tr><td colspan="6" style="color:#dc2626;white-space:normal">${esc(error.message)} — 请先在 Supabase › SQL Editor 执行下面的 “One-time Supabase setup”。</td></tr>`; return; }
+  accRows = data || []; accRender();
+}
+window.accEdit = id => { const m = accRows.find(x => x.id === id); if (!m) return; accEditing = id; $('ac-email').value = m.member_email; $('ac-email').disabled = true; $('ac-name').value = m.name || ''; $('ac-role').value = m.role; $('ac-act').value = m.active ? '1' : '0'; accSet(m.perms || []); accRoleUi(); $('ac-cancel').classList.remove('hide'); $('ac-save').textContent = 'Update access'; $('ac-msg').textContent = ''; window.scrollTo(0, 0); };
+window.accDel = async id => { const m = accRows.find(x => x.id === id); if (!m || !confirm('Remove access for ' + m.member_email + '?')) return; const { error } = await cloudClient.from('bookkeeping_members').delete().eq('id', id).eq('owner_id', cloudUser.id); if (error) return accMsg(error.message); if (accEditing === id) accReset(); await accLoad(); };
+$('ac-role').onchange = accRoleUi; $('ac-cancel').onclick = accReset;
+$('ac-p-mgr').onclick = () => { $('ac-role').value = 'user'; accRoleUi(); accSet(AC_PRESETS.mgr); }; $('ac-p-stf').onclick = () => { $('ac-role').value = 'user'; accRoleUi(); accSet(AC_PRESETS.stf); }; $('ac-p-thr').onclick = () => { $('ac-role').value = 'user'; accRoleUi(); accSet(AC_PRESETS.thr); }; $('ac-p-clr').onclick = () => accSet([]);
+$('ac-save').onclick = async () => {
+  if (!isOwner()) return accMsg('Only the owner can change access.');
+  const email = $('ac-email').value.trim().toLowerCase(), role = $('ac-role').value, perms = role === 'admin' ? [] : accGet(), name = $('ac-name').value.trim(), active = $('ac-act').value === '1';
+  if (!/^\S+@\S+\.\S+$/.test(email)) return accMsg('Enter a valid email address.'); if (email === (cloudUser.email || '').toLowerCase()) return accMsg('That is your own owner account — it already has full access.');
+  if (role === 'user' && !perms.length) return accMsg('Tick at least one module.');
+  const { error } = await cloudClient.from('bookkeeping_members').upsert({ owner_id: cloudUser.id, member_email: email, name, role, perms, active }, { onConflict: 'owner_id,member_email' });
+  if (error) return accMsg(error.message); accMsg('Saved. ' + email + (active ? ' can sign in with their own Supabase account.' : ' is disabled.'), true); accReset(); await accLoad();
+};
+$('ac-sql').textContent = AC_SQL; $('ac-sql-show').onclick = () => $('ac-sql').classList.toggle('hide');
+$('ac-sql-copy').onclick = async () => { try { await navigator.clipboard.writeText(AC_SQL); $('ac-sql-copy').textContent = 'Copied ✓'; } catch (e) { $('ac-sql').classList.remove('hide'); alert('Please select and copy the SQL shown below.'); } };
+{ const f = switchTab; switchTab = function (t) { const r = f(t); const cur = document.querySelector('.tabs button.on'); if (cur && cur.dataset.tab === 'access') accLoad(); return r; }; }
 
 /* ===== Settings：Cloud login (Supabase) ===== */
 function clStatus() { $('cl-status').innerHTML = cloudReady ? '<span class="badge b-in">Connected</span> ' + esc(cloudUser && (cloudUser.email || cloudUser.id) || '') : '<span class="badge b-out">Not signed in</span>'; }
