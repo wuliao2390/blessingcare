@@ -1902,7 +1902,7 @@ const UP = {
   sub(x) { if (!this.on) return; this.frac = this.lo + (this.hi - this.lo) * Math.max(0, Math.min(1, x || 0)); this.draw(); },
   next(note) { if (!this.on) return; this.i++; this.frac = 0; this.lo = 0; this.hi = 1; if (note !== undefined) this.note = note; this.draw(); },
   draw() { const pct = Math.min(100, Math.round((this.i + this.frac) / this.total * 100)); $('up-l').textContent = this.label + (this.total > 1 ? ' (' + Math.min(this.i + 1, this.total) + '/' + this.total + ')' : ''); $('up-p').textContent = pct + '%'; $('up-f').style.width = pct + '%'; $('up-s').textContent = this.note; },
-  finish(msg, ok = true) { if (!this.el) return; this.on = false; const e = this.ui(); e.className = 'on ' + (ok ? 'ok' : 'err'); if (ok) { $('up-f').style.width = '100%'; $('up-p').textContent = '100%'; } else $('up-p').textContent = '✕'; $('up-s').textContent = msg || ''; clearTimeout(this.t); this.t = setTimeout(() => { e.className = ''; }, ok ? 1700 : 4000); }
+  finish(msg, ok = true) { if (!this.el) return; this.on = false; const e = this.ui(); e.className = 'on ' + (ok ? 'ok' : 'err'); if (ok) { $('up-f').style.width = '100%'; $('up-p').textContent = '100%'; } else $('up-p').textContent = '✕'; $('up-s').textContent = msg || ''; clearTimeout(this.t); this.t = setTimeout(() => { e.className = ''; }, ok ? 1700 : 7000); }
 };
 function loadCompanyForm() { COF.forEach(k => $('c-' + k).value = S.co[k] ?? ''); }
 $('c-save').onclick = () => { COF.forEach(k => S.co[k] = k === 'taxRate' ? (parseFloat($('c-' + k).value) || 0) : $('c-' + k).value.trim()); save(); $('i-tax').value = S.co.taxRate; renderAll(); alert('Company details saved.'); };
@@ -2258,7 +2258,7 @@ async function phOriginal(f) {                         // 保留原图质量上�
     UP.range(.15, .85); const name = await phPost(c, blob);
     UP.range(.85, 1); try { await phPost(c, await phDraw2(blob, 480, 0.8), name); } catch (e) {}
     return 'srv:' + name;
-  } catch (e) { return phCompress(f); }
+  } catch (e) { return null; }                                  // 不再退回浏览器存储：连不上就算失败
 }
 /* ===== 浏览器存储：清理旧的本地安全副本（每次从云端载入资料都会存一份完整副本，会越积越多） ===== */
 function lsClean() { const ks = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(KEY + '_precloud_backup_') === 0) ks.push(k); } let n = 0; ks.forEach(k => { n += (k.length + (localStorage.getItem(k) || '').length); localStorage.removeItem(k); }); return { count: ks.length, chars: n }; }
@@ -2321,16 +2321,18 @@ function phCompress(f) {                               // 没有照片服务器�
     rd.readAsDataURL(f); });
 }
 function readPhotos(files, cb) {
-  const useSrv = !!phCfg(), L = [...files].filter(f => /^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name));
+  const L = [...files].filter(f => /^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name)); if (!L.length) return cb([]);
+  if (!phCfg()) {                                         // 没有照片服务器：直接拒绝，不把照片塞进浏览器 / 云端账套
+    UP.start('Photo upload', 1); UP.finish('无法上传：还没有设置照片服务器（Settings › Photo storage）', false); return cb([]);
+  }
   (async () => {
-    const out = []; let bad = 0; if (L.length) UP.start(useSrv ? 'Uploading photos' : 'Processing photos', L.length, L[0].name);
+    const out = []; let bad = 0; UP.start('Uploading photos', L.length, L[0].name);
     for (const f of L) {
       UP.range(0, 1); UP.note = f.name + ' · ' + (f.size / 1048576).toFixed(1) + ' MB';
-      const r = useSrv ? await phOriginal(f) : await phCompress(f);
-      UP.next(); if (!r) continue; if (useSrv && r.indexOf('data:') === 0) bad++; out.push(r);
+      const r = await phOriginal(f); UP.next(); if (r) out.push(r); else bad++;
     }
-    if (L.length) UP.finish(out.length + ' of ' + L.length + ' photo' + (L.length === 1 ? '' : 's') + (useSrv && !bad ? ' uploaded' : ' added'), out.length > 0);
-    if (bad) alert('Could not reach your photo server — ' + bad + ' photo(s) were kept in the browser (reduced size) for now. Use “Move existing photos to my computer” in Settings later.');
+    if (bad) UP.finish(bad === L.length ? '无法上传：连不上照片服务器（请检查 Tailscale / 服务器窗口 / 地址）' : out.length + ' uploaded, ' + bad + ' failed — 连不上照片服务器', false);
+    else UP.finish(out.length + ' of ' + L.length + ' photo' + (L.length === 1 ? '' : 's') + ' uploaded', true);
     cb(out);
   })();
 }
